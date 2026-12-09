@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-11-30T01:03:03">
-<script>window.OSCE_BUILD="2026-11-30T01:03:03";</script>
+<meta name="osce-build" content="2026-12-09T09:14:13">
+<script>window.OSCE_BUILD="2026-12-09T09:14:13";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,6 +174,20 @@ textarea{min-height:140px;font-family:ui-monospace,monospace;font-size:13px}
 
 .mqbox{padding:10px 0;border-top:1px solid var(--line)}.mqbox:first-of-type{border-top:0;padding-top:0}.card.mq{background:var(--bluebg,#eef5ff)}
 
+/* added walkthrough content */
+.addbox{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;background:color-mix(in srgb, var(--card, #fff) 85%, #e8f1ff)}
+.addlab{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#2a5fa8;background:#e3eeff;border-radius:999px;padding:2px 9px;margin-bottom:6px}
+.addbox h5{margin:4px 0 8px;font-size:15px}
+.area{padding:8px 0;border-top:1px solid var(--line)}.area:first-of-type{border-top:0}
+.areat{font-weight:800}.area ul{margin:4px 0 6px;padding-left:20px}
+.sayn{display:flex;gap:8px;align-items:flex-start;background:#fff0f6;border-radius:10px;padding:6px 10px}
+.sumbox{margin-top:8px;background:#eefaf3;border-radius:10px;padding:8px 10px}
+.vt{margin-bottom:8px}.vplayer{margin:6px 0}.vplayer iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.vbox a.vid{display:inline-block;margin:4px 0 8px;font-weight:700}
+.vsay .sayx{margin-top:6px}.sayx.exr{background:#eef5ff}.sayx.nrm{background:#eefaf3}.sayx.msr{background:#fff8e6}
+.ref{margin:8px 0 0}
+.sayn .lab,.vsay .lab{white-space:nowrap;flex:none}
+
 </style>
 </head>
 <body>
@@ -193,9 +207,16 @@ window.OSCE = {
   source(arr) { this.inv.push(...arr); },
   /* Mandatory examiner questions: one on investigations (ix) and one on management (mx) per mock.
      {from: n} promotes the mock's existing viva question n instead of adding a new one. */
+  _insp: [], _vids: [],
+  /* Added walkthrough content (inspection by area; verified technique videos with say-lines). */
+  insp(st, step, o) { this._insp.push([st, step, o]); },
+  vids(st, step, arr) { this._vids.push([st, step, arr]); },
   _qs: {},
   qs(id, o) { if (this._qs[id]) console.warn('dup qs', id); this._qs[id] = o; },
   finalize() {
+    const findStep = (st, step) => { const s = this.st[st]; if (!s) { console.warn('no station', st); return null; } const x = s.steps.find(z => z.id === step); if (!x) console.warn('no step', st, step); return x; };
+    for (const [st, step, o] of this._insp) { const x = findStep(st, step); if (x) x.insp = o; }
+    for (const [st, step, arr] of this._vids) { const x = findStep(st, step); if (x) x.vids = (x.vids || []).concat(arr); }
     for (const id of this.mockOrder) {
       const m = this.mocks[id], o = this._qs[id], s = this.st[m.st]; if (!o || !s) continue;
       const used = new Set(); m.qs = [];
@@ -4855,6 +4876,509 @@ OSCE.qs('m-ps-mm-1', {
 
 }
 </script>
+<script>/* f0-walk-cardio-vasc.js */
+{
+/* Added walkthrough content — Cardiology & Vascular: inspection by area + verified videos with say-lines.
+   Videos checked 9 Dec 2026 (title, channel, embeddable) via YouTube oEmbed; start times from the video's own chapter list. */
+const T_O = 'Talley & O’Connor’s Clinical Examination (9th ed.); Macleod’s Clinical Examination (15th ed.)';
+const GM = (guide) => `Geeky Medics OSCE guide: ${guide} (video chapters)`;
+const CVS = 'rqdQV2M60ec', HS = 'FPkcpm5Fm8E', PVD = '1kfg1mYRJ-g', DF = '_BQdeaEHfZc';
+const GMc = 'Geeky Medics';
+
+/* ---------- Cardiovascular examination ---------- */
+OSCE.insp('cv-ex-cvs', 'vitals', { areas: [
+  { a: 'Surroundings (end of the bed)', look: ['GTN spray, oxygen, ECG leads, telemetry, fluid-balance chart', 'Walking aids, compression stockings, medications (warfarin, diuretics)'], say: 'Around the bed there are no medical aids or medications of note.' },
+  { a: 'Patient overall', look: ['Comfort at rest; breathlessness when talking or lying flat', 'Colour: central cyanosis, pallor, malar flush (mitral stenosis)', 'Body habitus: cachexia, obesity; marfanoid features; syndromic features (Down, Turner)'], say: 'The patient looks comfortable at rest, is not breathless talking, and is pink and well perfused.' },
+  { a: 'Visible clues on the body', look: ['Sternotomy or thoracotomy scars, pacemaker/ICD box', 'Peripheral or sacral oedema; distended neck veins'], say: 'No visible scars, devices or oedema from the end of the bed.' }
+], sum: 'On general inspection the patient is comfortable at rest, pink and well perfused, with no breathlessness, cyanosis, scars, devices or oedema, and no medical equipment around the bed.', ref: T_O });
+OSCE.insp('cv-ex-cvs', 'hands', { areas: [
+  { a: 'Nails', look: ['**Clubbing** (infective endocarditis, cyanotic congenital heart disease)', '**Splinter haemorrhages** (endocarditis; trauma is commoner)', 'Nail-bed pallor; capillary refill (press 5 s, refill < 2 s)'], say: 'No clubbing or splinter haemorrhages; capillary refill is under two seconds.' },
+  { a: 'Skin of the hands', look: ['Temperature (warm vs cool peripheries)', 'Peripheral cyanosis', '**Janeway lesions** (painless palmar macules) and **Osler nodes** (painful finger-pulp nodules) — endocarditis', 'Tar staining (smoking)'], say: 'The hands are warm and well perfused with no cyanosis or stigmata of endocarditis.' },
+  { a: 'Fingers and joints', look: ['**Tendon xanthomata** over the knuckles (familial hypercholesterolaemia)', 'Arachnodactyly (Marfan)'], say: 'No xanthomata.' },
+  { a: 'Palms and muscle bulk', look: ['Palmar crease pallor (anaemia)', 'Palmar erythema'], say: 'No palmar pallor.' }
+], sum: 'The hands are warm and well perfused with a capillary refill under two seconds; there is no clubbing, splinter haemorrhages, Janeway lesions, Osler nodes, xanthomata or tar staining.', ref: T_O });
+OSCE.insp('cv-ex-cvs', 'face', { areas: [
+  { a: 'Eyes', look: ['Conjunctival pallor (anaemia)', '**Xanthelasma** and **corneal arcus** (< 50 years suggests hyperlipidaemia)', 'Fundi if allowed (hypertensive/diabetic changes, Roth spots)'], say: 'No conjunctival pallor, xanthelasma or corneal arcus.' },
+  { a: 'Face', look: ['**Malar flush** (mitral stenosis)', 'Plethora', 'De Musset sign (head nodding — aortic regurgitation)'], say: 'No malar flush.' },
+  { a: 'Mouth', look: ['Central cyanosis under the tongue', 'Dental hygiene (endocarditis source)', 'High-arched palate (Marfan)'], say: 'No central cyanosis; dentition is good.' }
+], sum: 'There is no pallor, xanthelasma, corneal arcus or malar flush, no central cyanosis, and dental hygiene is good.', ref: T_O });
+OSCE.insp('cv-ex-cvs', 'pinsp', { areas: [
+  { a: 'Chest wall shape', look: ['Pectus excavatum/carinatum', 'Kyphoscoliosis'], say: 'Normal chest wall shape.' },
+  { a: 'Scars and devices', look: ['**Median sternotomy** (CABG, valve surgery)', '**Left lateral thoracotomy** (mitral valvotomy, coarctation repair)', 'Pacemaker/ICD box below the clavicle', 'Vein-harvest scars on the legs (CABG)'], say: 'No scars or devices.' },
+  { a: 'Visible pulsations', look: ['Visible apex beat', 'Parasternal or epigastric pulsation'], say: 'No visible pulsations.' }
+], sum: 'The praecordium is normal in shape with no scars, implanted devices or visible pulsations.', ref: T_O });
+OSCE.vids('cv-ex-cvs', 'pulse', [{ y: CVS, t: 90, l: 'Pulses — radial, radio-radial, collapsing, brachial, carotid', ch: GMc, pt: 'I’m going to feel the pulse at your wrist. Do you have any pain in your shoulder? I’ll lift your arm up briefly.', ex: 'I’m assessing rate and rhythm over 30 seconds, then checking for radio-radial delay and a collapsing pulse.', norm: 'The radial pulse is 72 beats per minute and regular, with no radio-radial delay and no collapsing pulse.', ref: GM('Cardiovascular examination') }]);
+OSCE.vids('cv-ex-cvs', 'jvp', [
+  { y: 'HsG7wj5I6JI', l: 'Measuring the JVP with a ruler at the sternal angle', ch: 'Medmastery', pt: 'Please lie back at 45 degrees and turn your head slightly to the left, resting your head on the pillow so your neck is relaxed.', ex: 'I’m identifying the internal jugular pulsation between the heads of sternocleidomastoid, then measuring its vertical height above the sternal angle with a ruler.', norm: 'The JVP is not raised: it is seen 2 cm vertically above the sternal angle at 45°.', meas: 'Hold a ruler **vertically** on the sternal angle and a straight edge **horizontally** from the top of the pulsation. Report: “The JVP is **X cm above the sternal angle** with the patient at 45°.” Normal is **≤ 3 cm**; adding about **5 cm** (sternal angle to right atrium) gives the pressure in cm H₂O (normal ≈ ≤ 8 cm).', ref: 'Medmastery: Measuring the jugular venous pulse; Stanford Medicine 25: Neck vein examination' },
+  { y: CVS, t: 140, l: 'JVP within the full examination', ch: GMc, pt: 'Turn your head slightly to the left for me, and keep it relaxed.', ex: 'The pulsation is non-palpable, double-waved and occludable — this is the venous, not the carotid, pulse.', norm: 'The JVP is not elevated.', ref: GM('Cardiovascular examination') }
+]);
+OSCE.vids('cv-ex-cvs', 'apex', [{ y: CVS, t: 205, l: 'Locating the apex beat', ch: GMc, pt: 'I’m going to feel your chest just here, below the breast — tell me if anything is tender.', ex: 'I’m locating the most inferior and lateral point of the cardiac impulse and counting the intercostal spaces down from the sternal angle.', norm: 'The apex beat is in the 5th intercostal space in the mid-clavicular line, and is normal in character.', meas: 'Report position by **intercostal space** (count from the 2nd space beside the sternal angle) and **line** (mid-clavicular / anterior axillary / mid-axillary), then character (tapping, heaving, thrusting).', ref: GM('Cardiovascular examination') }]);
+OSCE.vids('cv-ex-cvs', 'heave', [{ y: CVS, t: 213, l: 'Heaves and thrills', ch: GMc, pt: 'I’m going to place my hand flat on your chest — just breathe normally.', ex: 'I’m feeling with the heel of my hand for a left parasternal heave, then with my fingertips over each valve area for thrills.', norm: 'There are no heaves or thrills.', ref: GM('Cardiovascular examination') }]);
+OSCE.vids('cv-ex-cvs', 'ausc', [
+  { y: CVS, t: 230, l: 'Auscultating the four valve areas', ch: GMc, pt: 'I’m going to listen to your heart now. Please breathe normally and stay as still as you can.', ex: 'I’m listening with the diaphragm and bell over the mitral, tricuspid, pulmonary and aortic areas while timing with the carotid pulse.', norm: 'Heart sounds one and two are present and normal with no added sounds or murmurs.', ref: GM('Cardiovascular examination') },
+  { y: HS, t: 0, l: 'Heart sounds and murmurs (digital stethoscope recordings)', ch: GMc, ex: 'I’m comparing S1 and S2 intensity at each area and timing any murmur with the carotid pulse.', norm: 'S1 and S2 are heard at all four areas with no murmur.', ref: GM('Heart sounds — cardiac auscultation') }
+]);
+OSCE.vids('cv-ex-cvs', 'manv', [{ y: HS, t: 65, l: 'Accentuation manoeuvres', ch: GMc, pt: 'Please roll onto your left side for me… now sit forward, breathe all the way out and hold it.', ex: 'Left lateral position with the bell at the apex for mitral stenosis; sitting forward in held expiration at the left sternal edge for aortic regurgitation; I’m also listening over the carotids and axilla for radiation.', norm: 'No murmurs are accentuated by these manoeuvres and there is no radiation to the carotids or axilla.', ref: GM('Heart sounds — cardiac auscultation') }]);
+OSCE.vids('cv-ex-cvs', 'back', [{ y: CVS, t: 389, l: 'Lung bases and sacral oedema', ch: GMc, pt: 'Please sit forward for me and take deep breaths in and out through your mouth.', ex: 'I’m listening at the lung bases for crackles and pressing over the sacrum for pitting oedema.', norm: 'The lung bases are clear and there is no sacral oedema.', ref: GM('Cardiovascular examination') }]);
+OSCE.vids('cv-ex-cvs', 'legs', [{ y: CVS, t: 434, l: 'Pedal oedema', ch: GMc, pt: 'I’m going to press gently on your ankles — tell me if it is sore.', ex: 'I’m pressing for 10 seconds over the medial malleolus and shins and noting how far up any pitting extends.', norm: 'There is no peripheral oedema.', meas: 'If present, report **level** (to the ankles / mid-shin / knees / sacrum) and **pitting vs non-pitting**.', ref: GM('Cardiovascular examination') }]);
+
+/* ---------- JVP station ---------- */
+OSCE.insp('cv-ex-jvp', 'pos', { areas: [
+  { a: 'Position and light', look: ['Trunk at **45°**, head supported on a pillow, neck relaxed and turned slightly left', 'Tangential light across the right side of the neck'], say: 'The patient is positioned at 45° with the neck relaxed.' },
+  { a: 'Right side of the neck', look: ['Pulsation between the sternal and clavicular heads of sternocleidomastoid', 'Distended external jugular vein', 'Scars from central lines'], say: 'A double-waved pulsation is visible low in the right side of the neck.' },
+  { a: 'Clues elsewhere', look: ['Peripheral and sacral oedema, ascites (right heart failure)', 'Facial plethora and dilated chest-wall veins (SVC obstruction — fixed, non-pulsatile JVP)'], say: 'No oedema or signs of SVC obstruction.' }
+], sum: 'With the patient at 45° and the neck relaxed, the internal jugular pulsation is visible low in the neck; there is no oedema or sign of SVC obstruction.', ref: T_O + '; Stanford Medicine 25: Neck vein examination' });
+OSCE.vids('cv-ex-jvp', 'measure', [{ y: 'HsG7wj5I6JI', l: 'Measuring the JVP height with a ruler', ch: 'Medmastery', pt: 'Keep your head resting back and relaxed for me — you don’t need to do anything.', ex: 'I’m placing a ruler vertically at the sternal angle and a horizontal edge from the top of the pulsation to read the vertical height.', norm: 'The JVP is 2 cm above the sternal angle at 45°, which is normal.', meas: '“The JVP is **X cm vertically above the sternal angle** at 45°” — normal **≤ 3 cm**. Mention that the sternal angle lies about **5 cm above the right atrium**, so pressure ≈ X + 5 cm H₂O. A raised JVP: give the number and say what you will check next (hepatojugular reflux, oedema, lung bases).', ref: 'Medmastery: Measuring the jugular venous pulse; Stanford Medicine 25: Neck vein examination; ' + T_O }]);
+OSCE.vids('cv-ex-jvp', 'hjr', [{ y: CVS, t: 189, l: 'Hepatojugular (abdominojugular) reflux', ch: GMc, pt: 'I’m going to press firmly on your tummy for about 10–15 seconds. Keep breathing normally — please don’t hold your breath. Tell me if it hurts.', ex: 'Sustained pressure over the right upper quadrant while I watch the JVP.', norm: 'The JVP rises transiently and falls back within a few seconds — abdominojugular test negative.', meas: 'Positive if the JVP **stays elevated ≥ 3 cm** during 10–15 s of pressure.', ref: GM('Cardiovascular examination') + '; ' + T_O }]);
+
+/* ---------- Pulse station ---------- */
+OSCE.vids('cv-ex-pulse', 'rate', [{ y: PVD, t: 39, l: 'Radial and upper-limb pulses', ch: GMc, pt: 'I’m just going to feel the pulse at your wrist.', ex: 'Counting for 30 seconds and doubling; I would count for a full minute if irregular.', norm: 'Pulse rate is 72 per minute.', meas: 'Report **rate (per minute)** then **rhythm**: “72 beats per minute, regular.”', ref: GM('Peripheral vascular examination') }]);
+OSCE.vids('cv-ex-pulse', 'collapse', [{ y: CVS, t: 90, l: 'Collapsing (water-hammer) pulse', ch: GMc, pt: 'Do you have any pain in your shoulder? I’m going to lift your arm up quickly — let it go floppy.', ex: 'Palm across the wrist, raising the arm above the head and feeling for a tapping impulse.', norm: 'There is no collapsing pulse.', ref: GM('Cardiovascular examination') }]);
+OSCE.vids('cv-ex-pulse', 'sync', [{ y: PVD, t: 39, l: 'Radio-radial comparison', ch: GMc, pt: 'I’m feeling both wrists at the same time.', ex: 'Feeling both radial pulses simultaneously for delay or volume difference.', norm: 'There is no radio-radial delay.', ref: GM('Peripheral vascular examination') }]);
+OSCE.vids('cv-ex-pulse', 'rfd', [{ y: PVD, t: 224, l: 'Femoral pulse (for radio-femoral delay)', ch: GMc, pt: 'I need to feel the pulse at the top of your leg — is that okay? We can keep you covered.', ex: 'Femoral pulse at the mid-inguinal point with the radial at the same time.', norm: 'There is no radio-femoral delay.', ref: GM('Peripheral vascular examination') }]);
+
+/* ---------- Peripheral arterial examination ---------- */
+OSCE.insp('vs-ex-arterial', 'gen', { areas: [
+  { a: 'Surroundings', look: ['Walking aids, wheelchair, prosthesis', 'Cigarettes, nicotine replacement'], say: 'No walking aids or relevant items at the bedside.' },
+  { a: 'Patient', look: ['Comfort; pain at rest (sitting with leg hanging down)', 'Breathlessness; cachexia', 'Tar-stained fingers'], say: 'The patient is comfortable at rest.' },
+  { a: 'Amputations and scars', look: ['Toe or limb amputations', 'Groin, thigh or calf bypass scars; previous angioplasty sites'], say: 'No amputations or scars.' }
+], sum: 'The patient is comfortable at rest with no amputations, surgical scars or walking aids.', ref: T_O });
+OSCE.insp('vs-ex-arterial', 'insp', { areas: [
+  { a: 'Colour', look: ['Pallor, cyanosis, dependent rubor (“sunset foot”)', 'Compare both legs'], say: 'Both legs are of normal, equal colour.' },
+  { a: 'Skin and hair', look: ['Shiny, hairless, thin skin', 'Venous guttering', 'Thickened nails (onychauxis)'], say: 'Normal skin and hair distribution.' },
+  { a: 'Pressure areas and toes', look: ['**Between the toes, heels and malleoli** — ulcers, gangrene, fissures', 'Arterial ulcers: punched-out, painful, on pressure points'], say: 'No ulcers or tissue loss, including between the toes and on the heels.' },
+  { a: 'Muscle bulk', look: ['Calf/thigh wasting'], say: 'Normal muscle bulk.' }
+], sum: 'Both legs are of normal colour with normal skin and hair, no ulceration or gangrene (including between the toes and heels), and normal muscle bulk.', ref: T_O + '; ' + GM('Peripheral vascular examination') });
+OSCE.vids('vs-ex-arterial', 'pulses', [{ y: PVD, t: 174, l: 'Lower-limb pulses: femoral, popliteal, posterior tibial, dorsalis pedis', ch: GMc, pt: 'I’m going to feel the pulses in your legs, starting at the top of the leg. Please let your knee relax as I bend it slightly.', ex: 'Femoral at the mid-inguinal point, popliteal with both hands in the fossa and the knee slightly flexed, posterior tibial behind the medial malleolus, dorsalis pedis lateral to extensor hallucis longus.', norm: 'Femoral, popliteal, posterior tibial and dorsalis pedis pulses are present and equal bilaterally.', meas: 'Grade each pulse as **present / reduced / absent**, both sides — a table (right vs left) is clearest.', ref: GM('Peripheral vascular examination') }]);
+OSCE.vids('vs-ex-arterial', 'aorta', [{ y: PVD, t: 127, l: 'Palpating the abdominal aorta', ch: GMc, pt: 'I’m going to press gently in the middle of your tummy, above the belly button. Let me know if it is tender.', ex: 'Both hands either side of the midline above the umbilicus, feeling for an expansile (hands pushed apart) pulsation.', norm: 'The aorta is palpable, pulsatile but not expansile.', ref: GM('Peripheral vascular examination') }]);
+OSCE.vids('vs-ex-arterial', 'buerger', [{ y: PVD, t: 322, l: 'Buerger’s test', ch: GMc, pt: 'I’m going to lift your leg up and hold it for a couple of minutes, then ask you to sit up and hang your legs over the side of the bed.', ex: 'Elevating the leg and noting the angle at which the foot becomes pale, then watching for reactive hyperaemia when dependent.', norm: 'Buerger’s test is negative — the foot stays pink on elevation.', meas: 'Report **Buerger’s angle** (the angle at which pallor appears; < 20° indicates severe ischaemia) and whether **dependent rubor** occurs.', ref: GM('Peripheral vascular examination') }]);
+
+/* ---------- Venous examination ---------- */
+OSCE.insp('vs-ex-venous', 'gen', { areas: [
+  { a: 'Patient', look: ['Breathlessness or chest pain (PE)', 'Pain or limp', 'Obesity, pregnancy'], say: 'The patient is comfortable and not breathless.' },
+  { a: 'Surroundings', look: ['Compression stockings, dressings, walking aids'], say: 'No stockings or dressings at the bedside.' }
+], sum: 'The patient is comfortable and not breathless, with no stockings or dressings around.', ref: T_O });
+OSCE.insp('vs-ex-venous', 'insp', { areas: [
+  { a: 'Veins (standing)', look: ['Varicosities in the **great saphenous** (medial thigh and leg) and **small saphenous** (posterolateral calf) territories', 'Telangiectasia, reticular veins, corona phlebectatica (ankle flare)'], say: 'No varicose veins in the great or small saphenous territories.' },
+  { a: 'Skin changes (medial gaiter area)', look: ['**Haemosiderin** pigmentation, venous eczema', '**Lipodermatosclerosis** (“inverted champagne bottle”)', 'Atrophie blanche'], say: 'No skin changes in the gaiter area.' },
+  { a: 'Ulcers and swelling', look: ['Venous ulcer above the medial malleolus (shallow, sloping edge)', 'Ankle swelling; unilateral calf swelling (DVT)'], say: 'No ulcers or swelling.' },
+  { a: 'Scars', look: ['Groin or popliteal scars, stab-avulsion scars (previous surgery)'], say: 'No surgical scars.' }
+], sum: 'Standing, there are no varicose veins in either saphenous territory, no skin changes in the gaiter area, no ulceration, swelling or scars.', ref: T_O + '; ESVS 2022 Chronic Venous Disease Guidelines (CEAP)' });
+OSCE.vids('vs-ex-venous', 'palp', [{ y: 'veeEgFHmz4M', l: 'Peripheral venous examination (palpation and special tests)', ch: 'TeachMeSurgery', pt: 'I’m going to feel along the veins in your leg — tell me if anything is tender.', ex: 'I’m feeling temperature, tenderness along the varicosities, and checking for pitting oedema.', norm: 'The legs are of normal temperature with no tenderness or oedema.', ref: 'TeachMeSurgery: Examination of the peripheral venous system' }]);
+OSCE.vids('vs-ex-venous', 'tap', [{ y: 'veeEgFHmz4M', l: 'Tap test and tourniquet tests', ch: 'TeachMeSurgery', pt: 'Please stand up for me. I’m going to tap gently on the vein here and feel lower down.', ex: 'A transmitted impulse on tapping indicates incompetent valves between the two points.', norm: 'The tap test is negative.', ref: 'TeachMeSurgery: Examination of the peripheral venous system' }]);
+
+/* ---------- Diabetic foot ---------- */
+OSCE.insp('vs-ex-dfoot', 'gen', { areas: [
+  { a: 'Patient', look: ['Gait, walking aids, offloading boots or casts', 'Signs of systemic illness (sepsis)'], say: 'The patient walks independently and looks well.' },
+  { a: 'Surroundings and footwear', look: ['Shoes: fit, wear pattern, foreign objects inside', 'Insoles, dressings'], say: 'Footwear is appropriate and well fitting.' }
+], sum: 'The patient looks well, walks independently and wears appropriate footwear.', ref: 'NICE NG19 Diabetic foot problems; IWGDF 2023 Guidelines; ' + T_O });
+OSCE.insp('vs-ex-dfoot', 'skin', { areas: [
+  { a: 'Nails', look: ['Thickening, fungal infection (onychomycosis)', 'Ingrown toenails, paronychia'], say: 'Nails are healthy.' },
+  { a: 'Skin — dorsum and soles', look: ['Dry, cracked skin (autonomic neuropathy)', '**Callus** over metatarsal heads (pre-ulcerative)', 'Colour: pallor, redness, cellulitis'], say: 'The skin is intact, not dry, with no callus or redness.' },
+  { a: 'Between the toes and heels', look: ['Maceration, fungal infection, fissures', '**Ulcers** — heels and between the toes are easily missed'], say: 'No ulcers, maceration or fissures between the toes or on the heels.' },
+  { a: 'Muscle bulk', look: ['Wasting of intrinsic foot muscles (claw toes)'], say: 'No muscle wasting.' }
+], sum: 'Nails are healthy; the skin of both feet is intact without dryness, callus, maceration, infection or ulceration, including between the toes and on the heels.', ref: 'NICE NG19; IWGDF 2023 Guidelines' });
+OSCE.insp('vs-ex-dfoot', 'deform', { areas: [
+  { a: 'Toes', look: ['Claw or hammer toes, hallux valgus', 'Previous amputations'], say: 'No toe deformity or amputation.' },
+  { a: 'Arch and midfoot', look: ['**Charcot foot** (rocker-bottom, warm swollen midfoot)', 'Pes cavus/planus'], say: 'Normal arch; no Charcot changes.' },
+  { a: 'Prominences', look: ['Prominent metatarsal heads, bunions — pressure points'], say: 'No abnormal bony prominences.' }
+], sum: 'There is no toe deformity, amputation, Charcot change or abnormal bony prominence.', ref: 'IWGDF 2023 Guidelines; ' + T_O });
+OSCE.vids('vs-ex-dfoot', 'pulses', [{ y: DF, t: 62, l: 'Foot pulses', ch: GMc, pt: 'I’m going to feel the pulses on top of your foot and behind your ankle.', ex: 'Dorsalis pedis lateral to extensor hallucis longus; posterior tibial behind the medial malleolus.', norm: 'Dorsalis pedis and posterior tibial pulses are present bilaterally.', ref: GM('Diabetic foot examination') }]);
+OSCE.vids('vs-ex-dfoot', 'mono', [{ y: DF, t: 82, l: '10 g monofilament', ch: GMc, pt: 'I’ll touch your sternum first so you know what it feels like. Now close your eyes and say “yes” each time you feel it on your foot.', ex: 'Applying the monofilament perpendicular until it buckles, for about 1–2 seconds, at the standard plantar sites, avoiding callus.', norm: 'Protective sensation is intact at all sites tested on both feet.', meas: 'Report **number of sites felt / sites tested** for each foot (e.g., “8/8 right, 5/8 left”).', ref: GM('Diabetic foot examination') + '; IWGDF 2023 Guidelines' }]);
+OSCE.vids('vs-ex-dfoot', 'vib', [{ y: DF, t: 183, l: 'Proprioception and ankle reflex', ch: GMc, pt: 'Close your eyes. I’m going to move your big toe up or down — tell me which way it moves.', ex: 'Holding the sides of the hallux; testing proprioception, then the ankle jerk.', norm: 'Proprioception is intact and ankle reflexes are present bilaterally.', ref: GM('Diabetic foot examination') }]);
+OSCE.vids('vs-ex-dfoot', 'gait', [{ y: DF, t: 114, l: 'Gait and footwear', ch: GMc, pt: 'Please walk to the end of the room and back for me.', ex: 'Assessing gait and checking the shoes for fit, wear and objects inside.', norm: 'Gait is normal and footwear is appropriate.', ref: GM('Diabetic foot examination') }]);
+
+/* ---------- Ulcer examination ---------- */
+OSCE.insp('vs-ex-ulcer', 'site', { areas: [
+  { a: 'Site and number', look: ['Medial gaiter area → venous', 'Pressure points, toes, lateral malleolus → arterial', 'Plantar metatarsal heads, heel → neuropathic'], say: '(Describe — there is no “normal” ulcer.) A single ulcer above the medial malleolus.' },
+  { a: 'Size and shape', look: ['Measure length × width (cm); photograph'], say: 'Measuring 3 × 2 cm, oval.' },
+  { a: 'Edge', look: ['Sloping (healing/venous)', 'Punched-out (arterial/neuropathic)', 'Rolled/everted (malignant)', 'Undermined (TB, pressure)'], say: 'Gently sloping edge.' },
+  { a: 'Base and discharge', look: ['Granulation, slough, necrosis; exposed tendon or bone', 'Discharge: serous, purulent, bloody; odour'], say: 'Healthy granulation tissue with no slough or discharge.' },
+  { a: 'Surrounding skin', look: ['Venous changes (haemosiderin, lipodermatosclerosis)', 'Ischaemic changes; cellulitis; callus (neuropathic)'], say: 'Surrounding skin shows haemosiderin staining, no cellulitis.' }
+], sum: 'There is a single 3 × 2 cm oval ulcer above the medial malleolus with a sloping edge and granulating base, no discharge, and haemosiderin staining of the surrounding skin — features of a venous ulcer.', ref: T_O + '; SIGN 120 Chronic venous leg ulcers' });
+
+}
+</script>
+<script>/* f1-walk-resp-renal-gi.js */
+{
+/* Added walkthrough content — Respiratory, Nephrology, GI: inspection by area + verified videos with say-lines. Videos checked 9 Dec 2026 via YouTube oEmbed. */
+const T_O = 'Talley & O’Connor’s Clinical Examination (9th ed.); Macleod’s Clinical Examination (15th ed.)';
+const GM = (guide) => `Geeky Medics OSCE guide: ${guide} (video chapters)`;
+const GMc = 'Geeky Medics', RS = 'q6w3CClfhdk', AB = 'PYAnF6GJY2I';
+const JVP_RULER = { y: 'HsG7wj5I6JI', l: 'JVP with a ruler — height above the sternal angle', ch: 'Medmastery', pt: 'Please lie back at 45 degrees and turn your head slightly to the left, keeping your neck relaxed.', ex: 'I’m measuring the vertical height of the internal jugular pulsation above the sternal angle with a ruler.', norm: 'The JVP is not raised — 2 cm above the sternal angle at 45°.', meas: 'Ruler **vertical** on the sternal angle; straight edge **horizontal** from the top of the pulsation. Say: “JVP **X cm above the sternal angle** at 45°.” Normal **≤ 3 cm** (≈ X + 5 cm H₂O from the right atrium). In renal patients a raised JVP suggests fluid overload; a low/invisible JVP with postural drop suggests depletion.', ref: 'Medmastery: Measuring the jugular venous pulse; Stanford Medicine 25: Neck vein examination; ' + T_O };
+
+/* ---------- Respiratory ---------- */
+OSCE.insp('rs-ex-resp', 'gen', { areas: [
+  { a: 'Surroundings', look: ['Oxygen (device and flow rate), nebulisers, inhalers, spacers', 'Sputum pot (colour, blood), peak-flow meter, chest drain', 'Cigarettes, nicotine patches'], say: 'No oxygen, inhalers or sputum pot around the bed.' },
+  { a: 'Breathing', look: ['**Respiratory rate** (count 30 s while “taking the pulse”)', 'Accessory muscle use, tripod position, pursed-lip breathing', 'Audible wheeze, stridor or cough; ability to speak in full sentences'], say: 'The patient is comfortable at rest, speaking in full sentences, with a respiratory rate of 14 and no accessory muscle use.' },
+  { a: 'Patient overall', look: ['Colour: central cyanosis', 'Cachexia (malignancy, COPD), obesity', 'Cushingoid features (long-term steroids)'], say: 'Pink, well nourished, not cushingoid.' }
+], sum: 'The patient is comfortable at rest, speaking in full sentences with a respiratory rate of 14, no accessory muscle use, cyanosis or cachexia, and no oxygen, inhalers or sputum pot at the bedside.', ref: T_O });
+OSCE.insp('rs-ex-resp', 'hands', { areas: [
+  { a: 'Nails', look: ['**Clubbing** — loss of the nail-fold angle, Schamroth window (lung cancer, bronchiectasis, ILD, CF, empyema; **not** COPD alone)', 'Nicotine staining of nails'], say: 'No clubbing; Schamroth’s window is preserved.' },
+  { a: 'Skin and fingers', look: ['**Tar staining** of fingers', 'Peripheral cyanosis', 'Thin skin, bruising (inhaled/oral steroids)', 'Small-muscle wasting of the hand (Pancoast tumour, T1)'], say: 'No tar staining, cyanosis, bruising or wasting.' },
+  { a: 'Tremor and flap', look: ['**Fine tremor** (β-agonists)', '**CO₂ retention flap** — wrists cocked back for 30 s', 'Warm, bounding pulse (CO₂ retention)'], say: 'No tremor or flap.' },
+  { a: 'Palms and joints', look: ['Palmar pallor', 'Rheumatoid hand changes (RA-ILD)', 'Hypertrophic pulmonary osteoarthropathy — tender wrists'], say: 'Palms are normal; no joint changes.' }
+], sum: 'The hands are warm and well perfused with no clubbing, tar staining, cyanosis, tremor, CO₂ retention flap, wasting or joint changes.', ref: T_O + '; ' + GM('Respiratory examination') });
+OSCE.insp('rs-ex-resp', 'face', { areas: [
+  { a: 'Eyes', look: ['Conjunctival pallor', '**Horner syndrome** — ptosis + miosis (Pancoast tumour)'], say: 'No pallor; pupils equal, no ptosis.' },
+  { a: 'Mouth and lips', look: ['**Central cyanosis** under the tongue', 'Pursed-lip breathing', 'Oral candidiasis (inhaled steroids)'], say: 'No central cyanosis or oral thrush.' },
+  { a: 'Face', look: ['Plethora and facial swelling (SVC obstruction)', 'Cushingoid moon face'], say: 'No plethora or facial swelling.' }
+], sum: 'No conjunctival pallor, Horner syndrome, central cyanosis, oral candidiasis or signs of SVC obstruction.', ref: T_O });
+OSCE.insp('rs-ex-resp', 'insp', { areas: [
+  { a: 'Shape', look: ['**Hyperexpansion / barrel chest** (COPD)', 'Pectus excavatum/carinatum; kyphoscoliosis'], say: 'Normal chest shape.' },
+  { a: 'Movement', look: ['Symmetry — reduced movement on one side points to the abnormal side', 'Intercostal recession, paradoxical movement'], say: 'Chest movement is symmetrical.' },
+  { a: 'Scars and marks (front, sides — lift arms, back)', look: ['Thoracotomy (lobectomy/pneumonectomy), VATS port scars', '**Chest-drain scars** in the mid-axillary line', 'Radiotherapy tattoos, prominent veins (SVCO)'], say: 'No scars, drain sites, tattoos or dilated veins, including under the arms and on the back.' }
+], sum: 'The chest is normal in shape with symmetrical movement and no scars, chest-drain marks, radiotherapy tattoos or dilated veins, front, sides or back.', ref: T_O });
+OSCE.vids('rs-ex-resp', 'neck', [{ y: RS, t: 175, l: 'Trachea (and JVP from 2:00)', ch: GMc, pt: 'This may feel a little uncomfortable — I’m going to feel your windpipe at the bottom of your neck.', ex: 'Middle finger in the suprasternal notch, comparing the gap either side.', norm: 'The trachea is central.', meas: 'If deviated, report the **direction** (to the right/left) — pushed away by tension or effusion; pulled towards by collapse or fibrosis.', ref: GM('Respiratory examination') }]);
+OSCE.vids('rs-ex-resp', 'apex', [{ y: RS, t: 198, l: 'Chest expansion', ch: GMc, pt: 'Breathe out fully… now take a deep breath in.', ex: 'Hands on the lower chest, thumbs meeting in the midline, watching the thumbs move apart.', norm: 'Chest expansion is symmetrical, about 5 cm.', meas: 'Report **symmetry** and, if measured, thumb separation in cm (normal ≥ 5 cm).', ref: GM('Respiratory examination') }]);
+OSCE.vids('rs-ex-resp', 'perc', [
+  { y: RS, t: 209, l: 'Anterior percussion', ch: GMc, pt: 'I’m going to tap on your chest — it shouldn’t hurt.', ex: 'Comparing side to side, including the supraclavicular areas, clavicles and axillae.', norm: 'Resonant percussion note throughout, symmetrical.', meas: 'Describe **note** (resonant / dull / stony dull / hyper-resonant) and **location** (e.g., “stony dull at the right base up to the 7th rib posteriorly”).', ref: GM('Respiratory examination') },
+  { y: RS, t: 402, l: 'Posterior percussion', ch: GMc, pt: 'Please cross your arms over your chest and lean forward slightly.', ex: 'Crossing the arms moves the scapulae out of the way.', norm: 'Resonant posteriorly to the level of the 10th rib on both sides.', ref: GM('Respiratory examination') }
+]);
+OSCE.vids('rs-ex-resp', 'ausc', [
+  { y: RS, t: 234, l: 'Auscultation', ch: GMc, pt: 'Take deep breaths in and out through your mouth for me.', ex: 'Listening with the diaphragm side to side at each level, front, axillae and back.', norm: 'Vesicular breath sounds bilaterally with no added sounds.', ref: GM('Respiratory examination') },
+  { y: RS, t: 299, l: 'Vocal resonance', ch: GMc, pt: 'Each time I put the stethoscope on, please say “ninety-nine”.', ex: 'Increased over consolidation; reduced over effusion or pneumothorax.', norm: 'Vocal resonance is normal and symmetrical.', ref: GM('Respiratory examination') }
+]);
+OSCE.vids('rs-ex-sounds', 'tech', [{ y: RS, t: 234, l: 'Auscultation technique', ch: GMc, pt: 'Deep breaths in and out through the mouth, please.', ex: 'Diaphragm on bare skin, one full breath at each point, side to side.', norm: 'Vesicular breath sounds throughout with no added sounds.', ref: GM('Respiratory examination') }]);
+OSCE.vids('rs-ex-sounds', 'voice', [{ y: RS, t: 299, l: 'Vocal resonance', ch: GMc, pt: 'Say “ninety-nine” each time I listen.', norm: 'Vocal resonance is normal and equal on both sides.', ref: GM('Respiratory examination') }]);
+
+/* ---------- Nephrology ---------- */
+OSCE.insp('rn-ex-renal', 'gen', { areas: [
+  { a: 'Surroundings', look: ['**Dialysis equipment**, catheter bag (urine colour/volume), fluid-balance chart', 'Fluid restriction sign, phosphate binders, EPO'], say: 'No dialysis equipment, catheter or fluid restriction around the bed.' },
+  { a: 'Patient overall', look: ['**Uraemic tinge** (sallow, yellow-brown), pallor (anaemia of CKD)', 'Hydration: dry mucosa, or fluid overload (breathless, oedematous)', 'Kussmaul breathing (metabolic acidosis)', 'Cushingoid (post-transplant steroids); gum hypertrophy (ciclosporin)'], say: 'The patient looks well, with no pallor or uraemic tinge, and appears euvolaemic.' },
+  { a: 'Clues to cause', look: ['Insulin pen/finger-prick marks (diabetes)', 'Butterfly rash (SLE); polycystic kidneys (palpable flanks)'], say: 'No obvious clues to an underlying cause.' }
+], sum: 'The patient looks well and euvolaemic with no pallor, uraemic tinge or Kussmaul breathing, and there is no dialysis equipment, catheter or fluid restriction at the bedside.', ref: T_O + '; Oxford Handbook of Clinical Medicine (11th ed.) — renal examination' });
+OSCE.insp('rn-ex-renal', 'hands', { areas: [
+  { a: 'Nails', look: ['**Leuconychia** (hypoalbuminaemia, nephrotic syndrome)', '**Muehrcke lines** (paired white bands — hypoalbuminaemia)', '**Half-and-half (Lindsay) nails** — CKD', 'Splinter haemorrhages (vasculitis, endocarditis)'], say: 'Nails are normal — no leuconychia, half-and-half nails or splinters.' },
+  { a: 'Skin', look: ['Pallor, bruising, **scratch marks** (uraemic pruritus)', 'Vasculitic rash, digital infarcts'], say: 'No pallor, bruising or excoriations.' },
+  { a: 'Arms — fistula', look: ['**AV fistula**: scar at the wrist/elbow, aneurysmal vein, needling marks', 'Palpate for a **thrill**; auscultate for a continuous **bruit**', 'Check distal perfusion (steal)'], say: 'There is no AV fistula in either arm.' },
+  { a: 'Flap', look: ['**Uraemic flap** (asterixis) with wrists dorsiflexed'], say: 'No flap.' }
+], sum: 'The nails and skin are normal, with no leuconychia, half-and-half nails, scratch marks or bruising, no AV fistula in either arm, and no uraemic flap.', ref: T_O });
+OSCE.insp('rn-ex-renal', 'face', { areas: [
+  { a: 'Eyes', look: ['Conjunctival pallor', 'Band keratopathy (hypercalcaemia)', 'Periorbital oedema (nephrotic)'], say: 'No pallor or periorbital oedema.' },
+  { a: 'Mouth', look: ['Dry mucosa (dehydration)', '**Gum hypertrophy** (ciclosporin)', 'Uraemic fetor'], say: 'Mucous membranes are moist; no gum hypertrophy.' },
+  { a: 'Neck', look: ['**JVP** — see the ruler video below', 'Tunnelled dialysis line or scars (internal jugular)', 'Parathyroidectomy scar'], say: 'The JVP is not raised; no lines or scars in the neck.' }
+], sum: 'No pallor, periorbital oedema, dry mucosa or gum hypertrophy; the JVP is not raised and there are no dialysis lines or parathyroidectomy scar in the neck.', ref: T_O });
+OSCE.vids('rn-ex-renal', 'face', [JVP_RULER]);
+OSCE.insp('rn-ex-renal', 'abdo-insp', { areas: [
+  { a: 'Scars', look: ['**Iliac fossa (“hockey-stick”) scar** → transplanted kidney', 'Nephrectomy (loin) scar', '**PD catheter** or its scars near the umbilicus'], say: 'No scars, transplant or dialysis catheter.' },
+  { a: 'Shape', look: ['Distension — ascites; bilateral flank fullness (polycystic kidneys)'], say: 'The abdomen is flat and symmetrical.' },
+  { a: 'Skin', look: ['Bruising from heparin/insulin injections'], say: 'No bruising.' }
+], sum: 'The abdomen is flat and symmetrical with no scars (including the iliac fossae and loins), no peritoneal dialysis catheter and no bruising.', ref: T_O });
+OSCE.vids('rn-ex-renal', 'ballot', [
+  { y: '2cIO0A9Yr1E', l: 'Balloting the kidneys (bimanual)', ch: 'Top Hat Tutorials', pt: 'I’m going to put one hand under your back and press gently on your tummy with the other. Take a deep breath in for me.', ex: 'Posterior hand in the renal angle, anterior hand in the flank; flicking up with the back hand on deep inspiration and feeling for the kidney against the front hand.', norm: 'The kidneys are not ballotable.', meas: 'If ballotable, say which side, whether **bilateral** (polycystic disease), and that you can **get above it** and it **moves with respiration** — distinguishing kidney from spleen.', ref: 'Top Hat Tutorials: Balloting the kidneys; ' + T_O },
+  { y: 'O_Iwwegw-ek', l: 'How to ballot the kidneys (alternative demonstration)', ch: 'Doctor O’Donovan', pt: 'Take a big breath in… and out.', norm: 'Neither kidney is ballotable.', ref: 'Doctor O’Donovan: How to ballot the kidneys' }
+]);
+OSCE.vids('rn-ex-renal', 'perc', [
+  { y: 'gY30zcQYcj8', l: 'Shifting dullness for ascites', ch: 'André Mansoor', pt: 'I’m going to tap across your tummy. In a moment I’ll ask you to roll onto your side towards me and stay there for a few seconds.', ex: 'Percussing from the umbilicus to the flank; where it becomes dull I keep my finger there, roll the patient away, wait about 30 seconds and re-percuss.', norm: 'The abdomen is resonant to the flanks; there is no shifting dullness.', meas: 'Positive if the **dull flank becomes resonant after rolling** — report: “Shifting dullness present, suggesting moderate ascites.”', ref: 'André Mansoor: Shifting dullness to detect ascites; ' + T_O },
+  { y: 'Eog7addNRwc', l: 'Ascites: shifting dullness and fluid thrill', ch: 'Top Hat Tutorials', pt: 'Could you place the edge of your hand firmly down the middle of your tummy for me?', ex: 'Fluid thrill (tense ascites): the patient’s hand stops transmission through the fat; I flick one flank and feel the other.', norm: 'No fluid thrill.', ref: 'Top Hat Tutorials: Assessment for abdominal ascites' },
+  { y: AB, t: 390, l: 'Shifting dullness within the full abdominal exam', ch: GMc, pt: 'Please roll towards me and stay there.', norm: 'No shifting dullness.', ref: GM('Abdominal examination') }
+]);
+OSCE.vids('rn-ex-renal', 'ausc', [{ y: AB, t: 415, l: 'Abdominal auscultation (renal bruits)', ch: GMc, pt: 'I’m going to listen to your tummy now — please keep still and breathe normally.', ex: 'Listening 2–3 cm above and lateral to the umbilicus on each side for renal bruits; over a transplant kidney too.', norm: 'Bowel sounds present; no renal or aortic bruits.', ref: GM('Abdominal examination') }]);
+OSCE.vids('rn-ex-renal', 'legs', [{ y: 'rqdQV2M60ec', t: 434, l: 'Sacral and pedal oedema', ch: GMc, pt: 'I’m going to press on your ankles and lower back — let me know if it’s sore.', ex: 'Pressing for about 10 seconds and noting the highest level of pitting.', norm: 'No sacral or ankle oedema.', meas: 'Report **level** of pitting (ankle / mid-shin / knee / thigh / sacrum).', ref: GM('Cardiovascular examination') }]);
+
+/* ---------- Abdominal (GI) ---------- */
+OSCE.insp('gi-ex-abdo', 'gen', { areas: [
+  { a: 'Surroundings', look: ['NG tube, stoma bags, drains, catheter', 'Vomit bowl, IV fluids, nutrition feeds'], say: 'No tubes, drains or stoma bags around the bed.' },
+  { a: 'Patient overall', look: ['**Jaundice**, pallor', 'Cachexia; obesity', 'Lying still (peritonitis) vs writhing (colic)', 'Confusion (hepatic encephalopathy)'], say: 'The patient is comfortable at rest, not jaundiced or pale, and well nourished.' }
+], sum: 'The patient is comfortable at rest, alert, not jaundiced, pale or cachectic, with no tubes, drains or stoma bags at the bedside.', ref: T_O });
+OSCE.insp('gi-ex-abdo', 'hands', { areas: [
+  { a: 'Nails', look: ['**Clubbing** (IBD, cirrhosis, coeliac)', '**Leuconychia** (hypoalbuminaemia)', '**Koilonychia** (iron deficiency)'], say: 'No clubbing, leuconychia or koilonychia.' },
+  { a: 'Palms and skin', look: ['**Palmar erythema** (chronic liver disease)', '**Dupuytren’s contracture** (alcohol)', 'Palmar crease pallor', 'Bruising, scratch marks (cholestasis)'], say: 'No palmar erythema, Dupuytren’s, pallor or bruising.' },
+  { a: 'Flap and arms', look: ['**Asterixis** — hepatic flap', 'Spider naevi on the arms/upper chest', 'Needle-track marks'], say: 'No flap; no spider naevi or needle marks.' }
+], sum: 'There is no clubbing, leuconychia, koilonychia, palmar erythema, Dupuytren’s contracture, asterixis, spider naevi or scratch marks.', ref: T_O });
+OSCE.vids('gi-ex-abdo', 'hands', [{ y: AB, t: 80, l: 'Asterixis (liver flap)', ch: GMc, pt: 'Hold your arms straight out in front of you, cock your hands back like you’re stopping traffic, and hold that for 30 seconds.', ex: 'Watching for a coarse, irregular flapping of the hands.', norm: 'There is no asterixis.', ref: GM('Abdominal examination') }]);
+OSCE.insp('gi-ex-abdo', 'face', { areas: [
+  { a: 'Eyes', look: ['**Scleral icterus** (ask to look down, pull up the upper lid)', 'Conjunctival pallor', 'Xanthelasma (PBC); Kayser–Fleischer rings (Wilson)'], say: 'No scleral icterus or pallor.' },
+  { a: 'Mouth', look: ['Angular cheilitis, glossitis (iron/B12 deficiency)', 'Aphthous ulcers (IBD, coeliac)', 'Hydration; fetor hepaticus'], say: 'No angular cheilitis, glossitis or ulcers; mucosa is moist.' },
+  { a: 'Neck and chest', look: ['**Virchow’s node** (left supraclavicular — gastric cancer)', 'Parotid enlargement (alcohol)', '**Spider naevi** (> 5 significant), **gynaecomastia**, loss of body hair'], say: 'No lymphadenopathy, spider naevi or gynaecomastia.' }
+], sum: 'No jaundice, pallor, oral signs, supraclavicular lymphadenopathy, parotid enlargement, spider naevi or gynaecomastia.', ref: T_O });
+OSCE.insp('gi-ex-abdo', 'insp', { areas: [
+  { a: 'Shape (look across at the level of the bed)', look: ['Distension — the 5 Fs: fat, fluid, faeces, flatus, fetus', 'Visible masses, peristalsis (obstruction), pulsation (AAA)'], say: 'The abdomen is not distended, with no visible masses, peristalsis or pulsation.' },
+  { a: 'Scars and stomas', look: ['Midline laparotomy, Kocher, Lanz/gridiron, laparoscopic port scars', 'Stoma (ileostomy RIF, spouted; colostomy LIF, flush)'], say: 'No scars or stomas.' },
+  { a: 'Skin and veins', look: ['**Caput medusae** (portal hypertension)', 'Striae, bruising (Grey Turner/Cullen — pancreatitis)'], say: 'No dilated veins or bruising.' },
+  { a: 'Hernial orifices (cough)', look: ['Cough impulse at the groin, umbilicus and incisions'], say: 'No hernias on coughing.' }
+], sum: 'The abdomen is flat and moves with respiration, with no scars, stomas, distension, visible masses, pulsation, dilated veins or hernias on coughing.', ref: T_O + '; ' + GM('Abdominal examination') });
+OSCE.vids('gi-ex-abdo', 'palp', [{ y: AB, t: 214, l: 'Light and deep palpation', ch: GMc, pt: 'I’m going to press on your tummy. Is there any pain anywhere? I’ll start away from any sore area — just tell me if anything hurts.', ex: 'Kneeling at bed level, palpating all nine regions lightly then deeply, watching the patient’s face.', norm: 'The abdomen is soft and non-tender with no guarding or masses.', ref: GM('Abdominal examination') }]);
+OSCE.vids('gi-ex-abdo', 'liver', [{ y: 'y6ncm72-4Ak', t: 215, l: 'Palpating the liver from the RIF', ch: GMc, pt: 'Take deep breaths in and out for me.', ex: 'Starting in the right iliac fossa, moving up a finger-breadth with each breath, feeling for the edge with the radial border of my index finger.', norm: 'The liver is not palpable; percussion span is normal.', meas: 'If palpable, report **distance below the costal margin in cm** (or finger-breadths) in the mid-clavicular line, and **edge** (smooth/irregular), **consistency**, **tenderness**, **pulsatility**.', ref: GM('Lymphoreticular examination') }]);
+OSCE.vids('gi-ex-abdo', 'spleen', [{ y: 'y6ncm72-4Ak', t: 232, l: 'Palpating the spleen', ch: GMc, pt: 'Deep breath in for me… and out.', ex: 'From the right iliac fossa diagonally towards the left costal margin; if not felt, I roll the patient onto the right side.', norm: 'The spleen is not palpable.', meas: 'If palpable, report **cm below the left costal margin** towards the RIF, a **notch**, and that I **can’t get above it**.', ref: GM('Lymphoreticular examination') }]);
+OSCE.vids('gi-ex-abdo', 'kid', [{ y: '2cIO0A9Yr1E', l: 'Balloting the kidneys', ch: 'Top Hat Tutorials', pt: 'One hand under your back, one on your tummy — deep breath in.', norm: 'The kidneys are not ballotable; the aorta is not expansile.', ref: 'Top Hat Tutorials: Balloting the kidneys' }]);
+OSCE.vids('gi-ex-abdo', 'asc', [
+  { y: AB, t: 336, l: 'Percussion of liver, spleen and bladder', ch: GMc, pt: 'I’m going to tap on your tummy now.', norm: 'Liver span normal; no splenic or bladder dullness.', meas: 'Liver span: percuss down the mid-clavicular line from the chest and up from the RIF — report span in **cm** (normal ≈ 6–12 cm in the mid-clavicular line).', ref: GM('Abdominal examination') },
+  { y: 'gY30zcQYcj8', l: 'Shifting dullness', ch: 'André Mansoor', pt: 'Please roll onto your side towards me and stay there for a few seconds.', norm: 'No shifting dullness.', ref: 'André Mansoor: Shifting dullness to detect ascites' }
+]);
+OSCE.vids('gi-ex-abdo', 'ausc', [{ y: AB, t: 415, l: 'Auscultation: bowel sounds and bruits', ch: GMc, pt: 'I’m going to listen to your tummy now.', ex: 'Bowel sounds below the umbilicus (up to 1–2 minutes if absent), then aortic and renal bruits.', norm: 'Normal bowel sounds; no bruits.', ref: GM('Abdominal examination') }]);
+OSCE.vids('gi-ex-dre', 'insert', [{ y: 'JXQrhIaEN4E', l: 'Rectal examination (PR)', ch: GMc, pt: 'You’ll feel my finger now — it may feel cold and a bit uncomfortable. Tell me if you want me to stop.', ex: 'Chaperone present; finger inserted gently, rotating 360°, then anteriorly for the prostate.', norm: 'Normal anal tone, no masses, smooth non-tender prostate of normal size with a palpable median sulcus; normal-coloured stool on the glove with no blood or mucus.', ref: GM('Rectal examination') }]);
+OSCE.insp('gi-ex-dre', 'insp', { areas: [
+  { a: 'Perianal skin', look: ['Excoriation, skin tags, warts, rash'], say: 'Perianal skin is normal.' },
+  { a: 'Anal margin', look: ['**Fissure** (usually posterior midline), fistula opening, abscess', 'External haemorrhoids'], say: 'No fissures, fistulae or haemorrhoids.' },
+  { a: 'On bearing down', look: ['Prolapsing haemorrhoids or rectal prolapse'], say: 'No prolapse on straining.' }
+], sum: 'The perianal skin is normal, with no fissures, fistulae, skin tags, haemorrhoids or prolapse on straining.', ref: T_O + '; ' + GM('Rectal examination') });
+
+}
+</script>
+<script>/* f2-walk-endo-hem-msk.js */
+{
+/* Added walkthrough content — Endocrine, Haematology/Oncology, MSK/Rheumatology. Videos checked 9 Dec 2026 via YouTube oEmbed. */
+const T_O = 'Talley & O’Connor’s Clinical Examination (9th ed.); Macleod’s Clinical Examination (15th ed.)';
+const GM = (guide) => `Geeky Medics OSCE guide: ${guide} (video chapters)`;
+const GMc = 'Geeky Medics', TH = 'ziaYBkgEZNU', LR = 'y6ncm72-4Ak', HW = 'sypBEG9F6uU', KN = '17ZKya9yR2Y', SH = 'vu1vuugtvIo', SP = '5_txE56X2-8', HIP = 'Hkqr3mg6IWQ', ANK = 'NZocTa8RqR8';
+const APLEY = 'Apley & Solomon’s System of Orthopaedics and Trauma (10th ed.) — “look, feel, move”';
+const EULAR = 'Arthritis Research UK/Versus Arthritis: Clinical assessment of the musculoskeletal system (GALS/REMS)';
+
+/* ---------- Thyroid ---------- */
+OSCE.insp('en-ex-thyroid', 'gen', { areas: [
+  { a: 'Patient overall', look: ['Restless, anxious, sweaty, thin (hyperthyroid)', 'Slow, overweight, dry coarse skin, hoarse voice (hypothyroid)', 'Dress inappropriate for room temperature'], say: 'The patient is calm, of normal build and appropriately dressed.' },
+  { a: 'Nails', look: ['**Thyroid acropachy** (clubbing-like — Graves’)', '**Onycholysis** (Plummer’s nails)'], say: 'No acropachy or onycholysis.' },
+  { a: 'Skin of the hands', look: ['Warm, sweaty palms (hyper) vs cool, dry (hypo)', 'Palmar erythema', 'Vitiligo (autoimmune)'], say: 'Hands are warm and dry; no palmar erythema or vitiligo.' },
+  { a: 'Tremor', look: ['**Fine tremor** — arms outstretched, sheet of paper on the hands'], say: 'No tremor.' },
+  { a: 'Pulse', look: ['Tachycardia or **atrial fibrillation** (hyper); bradycardia (hypo)'], say: 'Pulse 72, regular.' }
+], sum: 'The patient is calm and appropriately dressed; the hands are warm and dry with no acropachy, onycholysis, vitiligo or tremor, and the pulse is 72 and regular — clinically euthyroid peripherally.', ref: T_O + '; ' + GM('Thyroid status examination') });
+OSCE.vids('en-ex-thyroid', 'gen', [{ y: TH, t: 45, l: 'Hands, tremor and pulse', ch: GMc, pt: 'Hold your arms straight out in front of you with your fingers spread — I’m going to rest a sheet of paper on your hands.', ex: 'Looking for a fine tremor, then feeling the palms and the radial pulse.', norm: 'No tremor; warm, dry palms; pulse regular at 72.', ref: GM('Thyroid status examination') }]);
+OSCE.insp('en-ex-thyroid', 'eyes', { areas: [
+  { a: 'From the front', look: ['**Lid retraction** (sclera visible above the iris)', 'Periorbital oedema, chemosis, conjunctival injection'], say: 'No lid retraction or periorbital swelling.' },
+  { a: 'From the side and above', look: ['**Exophthalmos/proptosis** (sclera visible below the iris; look from above/behind)'], say: 'No proptosis.' },
+  { a: 'Movement', look: ['**Lid lag** on following a finger downward', 'Restricted movement/diplopia (ophthalmoplegia)'], say: 'No lid lag; full eye movements without diplopia.' }
+], sum: 'There is no lid retraction, proptosis, chemosis, lid lag or ophthalmoplegia.', ref: T_O + '; EUGOGO 2021 Guidelines for Graves’ orbitopathy' });
+OSCE.vids('en-ex-thyroid', 'eyes', [{ y: TH, t: 138, l: 'Eye movements and lid lag', ch: GMc, pt: 'Keep your head still and follow my finger with your eyes only. Tell me if you see double or if it hurts.', ex: 'Testing an H pattern, then moving my finger from high to low to look for lid lag.', norm: 'Eye movements are full with no diplopia; there is no lid lag.', ref: GM('Thyroid status examination') }]);
+OSCE.insp('en-ex-thyroid', 'insp', { areas: [
+  { a: 'Neck at rest', look: ['Midline or lateral swelling; scar (thyroidectomy — collar incision)', 'Skin changes; dilated veins'], say: 'No visible swelling or scars.' },
+  { a: 'On swallowing', look: ['**Goitre/thyroid nodule moves up** with swallowing'], say: 'No swelling moves with swallowing.' },
+  { a: 'On tongue protrusion', look: ['**Thyroglossal cyst moves up** with tongue protrusion'], say: 'No swelling moves with tongue protrusion.' }
+], sum: 'There is no visible neck swelling or scar, and nothing moves on swallowing or tongue protrusion.', ref: T_O });
+OSCE.vids('en-ex-thyroid', 'palp', [{ y: TH, t: 212, l: 'Palpating the thyroid from behind', ch: GMc, pt: 'I’m going to stand behind you and feel your neck. Is it sore anywhere? Take a sip of water and hold it in your mouth… now swallow.', ex: 'Neck slightly flexed; palpating both lobes and the isthmus, then repeating with swallowing.', norm: 'The thyroid is not palpably enlarged and there are no nodules.', meas: 'If enlarged: **diffuse vs nodular**, **size** (cm) of any nodule, **consistency**, **tenderness**, and whether you **can get below it** (retrosternal extension).', ref: GM('Thyroid status examination') }]);
+OSCE.vids('en-ex-thyroid', 'nodes', [{ y: 'SOACjGGAeTY', l: 'Head and neck lymph node palpation', ch: GMc, pt: 'I’m going to feel the glands in your neck now, from behind.', ex: 'Systematically: submental, submandibular, pre- and post-auricular, occipital, anterior and posterior cervical chains, supraclavicular.', norm: 'No cervical lymphadenopathy; the trachea is central.', ref: GM('Head and neck lymph node examination') }]);
+
+/* ---------- Diabetes ---------- */
+OSCE.insp('en-ex-dm', 'gen', { areas: [
+  { a: 'Patient overall', look: ['Body habitus: central obesity, acanthosis nigricans (insulin resistance)', 'Lipodystrophy, cushingoid features, acromegalic features (secondary causes)', 'Walking aids, amputations'], say: 'The patient is of normal build with no acanthosis or syndromic features.' },
+  { a: 'Surroundings', look: ['Glucose meter, insulin pens, CGM sensor (upper arm)', 'Special footwear'], say: 'No diabetic equipment visible.' }
+], sum: 'The patient is of normal build with no acanthosis nigricans, cushingoid or acromegalic features, amputations or diabetic equipment visible.', ref: 'ADA Standards of Care in Diabetes 2026 — Comprehensive medical evaluation; ' + T_O });
+OSCE.insp('en-ex-dm', 'hands', { areas: [
+  { a: 'Nails and skin', look: ['Finger-prick marks on the pulps', 'Necrobiosis/skin infections; Dupuytren’s'], say: 'No finger-prick marks or skin lesions.' },
+  { a: 'Fingers and joints', look: ['**Prayer sign** — cannot oppose palms (cheiroarthropathy)', 'Trigger finger'], say: 'Prayer sign negative.' },
+  { a: 'Palms and muscle bulk', look: ['Small-muscle wasting (neuropathy, carpal tunnel)'], say: 'No wasting.' }
+], sum: 'No finger-prick marks, skin lesions, cheiroarthropathy (prayer sign negative) or small-muscle wasting.', ref: T_O });
+OSCE.insp('en-ex-dm', 'feet', { areas: [
+  { a: 'Nails', look: ['Fungal infection, thickening, ingrown nails'], say: 'Nails healthy.' },
+  { a: 'Skin', look: ['Dry, cracked skin; **callus**; colour; hair loss'], say: 'Skin intact, no callus.' },
+  { a: 'Between toes and heels', look: ['**Ulcers**, maceration, fissures'], say: 'No ulcers, including between the toes and on the heels.' },
+  { a: 'Shape', look: ['Claw toes, **Charcot** deformity, amputations'], say: 'No deformity.' }
+], sum: 'Both feet are healthy: nails normal, skin intact without callus, no ulceration between the toes or on the heels, and no deformity.', ref: 'NICE NG19; IWGDF 2023 Guidelines' });
+OSCE.vids('en-ex-dm', 'feet', [{ y: '_BQdeaEHfZc', t: 62, l: 'Foot pulses', ch: GMc, pt: 'I’m going to feel the pulses on your feet.', norm: 'Dorsalis pedis and posterior tibial pulses present bilaterally; feet are warm.', ref: GM('Diabetic foot examination') }]);
+OSCE.vids('en-ex-dm', 'neuro', [{ y: '_BQdeaEHfZc', t: 82, l: '10 g monofilament (and proprioception from 3:03)', ch: GMc, pt: 'I’ll touch your chest with this first so you know the feeling. Now close your eyes and say “yes” whenever you feel it on your feet.', ex: 'Monofilament perpendicular until it bends, 1–2 seconds, avoiding callus.', norm: 'Protective sensation intact at all sites bilaterally.', meas: 'Report **sites felt / sites tested** per foot.', ref: GM('Diabetic foot examination') + '; IWGDF 2023 Guidelines' }]);
+OSCE.vids('en-ex-dm', 'eyes', [{ y: '7sfKrslAPPY', l: 'Fundoscopy (direct ophthalmoscopy)', ch: GMc, pt: 'Please keep looking at that point on the wall, even if my head gets in the way. I’ll come quite close to you.', ex: 'Right eye with my right eye; red reflex first, then disc, vessels, four quadrants and macula.', norm: 'Red reflex present; disc pink with clear margins; no haemorrhages, exudates, cotton-wool spots or new vessels.', ref: GM('Fundoscopy') }]);
+
+/* ---------- Haematology ---------- */
+OSCE.insp('ho-ex-hem', 'gen', { areas: [
+  { a: 'Patient overall', look: ['Pallor, jaundice (haemolysis), plethora (polycythaemia)', 'Cachexia, fever, sweats', 'Bruising or petechiae visible on exposed skin'], say: 'The patient looks well, not pale, jaundiced or plethoric.' },
+  { a: 'Surroundings', look: ['Blood transfusion, central line/PICC, antibiotics', 'Isolation (neutropenia)'], say: 'No transfusion, lines or isolation precautions.' }
+], sum: 'The patient looks well, with no pallor, jaundice, plethora, cachexia or bruising, and no transfusion or central lines.', ref: T_O });
+OSCE.insp('ho-ex-hem', 'hands', { areas: [
+  { a: 'Nails', look: ['**Koilonychia** (iron deficiency)', 'Clubbing', 'Nail-bed pallor'], say: 'No koilonychia, clubbing or nail-bed pallor.' },
+  { a: 'Skin and palms', look: ['**Palmar crease pallor** — compare with your own', 'Petechiae, purpura, bruising', 'Lymphoedema'], say: 'No palmar crease pallor, petechiae or bruising.' },
+  { a: 'Fingers and joints', look: ['Rheumatoid changes (Felty)', 'Gouty tophi (myeloproliferative)', 'Haemophilic arthropathy (large joints)'], say: 'No joint changes.' }
+], sum: 'There is no koilonychia, clubbing, palmar pallor, petechiae, purpura or joint deformity.', ref: T_O });
+OSCE.insp('ho-ex-hem', 'face', { areas: [
+  { a: 'Eyes', look: ['Conjunctival pallor; scleral icterus', 'Subconjunctival haemorrhage'], say: 'No pallor or icterus.' },
+  { a: 'Mouth', look: ['**Angular cheilitis**, **glossitis** (iron/B12/folate)', '**Gum hypertrophy** (AML M4/M5)', 'Gum bleeding, mucosal petechiae, ulcers, candida (neutropenia)'], say: 'No angular cheilitis, glossitis, gum hypertrophy, bleeding or ulcers.' }
+], sum: 'No pallor, icterus, angular cheilitis, glossitis, gum hypertrophy, mucosal bleeding or ulceration.', ref: T_O });
+OSCE.vids('ho-ex-hem', 'nodes', [
+  { y: LR, t: 36, l: 'Cervical, axillary, epitrochlear and inguinal nodes', ch: GMc, pt: 'I’m going to feel for glands in your neck, under your arms and in your groin. I’ll support your arm — let it go relaxed.', ex: 'Supporting the arm to relax the axilla and palpating the five axillary groups.', norm: 'No palpable lymphadenopathy in the cervical, axillary, epitrochlear or inguinal regions.', meas: 'For any node: **site, size (cm), consistency (rubbery/hard), tenderness, mobility/fixity, matting**.', ref: GM('Lymphoreticular examination') },
+  { y: 'MUcQ344kWRM', l: 'Axillary lymph node palpation (clip)', ch: GMc, pt: 'Let your arm rest on mine and relax completely.', norm: 'No axillary lymphadenopathy.', ref: GM('Axillary lymph node palpation') }
+]);
+OSCE.vids('ho-ex-hem', 'liver', [{ y: LR, t: 215, l: 'Liver palpation and percussion', ch: GMc, pt: 'Deep breaths in and out for me.', norm: 'The liver is not palpable.', meas: 'Report **cm below the right costal margin** in the mid-clavicular line and **liver span** by percussion.', ref: GM('Lymphoreticular examination') }]);
+OSCE.vids('ho-ex-hem', 'spleen', [{ y: LR, t: 232, l: 'Spleen palpation', ch: GMc, pt: 'Deep breath in… and out. Now please roll onto your right side towards me.', ex: 'From the RIF towards the left costal margin, then repeating with the patient rolled to the right.', norm: 'The spleen is not palpable.', meas: 'Report **cm below the left costal margin**; note a notch and that you cannot get above it.', ref: GM('Lymphoreticular examination') }]);
+OSCE.insp('ho-ex-lump', 'insp', { areas: [
+  { a: 'Site and number', look: ['Anatomical triangle (anterior/posterior), midline vs lateral', 'Single vs multiple'], say: '(Describe — there is no normal lump.) A single swelling in the right anterior triangle.' },
+  { a: 'Size and shape', look: ['Measure in cm; round, oval, irregular'], say: 'About 2 × 2 cm, oval.' },
+  { a: 'Skin over it', look: ['Colour change, scars, punctum (epidermoid cyst), sinus, ulceration'], say: 'Overlying skin is normal.' },
+  { a: 'Movement', look: ['With **swallowing** (thyroid) and **tongue protrusion** (thyroglossal cyst)'], say: 'It does not move with swallowing or tongue protrusion.' }
+], sum: 'There is a single 2 × 2 cm oval swelling in the right anterior triangle with normal overlying skin, not moving with swallowing or tongue protrusion.', ref: T_O + '; ' + GM('Neck lump examination') });
+OSCE.vids('ho-ex-lump', 'palp', [{ y: 'TL5dnlefRnc', l: 'Neck lump examination', ch: GMc, pt: 'Is the lump tender? I’m going to feel it gently with my fingers.', ex: 'Temperature, tenderness, consistency, contour, fixity to skin and muscle (tense the sternocleidomastoid), fluctuance, transillumination, pulsatility.', norm: '(For the description) Non-tender, smooth, rubbery, mobile, not fixed, not pulsatile, does not transilluminate.', meas: 'Use **2T + 2C + 2F**: temperature, tenderness; consistency, contour; fluctuance, fixity — then transillumination, pulsatility and bruit.', ref: GM('Neck lump examination') }]);
+OSCE.vids('ho-ex-lump', 'cervical', [{ y: 'SOACjGGAeTY', l: 'Head and neck lymph nodes', ch: GMc, pt: 'I’m going to stand behind you — tilt your head forward slightly and relax.', norm: 'No cervical or supraclavicular lymphadenopathy.', ref: GM('Head and neck lymph node examination') }]);
+OSCE.vids('ho-ex-lump', 'axilla', [{ y: 'MUcQ344kWRM', l: 'Axillary lymph nodes', ch: GMc, pt: 'Let your arm rest completely on mine.', norm: 'No axillary lymphadenopathy.', ref: GM('Axillary lymph node palpation') }]);
+
+/* ---------- MSK / Rheumatology ---------- */
+OSCE.insp('mk-ex-hand', 'gen', { areas: [
+  { a: 'Patient overall', look: ['Other joints involved, walking aids, splints', '**Psoriatic plaques** (elbows, scalp, umbilicus)', 'Cushingoid (steroids), rheumatoid nodules at the elbows'], say: 'The patient looks well with no splints, rashes or nodules at the elbows.' }
+], sum: 'The patient looks well with no splints, walking aids, psoriatic plaques or rheumatoid nodules.', ref: APLEY + '; ' + EULAR });
+OSCE.insp('mk-ex-hand', 'dorsal', { areas: [
+  { a: 'Nails', look: ['**Pitting** and **onycholysis** (psoriatic arthritis)', 'Nail-fold infarcts (vasculitis), periungual erythema', 'Clubbing'], say: 'No nail pitting, onycholysis or nail-fold infarcts.' },
+  { a: 'Skin', look: ['Psoriatic plaques, thin skin and bruising (steroids)', 'Scars (carpal tunnel release, joint replacement, tendon repair)', 'Erythema over joints (septic or gouty arthritis)'], say: 'Skin is normal with no scars or erythema.' },
+  { a: 'Fingers and joints', look: ['**RA:** ulnar deviation, MCP subluxation, **swan-neck**, **boutonnière**, Z-thumb (symmetrical MCP/PIP)', '**OA:** **Heberden’s** (DIP) and **Bouchard’s** (PIP) nodes, squaring of the thumb base', '**Psoriatic:** DIP disease, **dactylitis** (sausage digit), arthritis mutilans', '**Gout:** asymmetrical swelling, **tophi**'], say: 'No joint swelling or deformity; fingers are straight with no nodes, dactylitis or tophi.' },
+  { a: 'Wrists and muscle bulk (dorsal)', look: ['Wrist swelling, prominent ulnar styloid', '**Dorsal interosseous wasting** (guttering between metacarpals — RA, ulnar nerve)'], say: 'No wrist swelling or interosseous wasting.' }
+], sum: 'From the dorsal aspect: no nail pitting or onycholysis, normal skin with no scars, no joint swelling or deformity (no ulnar deviation, swan-neck, boutonnière, Heberden’s or Bouchard’s nodes, dactylitis or tophi) and no interosseous wasting.', ref: APLEY + '; ' + GM('Hand and wrist examination') + '; ' + EULAR });
+OSCE.insp('mk-ex-hand', 'palm', { areas: [
+  { a: 'Skin', look: ['**Palmar erythema** (RA, liver disease)', 'Scars (carpal tunnel release)'], say: 'No palmar erythema or scars.' },
+  { a: 'Fingers', look: ['**Dupuytren’s** contracture (ring/little finger cords)', 'Trigger finger, flexor sheath swelling'], say: 'No Dupuytren’s contracture.' },
+  { a: 'Muscle bulk', look: ['**Thenar wasting** (median nerve — carpal tunnel)', '**Hypothenar wasting** (ulnar nerve)'], say: 'Thenar and hypothenar eminences are normal in bulk.' }
+], sum: 'The palms show no erythema, scars or Dupuytren’s contracture, and thenar and hypothenar muscle bulk is normal.', ref: APLEY + '; ' + GM('Hand and wrist examination') });
+OSCE.vids('mk-ex-hand', 'dorsal', [{ y: HW, t: 30, l: 'Hand inspection', ch: GMc, pt: 'Please rest your hands on the pillow, palms down, then turn them over for me.', ex: 'Inspecting nails, skin, joints and muscle bulk on both surfaces.', norm: 'No joint swelling, deformity, skin or nail changes, or muscle wasting.', ref: GM('Hand and wrist examination') }]);
+OSCE.vids('mk-ex-hand', 'feel', [{ y: HW, t: 116, l: 'MCP squeeze and joint palpation', ch: GMc, pt: 'Is there any pain in your hands? I’m going to gently squeeze across your knuckles — tell me if it hurts.', ex: 'MCP squeeze, then bimanual palpation of each MCP, PIP and DIP joint, the wrist and the anatomical snuffbox.', norm: 'The hands are of normal temperature; MCP squeeze is non-tender; no synovitis or tenderness of any joint.', ref: GM('Hand and wrist examination') }]);
+OSCE.vids('mk-ex-hand', 'move', [{ y: HW, t: 205, l: 'Active and passive movements', ch: GMc, pt: 'Make a fist… now spread your fingers. Put your palms together like praying, then back to back.', norm: 'Full active and passive range of movement at the wrist and fingers without pain.', ref: GM('Hand and wrist examination') }]);
+OSCE.vids('mk-ex-hand', 'func', [{ y: HW, t: 264, l: 'Hand function', ch: GMc, pt: 'Can you pick up this coin? Now undo this button for me.', norm: 'Grip, pinch and fine motor function are normal.', ref: GM('Hand and wrist examination') }]);
+OSCE.vids('mk-ex-hand', 'nerve', [{ y: HW, t: 290, l: 'Tinel’s and Phalen’s tests', ch: GMc, pt: 'I’m going to tap over your wrist — tell me if you feel tingling in your fingers. Now hold the backs of your hands together like this for one minute.', ex: 'Tinel’s over the carpal tunnel; Phalen’s with wrists fully flexed for 60 seconds.', norm: 'Tinel’s and Phalen’s tests are negative.', ref: GM('Hand and wrist examination') }]);
+
+OSCE.insp('mk-ex-gals', 'insp', { areas: [
+  { a: 'From behind', look: ['Shoulder and gluteal muscle bulk, spine straightness (scoliosis)', 'Iliac crest levels; popliteal swelling; hindfoot (Achilles, heel valgus)'], say: 'From behind: normal muscle bulk, straight spine, level iliac crests, no popliteal swelling, normal hindfoot.' },
+  { a: 'From the side', look: ['Cervical lordosis, thoracic kyphosis, lumbar lordosis', 'Knee hyperextension or flexion deformity'], say: 'Normal spinal curves; no knee deformity.' },
+  { a: 'From the front', look: ['Shoulder bulk, elbow extension, quadriceps bulk', 'Knee swelling/deformity (varus/valgus), foot arches'], say: 'Normal shoulders, elbows, quadriceps and knees; normal arches.' },
+  { a: 'Skin and nails (rheum screen)', look: ['Psoriasis, nail pitting, rashes, nodules, tophi'], say: 'No rashes, nodules or nail changes.' }
+], sum: 'On inspection from behind, the side and the front, muscle bulk is normal, the spine is straight with normal curves, the iliac crests are level, and there is no joint swelling, deformity, rash or nail change.', ref: EULAR + '; Doherty M et al. Ann Rheum Dis 1992 (GALS screen)' });
+OSCE.insp('mk-ex-shoulder', 'look', { areas: [
+  { a: 'Front', look: ['Asymmetry, **step deformity** (AC joint), clavicle', 'Deltoid wasting (axillary nerve), swelling'], say: 'Symmetrical shoulders, no deformity or swelling.' },
+  { a: 'Side', look: ['Posture, anterior/posterior swelling'], say: 'Normal from the side.' },
+  { a: 'Back', look: ['**Supraspinatus/infraspinatus wasting** (cuff tear, suprascapular nerve)', '**Scapular winging** (long thoracic nerve)'], say: 'No muscle wasting or winging.' },
+  { a: 'Axilla and skin', look: ['Scars (arthroscopy portals, deltopectoral approach), bruising, swelling'], say: 'No scars or swelling in the axilla.' }
+], sum: 'From the front, side and back, both shoulders are symmetrical with no deformity, swelling, muscle wasting, winging or scars.', ref: APLEY + '; ' + GM('Shoulder examination') });
+OSCE.vids('mk-ex-shoulder', 'feel', [{ y: SH, t: 76, l: 'Palpating the shoulder', ch: GMc, pt: 'Is there any pain? I’ll feel along the bones of your shoulder — tell me if anything is tender.', ex: 'Sternoclavicular joint → clavicle → AC joint → acromion → coracoid → greater tuberosity → bicipital groove → spine of scapula.', norm: 'Normal temperature; no tenderness over the bony landmarks or joints.', ref: GM('Shoulder examination') }]);
+OSCE.vids('mk-ex-shoulder', 'active', [{ y: SH, t: 131, l: 'Active movements', ch: GMc, pt: 'Copy me: arms forward up to the ceiling… out to the side… scratch your back… hands behind your head…', norm: 'Full active range in flexion, extension, abduction, adduction, internal and external rotation, without pain.', meas: 'Normal ranges to quote: flexion ~180°, abduction ~180°, external rotation ~60–90°.', ref: GM('Shoulder examination') }]);
+OSCE.vids('mk-ex-shoulder', 'passive', [{ y: SH, t: 205, l: 'Passive movements', ch: GMc, pt: 'Let your arm go floppy — I’ll move it for you.', ex: 'Loss of passive external rotation suggests adhesive capsulitis or OA.', norm: 'Full passive range of movement with no pain or crepitus.', ref: GM('Shoulder examination') }]);
+OSCE.vids('mk-ex-shoulder', 'cuff', [{ y: SH, t: 240, l: 'Rotator cuff: empty can, external rotation, lift-off', ch: GMc, pt: 'Arms out at this angle, thumbs pointing down — stop me pushing them down… Now push your hands outward against mine… Now put the back of your hand on your back and lift it away.', ex: 'Supraspinatus (Jobe/empty can), infraspinatus/teres minor (resisted ER), subscapularis (Gerber lift-off).', norm: 'Rotator cuff strength is normal and pain-free.', ref: GM('Shoulder examination') }]);
+OSCE.vids('mk-ex-shoulder', 'imp', [{ y: SH, t: 260, l: 'Painful arc', ch: GMc, pt: 'Raise your arm slowly out to the side and tell me if and where it hurts.', ex: 'Pain between ~60° and 120° suggests subacromial impingement.', norm: 'No painful arc.', ref: GM('Shoulder examination') }]);
+
+OSCE.insp('mk-ex-knee', 'look', { areas: [
+  { a: 'Standing — front', look: ['**Varus/valgus** alignment', 'Quadriceps wasting', 'Swelling, scars (arthroscopy portals, midline TKR)'], say: 'Normal alignment, no swelling, wasting or scars.' },
+  { a: 'Standing — behind', look: ['**Baker’s cyst** in the popliteal fossa'], say: 'No popliteal swelling.' },
+  { a: 'Gait', look: ['Antalgic gait, stiff knee'], say: 'Normal gait.' },
+  { a: 'Supine', look: ['Fixed flexion deformity, effusion (loss of the medial dimple)', 'Erythema (septic, gout), prepatellar bursitis'], say: 'No effusion, erythema or fixed flexion.' }
+], sum: 'Standing, the knees are normally aligned without quadriceps wasting, swelling, scars or popliteal swelling; gait is normal; supine there is no effusion, erythema or fixed flexion deformity.', ref: APLEY + '; ' + GM('Knee examination') });
+OSCE.vids('mk-ex-knee', 'feel', [{ y: KN, t: 68, l: 'Palpation of the knee', ch: GMc, pt: 'Any pain in the knee? I’ll feel the temperature with the back of my hand, then along the joint line.', ex: 'Temperature compared with the thigh and shin; patella, quadriceps and patellar tendons, tibial tuberosity, then joint lines with the knee flexed (from 2:51).', norm: 'Normal temperature; no tenderness of the joint line, patella or tendons.', ref: GM('Knee examination') }]);
+OSCE.vids('mk-ex-knee', 'eff', [{ y: KN, t: 121, l: 'Patellar tap and sweep test', ch: GMc, pt: 'Keep your leg relaxed — I’m going to press on your kneecap.', ex: 'Emptying the suprapatellar pouch and tapping the patella (large effusion); sweep test for small effusions.', norm: 'There is no effusion — patellar tap and sweep test are negative.', ref: GM('Knee examination') }]);
+OSCE.vids('mk-ex-knee', 'move', [{ y: KN, t: 209, l: 'Active and passive movements', ch: GMc, pt: 'Bend your knee as far as you can… now straighten it.', norm: 'Full range from 0° to about 140° flexion without pain or crepitus.', meas: 'Report range as “**0 to X degrees**” and note any fixed flexion or hyperextension.', ref: GM('Knee examination') }]);
+OSCE.vids('mk-ex-knee', 'coll', [{ y: KN, t: 326, l: 'Collateral ligaments', ch: GMc, pt: 'Keep your leg relaxed — I’ll move your knee a little side to side.', ex: 'Valgus stress (MCL) and varus stress (LCL) at ~20–30° flexion.', norm: 'Collateral ligaments are intact with no laxity.', ref: GM('Knee examination') }]);
+OSCE.vids('mk-ex-knee', 'cruc', [
+  { y: KN, t: 274, l: 'Anterior and posterior drawer', ch: GMc, pt: 'Bend your knee up — I’m going to gently sit on your foot to keep it still, if that’s okay.', ex: 'Check for posterior sag first, then pull and push the tibia with the knee at 90°.', norm: 'Anterior and posterior drawer tests are negative.', ref: GM('Knee examination') },
+  { y: KN, t: 288, l: 'Lachman test', ch: GMc, pt: 'Relax your leg completely.', ex: 'Knee at ~20–30° flexion; stabilising the femur and drawing the tibia forward — a firm end point is normal.', norm: 'Lachman’s test is negative with a firm end point.', ref: GM('Knee examination') }
+]);
+OSCE.insp('mk-ex-hip', 'look', { areas: [
+  { a: 'Front', look: ['Pelvic tilt, rotation of the leg (shortened, externally rotated — fracture)', 'Quadriceps wasting', 'Scars'], say: 'Level pelvis, legs in neutral rotation, no wasting.' },
+  { a: 'Side', look: ['Increased lumbar lordosis (fixed flexion deformity)'], say: 'Normal lumbar lordosis.' },
+  { a: 'Back', look: ['Gluteal wasting, scoliosis', '**Posterior/lateral scars** (hip replacement)'], say: 'No gluteal wasting or scars.' }
+], sum: 'The pelvis is level and legs are in neutral rotation, with normal lumbar lordosis, no muscle wasting and no scars from the front, side or back.', ref: APLEY + '; ' + GM('Hip examination') });
+OSCE.vids('mk-ex-hip', 'trend', [{ y: 'xCVKkf17jXE', l: 'Trendelenburg’s test', ch: GMc, pt: 'Hold on to my hands and stand on your right leg, bending the left knee — hold it for 30 seconds.', ex: 'Watching whether the pelvis drops on the unsupported side (weak abductors of the standing leg).', norm: 'Trendelenburg’s test is negative on both sides.', ref: GM('Trendelenburg’s test') }]);
+OSCE.vids('mk-ex-hip', 'move', [{ y: HIP, l: 'Hip examination (full video)', ch: GMc, pt: 'I’m going to bend your hip and knee up — tell me if anything hurts.', norm: 'Full range of movement at both hips without pain.', meas: 'Typical ranges: flexion ~120°, abduction ~45°, adduction ~30°, internal rotation ~35°, external rotation ~45°.', ref: GM('Hip examination') }]);
+OSCE.vids('mk-ex-ankle', 'look', [{ y: ANK, l: 'Ankle and foot examination (full video)', ch: GMc, pt: 'Please take your shoes and socks off and stand for me.', norm: 'Normal alignment and arches, no swelling, deformity or skin changes.', ref: GM('Ankle and foot examination') }]);
+OSCE.insp('mk-ex-ankle', 'look', { areas: [
+  { a: 'Standing', look: ['Hindfoot valgus/varus, **pes planus/cavus**', 'Hallux valgus, claw/hammer toes'], say: 'Normal alignment and arches.' },
+  { a: 'Skin and nails', look: ['Callus, ulcers, swelling, bruising', 'Psoriatic nails; gouty tophi (1st MTP)'], say: 'Skin and nails normal; no swelling.' },
+  { a: 'Shoes', look: ['Abnormal wear patterns, insoles'], say: 'Normal shoe wear.' }
+], sum: 'Standing, the feet are normally aligned with normal arches, no toe deformity, swelling, skin or nail changes, and normal shoe wear.', ref: APLEY });
+OSCE.insp('mk-ex-spine', 'look', { areas: [
+  { a: 'From behind', look: ['**Scoliosis** (Adam’s forward-bend test — rib hump)', 'Muscle spasm, asymmetry, scars'], say: 'The spine is straight; no rib hump on forward bending.' },
+  { a: 'From the side', look: ['Loss of lumbar lordosis, increased kyphosis (“question-mark” posture — ankylosing spondylitis)'], say: 'Normal cervical and lumbar lordosis and thoracic kyphosis.' },
+  { a: 'Skin', look: ['Café-au-lait spots, hairy patch, scars'], say: 'No skin lesions or scars.' }
+], sum: 'The spine is straight with normal curves, no rib hump on forward bending, and no muscle spasm, scars or skin lesions.', ref: APLEY + '; ' + GM('Spine examination') });
+OSCE.vids('mk-ex-spine', 'feel', [{ y: SP, t: 73, l: 'Palpation of the spine', ch: GMc, pt: 'I’m going to press down your back — tell me if anything is tender.', norm: 'No spinous, paraspinal or sacroiliac tenderness.', ref: GM('Spine examination') }]);
+OSCE.vids('mk-ex-spine', 'move', [
+  { y: SP, t: 125, l: 'Active spinal movements', ch: GMc, pt: 'Bend forward and touch your toes… lean back… slide your hand down the side of your leg… twist round while I hold your hips.', norm: 'Full range of spinal movement without pain.', ref: GM('Spine examination') },
+  { y: 'GTVnlhyUWxk', l: 'Schober’s test', ch: GMc, pt: 'I’m going to make two small marks on your back, then ask you to bend forward as far as you can.', ex: 'Marks at the dimples of Venus (L5) and 10 cm above; remeasuring in full flexion.', norm: 'Schober’s test is normal.', meas: 'Report the **distance on full flexion**: “The marks moved from 10 to **15 cm** — an increase of 5 cm.” An increase of **< 5 cm** suggests reduced lumbar flexion (e.g., ankylosing spondylitis).', ref: GM('Schober’s test') }
+]);
+OSCE.vids('mk-ex-spine', 'slr', [{ y: SP, t: 226, l: 'Straight leg raise', ch: GMc, pt: 'Keep your leg straight and relaxed — I’m going to lift it. Tell me if you get pain going down the leg.', ex: 'Raising the straight leg; pain radiating below the knee between 30° and 70° suggests L4–S1 root irritation.', norm: 'Straight leg raise is negative bilaterally to 80°.', meas: 'Report the **angle** at which radicular pain occurs and whether **dorsiflexion (Bragard)** reproduces it.', ref: GM('Spine examination') }]);
+OSCE.vids('mk-ex-spine', 'fem', [{ y: SP, t: 252, l: 'Femoral nerve stretch test', ch: GMc, pt: 'Please lie on your front. I’m going to bend your knee — tell me if you get pain in the front of your thigh.', norm: 'Femoral stretch test is negative.', ref: GM('Spine examination') }]);
+
+}
+</script>
+<script>/* f3-walk-neuro-ent-eye.js */
+{
+/* Added walkthrough content — Neurology, ENT, Ophthalmology, elbow. Videos checked 9 Dec 2026 via YouTube oEmbed. */
+const T_O = 'Talley & O’Connor’s Clinical Examination (9th ed.); Macleod’s Clinical Examination (15th ed.)';
+const GM = (guide) => `Geeky Medics OSCE guide: ${guide} (video chapters)`;
+const GMc = 'Geeky Medics', UL = '4uAAjYzi7SY', LL = 'IdmQSVZN05I', CN = 'yZ5kV7dJoZw', EAR = 'UvOcBxhdIVc', EYE = 'YqL6IMGE5os';
+const MRC = 'MRC muscle power scale (Medical Research Council, “Aids to the examination of the peripheral nervous system”)';
+
+/* ---------- Upper limb ---------- */
+OSCE.insp('nr-ex-ul', 'insp', { areas: [
+  { a: 'Surroundings and posture', look: ['Walking aids, wheelchair, splints', 'Flexed arm posture (UMN — e.g., stroke)'], say: 'No aids; normal posture.' },
+  { a: 'Skin and scars', look: ['Scars (cervical spine, carpal tunnel, ulnar transposition)', 'Neurofibromas, café-au-lait spots'], say: 'No scars or skin lesions.' },
+  { a: 'Muscle bulk', look: ['**Wasting** — thenar (median), first dorsal interosseous/hypothenar (ulnar), shoulder girdle', 'Asymmetry'], say: 'Muscle bulk is normal and symmetrical.' },
+  { a: 'Involuntary movements', look: ['**Fasciculations** (LMN/MND) — watch for 30 s', '**Tremor** — rest (Parkinson’s), postural, intention; chorea, myoclonus'], say: 'No fasciculations or tremor.' }
+], sum: 'There are no scars or skin lesions, muscle bulk is normal and symmetrical, and there are no fasciculations, tremor or abnormal posture.', ref: T_O + '; ' + GM('Upper limb neurological examination') });
+OSCE.vids('nr-ex-ul', 'drift', [{ y: UL, t: 47, l: 'Pronator drift', ch: GMc, pt: 'Hold your arms straight out in front, palms up, and close your eyes — keep them there for 20 seconds.', ex: 'Watching for one arm drifting down and pronating (pyramidal weakness).', norm: 'There is no pronator drift.', ref: GM('Upper limb neurological examination') }]);
+OSCE.vids('nr-ex-ul', 'tone', [{ y: UL, t: 62, l: 'Tone', ch: GMc, pt: 'Let your arm go completely floppy — let me do all the work.', ex: 'Moving the wrist, elbow and shoulder through their range at varying speeds; supinator catch for spasticity.', norm: 'Tone is normal in both upper limbs.', ref: GM('Upper limb neurological examination') }]);
+OSCE.vids('nr-ex-ul', 'power', [{ y: UL, t: 81, l: 'Power by myotome', ch: GMc, pt: 'Push against me… pull me towards you… don’t let me move you.', ex: 'Shoulder abduction C5, elbow flexion C5/6, elbow extension C7, wrist extension C6, finger extension C7, finger flexion C8, finger abduction T1 — comparing sides.', norm: 'Power is 5/5 throughout both upper limbs.', meas: 'Grade on the **MRC scale (0–5)** for each movement and side; e.g., “Right elbow flexion **4/5**.”', ref: GM('Upper limb neurological examination') + '; ' + MRC }]);
+OSCE.vids('nr-ex-ul', 'reflex', [{ y: UL, t: 162, l: 'Reflexes: biceps, supinator, triceps', ch: GMc, pt: 'Let your arm relax on your lap — I’m going to tap with the hammer.', ex: 'Biceps C5/6, supinator C6, triceps C7; reinforcement (clench teeth) if absent.', norm: 'Reflexes are present and symmetrical (2+).', meas: 'Grade **0 absent, 1+ reduced, 2+ normal, 3+ brisk, 4+ with clonus**; state if present only with reinforcement.', ref: GM('Upper limb neurological examination') + '; ' + T_O }]);
+OSCE.vids('nr-ex-ul', 'sens', [{ y: UL, t: 192, l: 'Sensation: light touch, pinprick, vibration, proprioception', ch: GMc, pt: 'I’ll touch your chest first so you know how it feels. Now close your eyes and say “yes” every time you feel me touch you, and tell me if it feels the same on both sides.', ex: 'Dermatomes C5–T1, comparing sides; vibration at the DIP joint with a 128 Hz fork; proprioception at the DIP.', norm: 'Light touch, pinprick, vibration and proprioception are intact in all dermatomes.', ref: GM('Upper limb neurological examination') }]);
+OSCE.vids('nr-ex-ul', 'coord', [{ y: UL, t: 340, l: 'Coordination', ch: GMc, pt: 'Touch my finger, then your nose, as quickly and accurately as you can… Now clap one hand on the other, turning it over each time.', ex: 'Finger–nose (intention tremor, past-pointing) and rapid alternating movements (dysdiadochokinesia).', norm: 'Coordination is normal — no intention tremor, past-pointing or dysdiadochokinesia.', ref: GM('Upper limb neurological examination') }]);
+
+/* ---------- Lower limb ---------- */
+OSCE.vids('nr-ex-ll', 'gait', [{ y: LL, t: 48, l: 'Gait', ch: GMc, pt: 'Walk to the end of the room, turn and come back… now walk heel-to-toe… now on your toes, then on your heels.', ex: 'Watching for hemiplegic, spastic, parkinsonian, ataxic, high-stepping or waddling gait.', norm: 'Gait is normal, including heel-to-toe, toe and heel walking.', ref: GM('Lower limb neurological examination') }]);
+OSCE.vids('nr-ex-ll', 'romb', [{ y: LL, t: 104, l: 'Romberg’s test', ch: GMc, pt: 'Stand with your feet together and arms by your sides. Now close your eyes — I’m right here and won’t let you fall.', ex: 'Positive if balance is lost with eyes closed (sensory ataxia — dorsal columns).', norm: 'Romberg’s test is negative.', ref: GM('Lower limb neurological examination') }]);
+OSCE.insp('nr-ex-ll', 'insp', { areas: [
+  { a: 'Skin and scars', look: ['Spinal surgery scars, ulcers, skin changes'], say: 'No scars or skin changes.' },
+  { a: 'Muscle bulk', look: ['**Wasting** — quadriceps, tibialis anterior, calves; inverted champagne-bottle legs (CMT)', '**Pes cavus** (hereditary neuropathy, Friedreich’s)'], say: 'Muscle bulk is normal and symmetrical; no pes cavus.' },
+  { a: 'Involuntary movements', look: ['**Fasciculations** in the thighs/calves', 'Tremor, myoclonus'], say: 'No fasciculations.' }
+], sum: 'No scars or skin changes, normal symmetrical muscle bulk, no pes cavus and no fasciculations.', ref: T_O + '; ' + GM('Lower limb neurological examination') });
+OSCE.vids('nr-ex-ll', 'tone', [{ y: LL, t: 115, l: 'Tone and clonus', ch: GMc, pt: 'Let your legs go floppy. I’m going to roll them side to side, then lift your knee quickly.', ex: 'Leg roll, knee lift (spasticity), then ankle clonus — more than 3–4 beats is abnormal.', norm: 'Tone is normal; no ankle clonus.', ref: GM('Lower limb neurological examination') }]);
+OSCE.vids('nr-ex-ll', 'power', [{ y: LL, t: 148, l: 'Power by myotome', ch: GMc, pt: 'Lift your leg up off the bed — don’t let me push it down.', ex: 'Hip flexion L1/2, extension L5/S1, knee extension L3/4, flexion L5/S1, ankle dorsiflexion L4/5, plantarflexion S1, big-toe extension L5.', norm: 'Power is 5/5 throughout both lower limbs.', meas: 'Grade each movement on the **MRC scale (0–5)**.', ref: GM('Lower limb neurological examination') + '; ' + MRC }]);
+OSCE.vids('nr-ex-ll', 'reflex', [{ y: LL, t: 228, l: 'Knee, ankle and plantar reflexes', ch: GMc, pt: 'Let your leg relax over my arm — I’m going to tap just below your kneecap.', ex: 'Knee L3/4, ankle S1, then plantar response (Babinski).', norm: 'Knee and ankle reflexes are present and symmetrical; plantars are flexor bilaterally.', meas: 'Grade reflexes 0–4+; plantar response **flexor (down-going)** or **extensor (up-going)**.', ref: GM('Lower limb neurological examination') }]);
+OSCE.vids('nr-ex-ll', 'coord', [{ y: LL, t: 416, l: 'Heel–shin test', ch: GMc, pt: 'Put your heel on your opposite knee and slide it down your shin, then back up.', norm: 'Heel–shin test is normal bilaterally.', ref: GM('Lower limb neurological examination') }]);
+OSCE.vids('nr-ex-ll', 'sens', [{ y: LL, t: 287, l: 'Sensation: light touch, pinprick, vibration, proprioception', ch: GMc, pt: 'Close your eyes and say “yes” each time you feel me touch you.', ex: 'Dermatomes L2–S1; vibration at the hallux IP joint, moving proximally if absent; proprioception at the hallux.', norm: 'Sensation is intact to all modalities in both lower limbs.', meas: 'For a deficit: **modality**, **distribution** (dermatomal / glove-and-stocking / sensory level) and **level** (e.g., “vibration lost to the ankles”).', ref: GM('Lower limb neurological examination') }]);
+
+/* ---------- Cranial nerves ---------- */
+OSCE.insp('nr-ex-cn', 'gen', { areas: [
+  { a: 'Face', look: ['**Facial asymmetry** — flattened nasolabial fold, drooping mouth', 'Scars, neurofibromas, rashes (herpes zoster)'], say: 'The face is symmetrical.' },
+  { a: 'Eyes', look: ['**Ptosis** (III nerve, Horner’s, myasthenia)', 'Pupil asymmetry, strabismus, abnormal head tilt (IV nerve)'], say: 'No ptosis; pupils equal; eyes aligned.' },
+  { a: 'Speech and surroundings', look: ['Dysarthria, hoarseness', 'Glasses, hearing aids, walking aids'], say: 'Speech is normal; no hearing aids.' }
+], sum: 'The face is symmetrical with no ptosis, pupil asymmetry, strabismus, scars or rashes, speech is normal, and there are no hearing aids or glasses.', ref: T_O + '; ' + GM('Cranial nerve examination') });
+OSCE.vids('nr-ex-cn', 'cn2', [{ y: CN, t: 43, l: 'CN II: acuity, fields, pupils', ch: GMc, pt: 'Cover your left eye and read the lowest line you can… Now look at my nose and tell me when you see my finger move.', ex: 'Snellen acuity, confrontation fields, pupils (direct, consensual, swinging light), then fundoscopy.', norm: 'Visual acuity 6/6 bilaterally, full fields to confrontation, pupils equal and reactive with no RAPD.', meas: 'Report acuity as **6/X** (or 20/X) per eye, with pinhole if reduced.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn346', [{ y: CN, t: 258, l: 'CN III, IV, VI: eye movements', ch: GMc, pt: 'Keep your head still and follow my finger with your eyes. Tell me if you see double.', ex: 'H-pattern; noting diplopia, nystagmus and saccades.', norm: 'Eye movements are full with no diplopia or nystagmus.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn5', [{ y: CN, t: 309, l: 'CN V: sensation and muscles of mastication', ch: GMc, pt: 'Close your eyes and say “yes” when you feel me touch your face… Now clench your teeth.', ex: 'V1, V2, V3 light touch; masseter and temporalis bulk; jaw opening against resistance.', norm: 'Facial sensation is intact in all three divisions and the muscles of mastication are normal.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn7', [{ y: CN, t: 404, l: 'CN VII: facial movements', ch: GMc, pt: 'Raise your eyebrows… screw your eyes shut, don’t let me open them… puff out your cheeks… show me your teeth.', ex: 'Forehead sparing suggests an upper motor neuron lesion; forehead involvement suggests LMN (Bell’s palsy).', norm: 'Facial movements are normal and symmetrical.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn8', [
+  { y: CN, t: 439, l: 'CN VIII: hearing', ch: GMc, pt: 'I’m going to rub my fingers beside your ear and whisper a number — repeat it back to me.', norm: 'Hearing is grossly normal bilaterally.', ref: GM('Cranial nerve examination') },
+  { y: EAR, t: 54, l: 'Weber and Rinne tests', ch: GMc, pt: 'Tell me where you hear the sound loudest — left, right or in the middle… Now, is it louder here or here?', ex: '512 Hz fork. Weber at the forehead; Rinne on the mastoid then beside the ear.', norm: 'Weber is central; Rinne is positive bilaterally (air conduction > bone conduction).', ref: GM('Otoscopy and hearing assessment') }
+]);
+OSCE.vids('nr-ex-cn', 'cn910', [{ y: CN, t: 495, l: 'CN IX, X: palate, voice, swallow', ch: GMc, pt: 'Open your mouth and say “aah”… Now cough for me… and take a sip of water.', ex: 'Uvula deviates away from the side of a vagal lesion.', norm: 'The uvula is central and the palate rises symmetrically; voice, cough and swallow are normal.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn11', [{ y: CN, t: 530, l: 'CN XI: trapezius and SCM', ch: GMc, pt: 'Shrug your shoulders and don’t let me push them down… Turn your head against my hand.', norm: 'Trapezius and sternocleidomastoid power are normal bilaterally.', ref: GM('Cranial nerve examination') }]);
+OSCE.vids('nr-ex-cn', 'cn12', [{ y: CN, t: 548, l: 'CN XII: tongue', ch: GMc, pt: 'Open your mouth and let your tongue rest… now stick it out and move it side to side.', ex: 'Looking for wasting and fasciculation at rest; deviation towards the side of the lesion.', norm: 'The tongue is normal in bulk with no fasciculations, protrudes centrally and moves normally.', ref: GM('Cranial nerve examination') }]);
+
+/* ---------- Ear ---------- */
+OSCE.insp('et-ex-ear', 'insp', { areas: [
+  { a: 'Pinna', look: ['Shape (bat ear, cauliflower ear), skin lesions (BCC/SCC on the helix), haematoma', 'Signs of infection: redness, swelling (perichondritis)'], say: 'Pinnae are normal in shape with no skin lesions or swelling.' },
+  { a: 'Around the ear', look: ['Pre-auricular sinus or pits', '**Post-auricular scar** (previous mastoid surgery) — lift the pinna', 'Mastoid swelling/erythema (mastoiditis)'], say: 'No sinuses, scars or mastoid swelling.' },
+  { a: 'Ear canal entrance', look: ['Discharge, wax, hearing aid'], say: 'No discharge at the entrance of the canal.' }
+], sum: 'Both pinnae are normal, with no pre- or post-auricular scars or sinuses, no mastoid swelling and no discharge from the canal.', ref: T_O + '; ' + GM('Otoscopy and hearing assessment') });
+OSCE.vids('et-ex-ear', 'oto', [{ y: EAR, t: 89, l: 'Otoscopy', ch: GMc, pt: 'I’m going to look inside your ear with this light — it may feel a little cold. Keep your head still and tell me if it hurts.', ex: 'Largest comfortable speculum; adult pinna pulled up and back; hand braced on the cheek; normal ear first.', norm: 'The canal is clear; the tympanic membrane is pearly grey and intact, with a visible light reflex and handle of malleus.', ref: GM('Otoscopy and hearing assessment') }]);
+OSCE.vids('et-ex-ear', 'whisper', [{ y: EAR, t: 28, l: 'Gross hearing (whisper test)', ch: GMc, pt: 'I’m going to whisper a number and I’d like you to repeat it. I’ll rub beside your other ear so it can’t hear.', ex: 'Masking the opposite ear by tragal rubbing; whispering from about 60 cm.', norm: 'The patient correctly repeats whispered numbers at 60 cm bilaterally.', ref: GM('Otoscopy and hearing assessment') }]);
+OSCE.vids('et-ex-ear', 'tf', [{ y: EAR, t: 54, l: 'Weber and Rinne tests', ch: GMc, pt: 'Where do you hear the sound — left, right or in the middle?… Tell me when you can’t hear it any more… is it louder now?', ex: '512 Hz fork: Weber at the vertex/forehead; Rinne on the mastoid then 2 cm from the ear.', norm: 'Weber is central and Rinne is positive bilaterally — normal hearing.', meas: 'Conductive loss: Weber lateralises **to** the affected ear, Rinne **negative** on that side. Sensorineural: Weber lateralises **away**, Rinne positive.', ref: GM('Otoscopy and hearing assessment') }]);
+
+/* ---------- Nose and throat (inspection only) ---------- */
+OSCE.insp('et-ex-nose', 'ext', { areas: [
+  { a: 'Front', look: ['Deviation of the nasal bridge, swelling, scars', 'Skin: rhinophyma, BCC, vestibulitis'], say: 'The nose is straight with no swelling, scars or skin lesions.' },
+  { a: 'From above and below (tip up)', look: ['Columella and caudal septal deviation, vestibule'], say: 'Columella and septum are straight.' }
+], sum: 'The external nose is straight with no swelling, scars or skin lesions, and the columella and caudal septum are midline.', ref: T_O + '; Oxford Handbook of ENT and Head & Neck Surgery (3rd ed.)' });
+OSCE.insp('et-ex-nose', 'throat', { areas: [
+  { a: 'Lips, teeth and gums', look: ['Ulcers, leukoplakia, dentition, gum bleeding'], say: 'Lips, teeth and gums are healthy.' },
+  { a: 'Tongue and floor of mouth', look: ['Ulcer, mass, tongue deviation; ask to lift the tongue'], say: 'Tongue and floor of mouth normal.' },
+  { a: 'Palate and tonsils', look: ['Tonsillar size and exudate, peritonsillar swelling (quinsy)', 'Uvula central'], say: 'Tonsils are normal; the uvula is central.' }
+], sum: 'Lips, teeth, gums, tongue and floor of mouth are healthy; the tonsils are normal and the uvula is central.', ref: T_O });
+
+/* ---------- Eye ---------- */
+OSCE.insp('op-ex-eye', 'insp', { areas: [
+  { a: 'Lids and lashes', look: ['**Ptosis**, lid retraction, ectropion/entropion, lid lumps (chalazion)', 'Blepharitis, misdirected lashes'], say: 'Lids and lashes are normal with no ptosis.' },
+  { a: 'Conjunctiva and sclera', look: ['Redness (diffuse vs ciliary flush), discharge, subconjunctival haemorrhage', 'Pallor, icterus'], say: 'White and quiet eyes.' },
+  { a: 'Cornea, pupils and alignment', look: ['Corneal opacity, arcus', 'Pupil size/shape asymmetry', 'Squint (corneal light reflex), proptosis'], say: 'Clear corneas; pupils equal and round; eyes aligned.' }
+], sum: 'Both eyes are white and quiet with normal lids and lashes, clear corneas, equal round pupils, and no ptosis, proptosis or squint.', ref: 'Royal College of Ophthalmologists — undergraduate curriculum; ' + GM('Eye examination') });
+OSCE.vids('op-ex-eye', 'va', [{ y: EYE, t: 25, l: 'Visual acuity (Snellen)', ch: GMc, pt: 'Keep your glasses on. Cover your left eye with your palm and read the lowest line you can see.', ex: 'Each eye separately at 6 m; pinhole if reduced.', norm: 'Visual acuity is 6/6 in each eye.', meas: 'Report as **6/X** per eye (top = test distance, bottom = line read); add “**improving to 6/Y with pinhole**” if relevant; below 6/60 use count fingers, hand movements, light perception.', ref: GM('Eye examination') }]);
+OSCE.vids('op-ex-eye', 'vf', [{ y: EYE, t: 134, l: 'Visual fields by confrontation', ch: GMc, pt: 'Sit opposite me, cover your left eye and look at my nose. Tell me as soon as you see my finger.', norm: 'Visual fields are full to confrontation.', ref: GM('Eye examination') }]);
+OSCE.vids('op-ex-eye', 'pupil', [
+  { y: EYE, t: 202, l: 'Pupillary reflexes and swinging light test', ch: GMc, pt: 'Look at a point in the distance — I’m going to shine a light in your eyes.', ex: 'Direct, consensual, then swinging light for a relative afferent pupillary defect.', norm: 'Pupils are equal, round and reactive to light directly and consensually, with no RAPD.', ref: GM('Eye examination') },
+  { y: 'aOQjj6BBHBo', l: 'Accommodation reflex', ch: 'Dr Ray Pulmano DC', pt: 'Look at the far wall… now look at my finger as it comes towards your nose.', norm: 'Accommodation reflex is normal — the pupils constrict and the eyes converge.', ref: 'Dr Ray Pulmano: Accommodation reflex' }
+]);
+OSCE.vids('op-ex-eye', 'emv', [{ y: EYE, t: 277, l: 'Eye movements', ch: GMc, pt: 'Follow my finger with your eyes — keep your head still — and tell me if you see double.', norm: 'Full eye movements with no diplopia or nystagmus.', ref: GM('Eye examination') }]);
+OSCE.vids('op-ex-eye', 'fundus', [{ y: '7sfKrslAPPY', l: 'Fundoscopy', ch: GMc, pt: 'I’m going to dim the lights and come close to look at the back of your eye. Keep looking at that spot on the wall, even if I block it.', ex: 'Red reflex from arm’s length, then the disc, vessels, four quadrants and macula last.', norm: 'Red reflex present bilaterally; the optic disc is pink with clear margins and a normal cup-to-disc ratio; normal vessels; no haemorrhages or exudates; macula normal.', meas: 'Report **cup-to-disc ratio** (normal about 0.3) and describe lesions by **clock position and disc diameters** from the disc.', ref: GM('Fundoscopy') }]);
+
+/* ---------- Elbow ---------- */
+OSCE.insp('mk-ex-elbow', 'look', { areas: [
+  { a: 'Carrying angle (arms extended, palms forward)', look: ['Cubitus valgus (> ~15°) or varus (gunstock — old supracondylar fracture)'], say: 'Normal carrying angle.' },
+  { a: 'Skin and swelling', look: ['**Rheumatoid nodules** and **psoriatic plaques** on the extensor surface', 'Olecranon bursitis, gouty tophi', 'Scars'], say: 'No nodules, plaques, bursitis or scars.' },
+  { a: 'Muscle bulk', look: ['Forearm wasting'], say: 'Normal muscle bulk.' }
+], sum: 'The carrying angle is normal, and there are no rheumatoid nodules, psoriatic plaques, olecranon bursitis, scars or muscle wasting.', ref: 'Apley & Solomon’s System of Orthopaedics and Trauma (10th ed.)' });
+
+}
+</script>
 <script>/* zz-finalize.js */
 {
 /* Runs last: attaches mandatory investigation/management questions to mocks. */
@@ -5161,6 +5685,28 @@ function simBlock(s) {
   }
   return h + '</div>';
 }
+/* ---- added content: inspection by area + verified technique videos ---- */
+const ytUrl = (v) => `https://www.youtube.com/watch?v=${v.y}${v.t ? '&t=' + v.t + 's' : ''}`;
+const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+function addedHtml(st) {
+  let h = '';
+  if (st.insp) {
+    const o = st.insp;
+    h += `<div class="addbox"><div class="addlab">Added · with reference</div><h5>Inspection by area — in the order you look</h5>
+    ${o.areas.map((a, i) => `<div class="area"><div class="areat">${i + 1}. ${esc(a.a)}</div><ul>${a.look.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>${a.say ? `<div class="sayn"><span class="lab">SAY if normal</span><div>${fmt(a.say)}</div></div>` : ''}</div>`).join('')}
+    ${o.sum ? `<div class="sumbox"><b>Exam-ready summary</b><div>${fmt(o.sum)}</div></div>` : ''}
+    <p class="small muted ref"><b>Reference:</b> ${fmt(o.ref)}</p></div>`;
+  }
+  for (const v of (st.vids || [])) {
+    h += `<div class="addbox vbox"><div class="addlab">Added · verified video</div>
+    <div class="vt">${I.play} <b>${esc(v.l)}</b>${v.t ? ` <span class="chip">from ${mmss(v.t)}</span>` : ''}<div class="small muted">${esc(v.ch)} · YouTube · link checked 9 Dec 2026</div></div>
+    <div class="vplayer"><button class="btn" data-act="vplay" data-y="${esc(v.y)}" data-t="${v.t || 0}">${I.play} Play here</button></div>
+    <a class="vid" href="${esc(ytUrl(v))}" target="_blank" rel="noopener">Open video ↗</a>
+    <div class="vsay">${v.pt ? `<div class="sayx"><span class="lab">To the patient</span><div>${fmt(v.pt)}</div></div>` : ''}${v.ex ? `<div class="sayx exr"><span class="lab">To the examiner</span><div>${fmt(v.ex)}</div></div>` : ''}${v.norm ? `<div class="sayx nrm"><span class="lab">Report if normal</span><div>${fmt(v.norm)}</div></div>` : ''}${v.meas ? `<div class="sayx msr"><span class="lab">How to report the measurement</span><div>${fmt(v.meas)}</div></div>` : ''}</div>
+    ${v.ref ? `<p class="small muted ref"><b>Reference:</b> ${fmt(v.ref)}</p>` : ''}</div>`;
+  }
+  return h;
+}
 function learnEx(s, p) {
   S.open = S.open || {};
   let ph = '';
@@ -5176,7 +5722,7 @@ function learnEx(s, p) {
       ${st.err ? `<dt>Common error → correction</dt><dd>${fmt(st.err)}</dd>` : ''}
       ${st.stop ? `<dt>Precautions / stop if</dt><dd>${fmt(st.stop)}</dd>` : ''}
       ${(st.vid ? [].concat(st.vid) : []).map(v => `<dd><a class="vid" href="${esc(v.u)}" target="_blank" rel="noopener">${I.play} Watch: ${esc(v.l)}</a> <span class="small muted">${esc(v.s || '')}</span></dd>`).join('')}
-    </dl>` : ''}</div></details>`; }).join('')}
+    </dl>` : ''}${addedHtml(st)}</div></details>`; }).join('')}
   ${s.practice ? `<h3>Practice interpretation</h3>${s.practice.map((x, i) => `<div class="card"><div class="small muted" style="font-weight:800">Simulated finding ${i + 1} — written for practice</div><p>${fmt(x.q)}</p><details class="x"><summary>Reveal model answer</summary><div>${fmt(x.a)}</div></details></div>`).join('')}` : ''}
   ${tail(s)}`;
 }
@@ -5502,6 +6048,7 @@ const A = {
   mkph: d => { S.mk.phase = d.p; render(); window.scrollTo(0, 0); },
   mkgo: () => { S.mk.t0 = now(); S.mk.phase = S.mk.mode === 'partner' ? 'run' : 'solo'; render(); window.scrollTo(0, 0); },
   mktab: d => { S.mk.tab = d.v; $$('.tabsonly button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); applyTab(); },
+  vplay: (d, el) => { const box = el.closest('.vplayer'); if (!box) return; box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.y)}?start=${parseInt(d.t, 10) || 0}&rel=0&playsinline=1&autoplay=1" title="Technique video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`; },
   tp: (d, el) => { const ans = el.nextElementSibling; const open = ans.classList.toggle('hide') === false; el.setAttribute('aria-expanded', open); const lab = el.querySelector('.muted'); if (lab) lab.textContent = open ? '' : 'tap'; },
   sc: (d, el) => { const id = el.closest('[data-ck]').dataset.ck; S.mk.scores[id] = d.v; el.parentElement.querySelectorAll('.d,.p,.m').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === d.v)); },
   flag: (d, el) => { const id = el.closest('[data-ck]').dataset.ck; S.mk.flags[id] = !S.mk.flags[id]; el.setAttribute('aria-pressed', !!S.mk.flags[id]); },
