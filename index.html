@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-12-09T09:14:13">
-<script>window.OSCE_BUILD="2026-12-09T09:14:13";</script>
+<meta name="osce-build" content="2026-12-09T09:21:33">
+<script>window.OSCE_BUILD="2026-12-09T09:21:33";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -187,6 +187,13 @@ textarea{min-height:140px;font-family:ui-monospace,monospace;font-size:13px}
 .vsay .sayx{margin-top:6px}.sayx.exr{background:#eef5ff}.sayx.nrm{background:#eefaf3}.sayx.msr{background:#fff8e6}
 .ref{margin:8px 0 0}
 .sayn .lab,.vsay .lab{white-space:nowrap;flex:none}
+/* Arabic mode (Study with Partner) */
+main.ar{font-family:"SF Arabic","Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",system-ui,sans-serif;line-height:1.75}
+main.ar ul,main.ar ol{padding-left:0;padding-right:22px}
+main.ar .bubble.pt{text-align:right}
+main.ar [lang=en]{font-family:inherit}
+.langseg{flex:none;margin-inline-start:6px}.langseg button{padding:6px 10px;font-size:14px;min-height:36px}
+.bar h1[dir=rtl]{text-align:right}
 
 </style>
 </head>
@@ -211,6 +218,10 @@ window.OSCE = {
   /* Added walkthrough content (inspection by area; verified technique videos with say-lines). */
   insp(st, step, o) { this._insp.push([st, step, o]); },
   vids(st, step, arr) { this._vids.push([st, step, arr]); },
+  _ar: {}, _arc: {},
+  /* Arabic for Study-with-Partner: per-mock overlay, and shared strings keyed by the exact English text. */
+  ar(id, o) { this._ar[id] = Object.assign(this._ar[id] || {}, o); },
+  arc(o) { Object.assign(this._arc, o); },
   _qs: {},
   qs(id, o) { if (this._qs[id]) console.warn('dup qs', id); this._qs[id] = o; },
   finalize() {
@@ -5379,6 +5390,212 @@ OSCE.insp('mk-ex-elbow', 'look', { areas: [
 
 }
 </script>
+<script>/* g0-ar-common.js */
+{
+/* Arabic (clear medical Arabic) for checklist lines and "why" notes that repeat across cases. Keyed by the exact English text. */
+OSCE.arc({
+  'Introduces self, confirms name/age, gains consent': ['يعرّف بنفسه، ويتأكد من اسم المريض وعمره، ويأخذ الموافقة'],
+  'Opens with an open question and lets the patient talk': ['يبدأ بسؤال مفتوح ويترك المريض يتكلم'],
+  'Asks site and radiation (arm/jaw AND back)': ['يسأل عن مكان الألم وانتشاره (الذراع/الفك والظهر)'],
+  'Asks onset (sudden/gradual) and circumstance (rest/exertion)': ['يسأل عن بداية الألم (مفاجئة/تدريجية) وظروفها (أثناء الراحة/المجهود)'],
+  'Asks character in an open way': ['يسأل عن طبيعة الألم بسؤال مفتوح'],
+  'Asks aggravating/relieving: exertion, breathing, posture, GTN/antacids': ['يسأل عمّا يزيد الألم أو يخففه: المجهود، التنفس، وضعية الجسم، النترات تحت اللسان (GTN)/مضادات الحموضة'],
+  'Asks duration/timing and severity': ['يسأل عن المدة والتوقيت وشدة الألم'],
+  'Asks sweating/nausea, breathlessness, palpitations, syncope': ['يسأل عن التعرّق/الغثيان، وضيق التنفس، والخفقان، والإغماء'],
+  'Screens PE risk (immobility, travel, surgery, leg swelling, haemoptysis)': ['يتحرّى عوامل خطر الانصمام الرئوي (عدم الحركة، السفر، الجراحة، تورّم الساق، نفث الدم)'],
+  'Asks cardiovascular risk factors (DM, HTN, lipids, previous IHD)': ['يسأل عن عوامل الخطر القلبية الوعائية (السكري، ارتفاع الضغط، الدهون، مرض قلب إقفاري سابق)'],
+  'Asks medications including anticoagulants, and allergies': ['يسأل عن الأدوية بما فيها مضادات التخثّر، وعن الحساسية'],
+  'Asks family history of premature heart disease with age': ['يسأل عن تاريخ عائلي لمرض قلبي مبكر مع عمر القريب'],
+  'Asks smoking and quantifies (pack-years)': ['يسأل عن التدخين ويحسب الكمية (علبة-سنة)'],
+  'Explores ideas, concerns, expectations': ['يستكشف أفكار المريض ومخاوفه وتوقعاته'],
+  'Summarises and presents a logical differential': ['يلخّص ويعرض تشخيصاً تفريقياً منطقياً'],
+  'Introduces self, confirms identity, gains consent': ['يعرّف بنفسه، ويتأكد من هوية المريض، ويأخذ الموافقة'],
+  'Open question; lets the patient speak': ['سؤال مفتوح؛ يترك المريض يتكلم'],
+  'Explores ideas, concerns and expectations': ['يستكشف أفكار المريض ومخاوفه وتوقعاته'],
+  'Summarises, closes, presents a reasoned differential': ['يلخّص، ويختم المقابلة، ويعرض تشخيصاً تفريقياً مبرَّراً'],
+  'Asks haemoptysis': ['يسأل عن نفث الدم'],
+  'Family history of sudden death': ['تاريخ عائلي للموت المفاجئ'],
+  'Witness account incl. brief jerks': ['رواية شاهد بما فيها حركات رجفانية قصيرة'],
+  'Hand hygiene, introduces, confirms ID, explains and gains consent, asks about pain': ['يعقّم يديه، ويعرّف بنفسه، ويتأكد من الهوية، ويشرح ويأخذ الموافقة، ويسأل عن الألم'],
+  'Positions and exposes appropriately, maintaining dignity': ['يضع المريض في الوضعية الصحيحة ويكشف المنطقة المناسبة مع الحفاظ على خصوصيته'],
+  'Thanks patient, covers, washes hands, states completion steps': ['يشكر المريض، ويغطّيه، ويغسل يديه، ويذكر خطوات استكمال الفحص'],
+  'Presents findings systematically then gives an interpretation': ['يعرض النتائج بشكل منظّم ثم يقدّم تفسيرها'],
+  'Smoking': ['التدخين'], 'Auscultates for bruits': ['يستمع للّغط الوعائي (bruits)'], 'PE screen': ['تحرّي الانصمام الرئوي'],
+  'Weight loss': ['نقص الوزن'], 'Family history': ['التاريخ العائلي'], 'Vocal resonance': ['الرنين الصوتي'], 'Antibiotic allergy': ['حساسية المضادات الحيوية'],
+  'General inspection': ['الفحص العام بالنظر'], 'Anaemia symptoms incl. chest pain': ['أعراض فقر الدم بما فيها ألم الصدر'], 'Eye movements': ['حركات العين'],
+  'Inspects pinna incl. behind the ear': ['يفحص صيوان الأذن بالنظر بما في ذلك خلف الأذن'],
+  'Palpates tragus/mastoid/nodes after asking about pain': ['يجسّ الزنمة والخشّاء والعقد اللمفاوية بعد السؤال عن الألم'],
+  'Otoscopy technique (normal ear first, pinna up/back, hand braced)': ['تقنية تنظير الأذن (الأذن السليمة أولاً، سحب الصيوان للأعلى والخلف، تثبيت اليد على الخد)'],
+  'Whisper test with masking': ['اختبار الهمس مع حجب الأذن الأخرى'], 'Rinne performed correctly': ['إجراء اختبار رينيه بشكل صحيح'], 'Weber performed and interpreted': ['إجراء اختبار ويبر وتفسيره'],
+
+  'Professional opening and patient identification are expected in every station.': ['البداية المهنية والتحقق من هوية المريض مطلوبان في كل محطة.'],
+  'The patient’s own words (“heavy”, “tearing”, “sharp”) carry diagnostic weight.': ['كلمات المريض نفسه («ثقيل»، «يمزّق»، «حاد») لها وزن تشخيصي.'],
+  'Radiation separates ischaemia (arm/jaw) from dissection (back).': ['انتشار الألم يفرّق بين نقص التروية (الذراع/الفك) وتسلّخ الأبهر (الظهر).'],
+  'Rest vs exertion and sudden vs gradual onset are the biggest discriminators between the differentials here.': ['الراحة مقابل المجهود، والبداية المفاجئة مقابل التدريجية، هما أكبر ما يفرّق بين التشخيصات هنا.'],
+  'Heavy vs sharp vs tearing vs burning points to different organs.': ['الألم الثقيل أو الحاد أو الممزّق أو الحارق يشير كلٌّ منها إلى عضو مختلف.'],
+  'Pleuritic and positional features distinguish pericarditis/PE from ischaemia.': ['الألم الجنبي والمتغيّر مع الوضعية يميّز التهاب التامور/الانصمام الرئوي عن نقص التروية.'],
+  'Duration over 20 minutes at rest makes ACS likely; severity gives a baseline.': ['استمرار الألم أكثر من ٢٠ دقيقة أثناء الراحة يرجّح متلازمة الشريان التاجي الحادة؛ والشدة تعطي خط أساس.'],
+  'Associated features change urgency.': ['الأعراض المصاحبة تغيّر درجة الاستعجال.'],
+  'PE is a must-not-miss differential for chest pain.': ['الانصمام الرئوي تشخيص لا يجوز تفويته في ألم الصدر.'],
+  'Risk factors set the pre-test probability of coronary disease.': ['عوامل الخطر تحدد الاحتمال المسبق لمرض الشرايين التاجية.'],
+  'Anticoagulants/allergies change emergency treatment.': ['مضادات التخثّر والحساسية تغيّر العلاج الإسعافي.'],
+  'Premature CAD needs the relative’s age to count.': ['لا يُحسب مرض الشرايين التاجية المبكر إلا بمعرفة عمر القريب.'],
+  'Smoking is the main modifiable risk factor.': ['التدخين هو أهم عامل خطر قابل للتعديل.'],
+  'Patients with chest pain are often frightened; addressing it is part of safe care.': ['مرضى ألم الصدر غالباً خائفون؛ ومعالجة ذلك جزء من الرعاية الآمنة.'],
+  'Examiners assess synthesis, not just question lists.': ['الممتحن يقيّم قدرتك على الربط والاستنتاج، لا مجرد قائمة أسئلة.'],
+  'Mandatory examiner question — a plan of investigations, with what you expect to find, is expected after every station.': ['سؤال إلزامي من الممتحن — يُتوقَّع بعد كل محطة خطة فحوصات مع ما تتوقع أن تجده.'],
+  'Mandatory examiner question — a safe, prioritised management plan is expected after every station.': ['سؤال إلزامي من الممتحن — يُتوقَّع بعد كل محطة خطة علاج آمنة ومرتّبة حسب الأولوية.'],
+  'Professional opening and correct patient.': ['بداية مهنية والتأكد من المريض الصحيح.'],
+  'The patient’s own words carry diagnostic clues.': ['كلمات المريض نفسه تحمل مفاتيح التشخيص.'],
+  'Patient-centred care and hidden agendas are scored.': ['الرعاية المتمحورة حول المريض واكتشاف ما لم يقله تُقيَّم.'],
+  'Synthesis, not a list of questions, is what passes.': ['الربط والاستنتاج — لا قائمة الأسئلة — هو ما يُنجحك.'],
+  'Consent and pain check are expected before touching any patient.': ['أخذ الموافقة والسؤال عن الألم مطلوبان قبل لمس أي مريض.'],
+  'Wrong position or exposure makes signs impossible to elicit and embarrasses the patient.': ['الوضعية أو الكشف الخاطئ يجعل استخراج العلامات مستحيلاً ويُحرج المريض.'],
+  'Completing the examination and dignity are marked in every station.': ['إكمال الفحص والحفاظ على كرامة المريض يُقيَّمان في كل محطة.'],
+  'Describe first, then synthesise — that is what the examiner scores.': ['صِف أولاً، ثم استنتج — هذا ما يقيّمه الممتحن.'],
+  'Severity.': ['الشدة.'], 'Neuropathy.': ['اعتلال الأعصاب.'], 'Malignancy screen.': ['تحرّي الأورام الخبيثة.'], 'Red flag.': ['علامة إنذار.'],
+  'Main risk factor.': ['عامل الخطر الرئيسي.'], 'Exposure.': ['التعرّض.'], 'Differential.': ['التشخيص التفريقي.'], 'Malignancy.': ['الورم الخبيث.'],
+  'Risk.': ['الخطورة.'], 'Control marker.': ['مؤشر على السيطرة على المرض.'], 'Localises.': ['يحدد موضع الآفة.'], 'Baseline.': ['خط الأساس.'],
+  'Pattern.': ['النمط.'], 'Synthesis.': ['الربط والاستنتاج.'], 'Viva knowledge.': ['معرفة للأسئلة الشفهية.'], 'Contributors.': ['العوامل المساهمة.'],
+  'Cancer pathway.': ['مسار الإحالة العاجلة للسرطان.'], 'Correct interpretation.': ['التفسير الصحيح.'], 'Pattern recognition.': ['التعرّف على النمط.'],
+  'Differentials.': ['التشخيصات التفريقية.'], 'Safety.': ['السلامة.'], 'Referred pain.': ['الألم المرجَّع.'], 'Range.': ['مدى الحركة.'],
+  'Aetiology.': ['السبب.'], 'Varices.': ['الدوالي المريئية.'], 'Red flags.': ['علامات الإنذار.'], 'Obstruction.': ['الانسداد.'],
+  'Portal hypertension.': ['ارتفاع ضغط الوريد البابي.'], 'Thyroid status.': ['حالة الغدة الدرقية الوظيفية.'], 'Modifiable.': ['قابل للتعديل.'],
+  'Context.': ['السياق.'], 'Retinopathy.': ['اعتلال الشبكية.'], 'Ulcer risk.': ['خطر التقرّح.'], 'Cauda equina.': ['متلازمة ذيل الفرس.'],
+  'Cord compression.': ['انضغاط الحبل الشوكي.'], 'Risk factors.': ['عوامل الخطر.'], 'UMN vs LMN.': ['العصبون الحركي العلوي مقابل السفلي.'],
+  'Scars, mastoiditis.': ['ندبات، التهاب الخشّاء.'], 'Otitis externa, mastoiditis.': ['التهاب الأذن الخارجية، التهاب الخشّاء.'],
+  'Safe, adequate view.': ['رؤية آمنة وكافية.'], 'Screens hearing.': ['يتحرّى السمع.'], 'Conductive vs sensorineural.': ['توصيلي مقابل حسّي عصبي.'],
+  'Lateralisation.': ['جهة انحياز الصوت.'], 'Precipitant.': ['العامل المُحرّض.'], '3 points.': ['٣ نقاط.']
+});
+
+}
+</script>
+<script>/* h0-ar-cv-a.js */
+{
+/* Arabic — Cardiology cases 1–3. Patient lines in Saudi Arabic; examiner material in medical Arabic. */
+OSCE.ar('m-cv-cp-1', {
+  title: 'الحالة ١ · رجل عمره ٥٨ سنة · انزعاج في الصدر',
+  door: { setting: 'قسم الطوارئ، مستشفى الملك فهد الجامعي', who: 'السيد خالد الحربي، ٥٨ سنة', task: 'خذ تاريخاً مرضياً مركّزاً من هذا المريض الذي يشكو من ألم في الصدر، ثم اعرض نتائجك وتشخيصك التفريقي على الممتحن.' },
+  dx: 'متلازمة الشريان التاجي الحادة (غالباً احتشاء عضلة القلب دون ارتفاع ST / احتشاء أمامي) سبقتها ذبحة صدرية غير مستقرة',
+  act: 'اجلس منحنياً قليلاً، ويدك على صدرك، وتبدو قلقاً. أجب باختصار؛ أنت متعب. اسأل مرة واحدة: «هو قلبي يا دكتور؟»',
+  pt: {
+    open: 'صار لي ساعة تقريباً وصدري يعوّرني. مرّة متضايق.',
+    vol: ['الألم في نص الصدر.', 'إذا سُئلت عن حالك: أعرق وحاس بلعيان شوي.'],
+    topics: [
+      ['مكان الألم', 'في نص صدري (يضع قبضته على عظمة القص).'],
+      ['انتشار الألم', 'ينزل على يدي اليسار ويطلع للفك. ما يروح للظهر.'],
+      ['البداية / ماذا كان يفعل', 'بدأ قبل ساعة وأنا جالس أطالع التلفزيون؛ جاء خلال كم دقيقة.'],
+      ['طبيعة الألم', 'ثقيل، كأن أحد حاط شي ثقيل على صدري.'],
+      ['المدة / هل هو مستمر؟', 'مستمر من أول ما بدأ؛ ما راح.'],
+      ['الشدة', '٨ من ١٠. ما خفّ.'],
+      ['ما يزيده / ما يخففه', 'ما فيه شي يخففه. التنفس وطريقة جلستي ما تفرق. ما عندي بخاخ تحت اللسان.'],
+      ['نوبات سابقة', 'من أسبوعين يجيني ضيق بسيط وأنا أطلع الدرج للمكتب، ويروح خلال ٥ دقايق إذا ارتحت. عمره ما جاني وأنا مرتاح قبل.'],
+      ['التعرّق / الغثيان', 'إيه، أعرق واجد وحاس بلعيان؛ ما رجّعت.'],
+      ['ضيق التنفس', 'ضيق بسيط. أقدر أنام على ظهري عادي؛ ما أصحى بالليل.'],
+      ['الخفقان / الإغماء', 'لا.'],
+      ['التاريخ المرضي', 'سكر نوع ثاني من ١٠ سنين؛ ضغط؛ كوليسترول. ما جتني جلطة قلب قبل. ما سويت عمليات.'],
+      ['الأدوية', 'ميتفورمين ١ غرام مرتين باليوم، أملوديبين ١٠ ملغ. وقفت الأتورفاستاتين من ٦ شهور («يعوّرني عضلاتي»). ما آخذ مميّع دم.'],
+      ['الحساسية', 'ما عندي حساسية أعرفها.'],
+      ['التاريخ العائلي', 'أبوي توفى بجلطة قلب وعمره ٥٢. أمي عندها سكر.'],
+      ['التدخين', '٢٠ سيجارة باليوم من وأنا عمري ٢٨ (٣٠ سنة). وأحياناً شيشة.'],
+      ['الكحول / المخدرات', 'لا.'],
+      ['العمل / البيت', 'محاسب، أسوق للدوام. متزوج وعندي ٤ عيال. ما أتمرّن تقريباً.']
+    ],
+    neg: ['ألم ممزّق', 'ألم الظهر', 'سعال', 'حرارة', 'نفث الدم', 'تورّم الساق', 'سفر أو جراحة حديثة', 'حرقة المعدة', 'عدوى فيروسية حديثة', 'إصابة'],
+    ice: 'الفكرة: «أحس إنه قلبي.» القلق: أبوه توفى بجلطة قلب وعمره ٥٢. التوقّع: يبغى يعرف إذا بيكون بخير وهل يحتاج عملية.'
+  },
+  ck: { prior: ['يلاحظ التغيّر الحديث من ألم مع المجهود إلى ألم أثناء الراحة', 'الذبحة المتصاعدة التي تتحول إلى ألم أثناء الراحة هي القصة النموذجية لمتلازمة الشريان التاجي الحادة.'],
+    urgent: ['يذكر الاستعجال: تخطيط قلب خلال ١٠ دقائق / طلب المساعدة', 'استمرار ألم نقص التروية حالة حرجة زمنياً؛ والتأخير يزيد فقدان عضلة القلب.'] },
+  model: 'السيد خالد، ٥٨ سنة، مدخّن ومصاب بالسكري، يشكو منذ ساعة من ألم صدري مركزي ثقيل أثناء الراحة، ينتشر إلى الذراع اليسرى والفك، مع تعرّق وغثيان، وسبقه أسبوعان من ضيق صدري مع المجهود. لديه ارتفاع ضغط، وفرط كوليسترول غير معالج، وتدخين ٣٠ علبة-سنة، وتوفي والده باحتشاء قلبي في سن ٥٢. لا توجد علامات تسلّخ أبهر أو انصمام رئوي. **التشخيص الأرجح: متلازمة الشريان التاجي الحادة.** التشخيصات التفريقية: تسلّخ الأبهر، الانصمام الرئوي. سأجري تخطيط قلب خلال ١٠ دقائق، وأرسل التروبونين، وأعالج وفق بروتوكول المتلازمة التاجية الحادة.',
+  teach: 'ألم أثناء الراحة بعد أسبوعين من ذبحة مع المجهود = مرض تاجي غير مستقر حتى يثبت العكس. والستاتين الذي أُوقف قبل ستة أشهر عامل خطر قابل للتعديل يستحق الذكر.',
+  qs: {
+    ix: ['ماذا تتوقع أن ترى في تخطيط القلب؟', 'قد يظهر ارتفاع ST (احتشاء مع ارتفاع ST) أو انخفاض ST/انقلاب موجة T (احتشاء دون ارتفاع ST/ذبحة غير مستقرة)؛ والتخطيط الطبيعي لا ينفي المتلازمة التاجية — كرّر التخطيط والتروبونين.\n• **تخطيط قلب ١٢ اتجاهاً خلال ١٠ دقائق** من الوصول، وكرّره مع أي تغيّر في الألم.\n• **تروبونين عالي الحساسية** باستخدام خوارزمية ٠/١ ساعة أو ٠/٢ ساعة للإثبات والنفي.\n• تعداد الدم الكامل، الكلى والأملاح، السكر/HbA1c، الدهون، التخثّر (قبل مضادات التخثّر أو القسطرة).\n• أشعة صدر (تشخيصات بديلة، وذمة رئوية) و**تخطيط صدى القلب** (حركة الجدار الموضعية، وظيفة البطين الأيسر، المضاعفات الميكانيكية).\n• تقييم الخطورة (مثل مقياس GRACE) لتحديد توقيت القسطرة التاجية.'],
+    mx: ['ما الوقاية الثانوية التي سيحتاجها؟', 'مضادات الصفيحات حسب التوصية، ستاتين عالي الشدة، مثبط ACE، حاصر بيتا، إيقاف التدخين، ضبط السكر والضغط، وإعادة التأهيل القلبي.\n• **المرحلة الحادة:** جرعة تحميل من الأسبرين؛ مسكّنات (نترات/أفيون وريدي)؛ أكسجين فقط إذا كان تشبّع الأكسجين أقل من ٩٠٪؛ مضاد تخثّر بالحقن؛ مثبط P2Y12 يُختار حسب استراتيجية إعادة التروية.\n• **احتشاء مع ارتفاع ST:** قسطرة تاجية أولية (إذا أمكن خلال ١٢٠ دقيقة من التشخيص، وإلا فالحالّات للخثرة). **المتلازمة التاجية دون ارتفاع ST:** قسطرة خلال ٢٤ ساعة إذا كانت الخطورة عالية، وفوراً إذا كانت عالية جداً (عدم استقرار الدورة الدموية، ألم معنّد، اضطراب نظم).\n• بعد الحدث: علاج مزدوج بمضادات الصفيحات (عادة ١٢ شهراً)، ستاتين عالي الشدة مع هدف LDL، مثبط ACE، حاصر بيتا إذا انخفض الكسر القذفي، إعادة تأهيل قلبي، إيقاف التدخين.']
+  }
+});
+
+OSCE.ar('m-cv-cp-2', {
+  title: 'الحالة ٢ · رجل عمره ٢٤ سنة · انزعاج في الصدر',
+  door: { setting: 'قسم الطوارئ', who: 'السيد فيصل القحطاني، ٢٤ سنة', task: 'خذ تاريخاً مرضياً من هذا الشاب الذي يشكو من ألم في الصدر، واعرض تشخيصك التفريقي.' },
+  dx: 'التهاب التامور الحاد (بعد عدوى فيروسية)',
+  act: 'اجلس منحنياً للأمام. عند ذكر الاستلقاء على الظهر، أظهر الألم. هادئ لكنك متعب.',
+  pt: {
+    open: 'صدري يعوّرني من أمس، ويزيد لما أنسدح.',
+    vol: ['يزيد الألم لما أنسدح على ظهري.'],
+    topics: [
+      ['مكان الألم', 'نص الصدر، مايل شوي لليسار.'],
+      ['انتشار الألم', 'أحياناً يروح لأعلى كتفي اليسار (عضلة شبه المنحرفة). ما يروح لليد ولا للفك.'],
+      ['البداية', 'بدأ أمس المغرب، شوي شوي، وأنا مرتاح.'],
+      ['طبيعة الألم', 'حاد، كأنه طعن.'],
+      ['المدة', 'مستمر من حوالي ٢٠ ساعة، وأحياناً يحدّ أكثر.'],
+      ['الشدة', '٦ من ١٠.'],
+      ['ما يزيده', 'لما أنسدح، ولما آخذ نفس عميق، ولما أكحّ.'],
+      ['ما يخففه', 'لما أقعد وأميل لقدّام. البنادول ساعدني شوي.'],
+      ['مرض حديث', 'قبل حوالي ١٠ أيام جاني التهاب حلق وسيلان وحرارة؛ الحين أحسن.'],
+      ['ضيق التنفس', 'بس لأن النفس يعوّر.'],
+      ['حرارة الآن', 'حسيت بحرارة البارحة بالليل.'],
+      ['التاريخ المرضي', 'صحتي زينة. ما عندي مشاكل قلب قبل.'],
+      ['الأدوية', 'بنادول بس. ما عندي حساسية.'],
+      ['التاريخ العائلي', 'ما فيه أمراض قلب ولا موت مفاجئ.'],
+      ['التدخين / المخدرات', 'أدخّن ٥ سجاير باليوم من ٣ سنين (حوالي ٠٫٧٥ علبة-سنة). ما آخذ كوكايين ولا أي مخدرات (أجب فقط إذا سُئلت بلطف).'],
+      ['العمل', 'طالب جامعة، وألعب كورة.']
+    ],
+    neg: ['تعرّق', 'قيء', 'خفقان', 'إغماء', 'تورّم الساق', 'سفر حديث', 'جراحة', 'نفث الدم', 'حرقة المعدة', 'إصابة', 'ألم ممزّق'],
+    ice: 'الفكرة: «يمكن شديت عضلة وأنا ألعب كورة؟» القلق: عنده اختبارات الأسبوع الجاي. التوقّع: مسكّنات ويرجع البيت.'
+  },
+  ck: { viral: ['يسأل عن عدوى فيروسية حديثة', 'الأعراض الفيروسية السابقة هي المفتاح الأساسي لالتهاب التامور/التهاب عضلة القلب.'],
+    pos: ['يلاحظ النمط المتغيّر مع الوضعية (الاستلقاء/الميل للأمام) والألم الجنبي', 'هذا النمط يفرّق التهاب التامور عن المتلازمة التاجية الحادة.'],
+    cocaine: ['يسأل عن المخدرات الترفيهية دون إصدار أحكام', 'نقص التروية بسبب الكوكايين سبب مهم لألم الصدر عند الشباب.'] },
+  model: 'السيد فيصل، طالب عمره ٢٤ سنة، يشكو منذ ٢٠ ساعة من ألم صدري مركزي حاد، يزيد مع الاستلقاء والشهيق، ويخف بالجلوس والميل للأمام، وينتشر إلى حافة عضلة شبه المنحرفة اليسرى، بعد عشرة أيام من عدوى تنفسية علوية، مع حرارة خفيفة. لا توجد علاقة بالمجهود أو تعرّق أو إغماء أو عوامل خطر للانصمام الرئوي. **الأرجح التهاب التامور الحاد.** التشخيصات التفريقية: التهاب عضلة القلب، استرواح الصدر، الانصمام الرئوي، ألم عضلي هيكلي. سأفحص بحثاً عن احتكاك تاموري وأطلب تخطيط قلب (ارتفاع ST منتشر مقعّر، انخفاض PR)، وتروبونين، ومؤشرات الالتهاب، وتخطيط صدى للقلب بحثاً عن انصباب.',
+  teach: 'البداية تشبه الحالة ١ (ألم صدر أثناء الراحة)، لكن الألم الحاد المتغيّر مع الوضعية بعد عدوى فيروسية عند شاب يغيّر التشخيص ودرجة الاستعجال.',
+  qs: {
+    ix: ['ما تغيّرات تخطيط القلب النموذجية؟', 'ارتفاع ST منتشر مقعّر (شكل السرج) مع انخفاض PR؛ وقد يتطور إلى انقلاب موجة T.\n• **التشخيص يحتاج اثنين على الأقل من:** ألم صدري تاموري، احتكاك تاموري، ارتفاع ST منتشر جديد/انخفاض PR، انصباب تاموري جديد أو متزايد؛ وارتفاع CRP أو علامات الالتهاب في التصوير تدعمه.\n• تحاليل: CRP/ESR، تعداد الدم الكامل، **التروبونين** (ارتفاعه → التهاب التامور وعضلة القلب)، الكلى والأملاح.\n• **تخطيط صدى القلب عبر الصدر** للجميع — حجم الانصباب وعلامات الاندحاس القلبي.\n• أشعة صدر؛ رنين مغناطيسي للقلب عند الشك في التهاب عضلة القلب؛ فحوصات موجّهة (السل، أمراض المناعة، الأورام) فقط مع وجود علامات خطورة.'],
+    mx: ['كيف تعالج التهاب التامور الحاد عنده؟', '• **الفرز:** أدخله المستشفى إذا وُجدت علامات خطورة — حرارة أعلى من ٣٨، بداية تحت حادة، انصباب كبير أو اندحاس، عدم الاستجابة لمضادات الالتهاب بعد أسبوع، التهاب عضلة القلب المصاحب، ضعف المناعة، تناول مضادات التخثّر أو الإصابة. وإلا فالعلاج في العيادات الخارجية.\n• **الخط الأول:** مضاد التهاب غير ستيرويدي بجرعة عالية (مثل الإيبوبروفين) أو الأسبرين لمدة ١–٢ أسبوع مع حماية للمعدة، ثم تخفيف الجرعة حسب الأعراض وCRP.\n• **أضف الكولشيسين** (جرعة منخفضة حسب الوزن) لمدة ٣ أشهر تقريباً — يقلل الانتكاس.\n• تجنّب الكورتيزون كخط أول (يزيد الانتكاس)؛ يُحفظ لموانع الاستعمال أو أسباب محددة.\n• **امنع المجهود الشديد** حتى تزول الأعراض ويعود CRP طبيعياً (مدة أطول للرياضيين ومع التهاب عضلة القلب).\n• شبكة الأمان: ازدياد ضيق التنفس أو الدوخة أو الإغماء → اندحاس قلبي (تخطيط صدى عاجل، بزل التامور).']
+  },
+  viva: [['ما المضاعفة التي يجب أن تستبعدها؟', 'الانصباب التاموري/الاندحاس القلبي (هبوط الضغط، ارتفاع الضغط الوريدي الوداجي، خفوت أصوات القلب، النبض المتناقض) والتهاب عضلة القلب (ارتفاع التروبونين، قصور القلب).']]
+});
+
+OSCE.ar('m-cv-cp-3', {
+  title: 'الحالة ٣ · رجل عمره ٦٣ سنة · انزعاج في الصدر',
+  door: { setting: 'قسم الطوارئ — غرفة الإنعاش', who: 'السيد سعيد الدوسري، ٦٣ سنة', task: 'خذ تاريخاً مرضياً مركّزاً واعرض نتائجك. وضّح ماذا ستفعل إذا تدهورت حالة المريض.' },
+  dx: 'تسلّخ الأبهر الحاد (يُشتبه بالنوع A)',
+  act: 'متألم جداً، لا تهدأ، تمسك ظهرك بين لوحي الكتف. إذا تأخر المتقدّم قل: «يا دكتور، مرّة يعوّر.»',
+  pt: {
+    open: 'يا دكتور، جاني ألم فظيع فجأة في صدري وظهري!',
+    vol: ['الألم بدأ فجأة، وهو أقوى ألم جاني بحياتي.'],
+    topics: [
+      ['مكان الألم', 'قدّام في الصدر ويخترق لورا بين لوحي الكتف.'],
+      ['البداية', 'قبل نص ساعة وأنا أشيل كرتون ثقيل؛ أقوى شي كان من أول لحظة، كأن أحد ضربني.'],
+      ['طبيعة الألم', 'كأنه يتمزّق، يتقطّع.'],
+      ['انتشار الألم', 'ينزل على ظهري لتحت لين أسفل الظهر.'],
+      ['الشدة', '١٠ من ١٠.'],
+      ['ما يخففه / ما يزيده', 'ما فيه شي يساعد. ما له علاقة بالتنفس ولا بطريقة جلستي.'],
+      ['أعراض مصاحبة', 'حسيت إني بطيح لحظة لما بدأ. أعرق. يدي اليسار حاسها ضعيفة شوي وفيها تنميل.'],
+      ['ضيق التنفس', 'لا.'],
+      ['التاريخ المرضي', 'ضغط من ١٥ سنة، وما هو منضبط. ما عندي سكر.'],
+      ['الأدوية', 'مكتوب لي أملوديبين ولوسارتان بس كثير أنساها. ما آخذ مميّع دم. ما عندي حساسية.'],
+      ['التاريخ العائلي', 'أخوي سوّى «عملية في الشريان الأورطي» وعمره ٦٠.'],
+      ['التدخين', '٣٠ علبة-سنة (١٥ سيجارة باليوم لمدة ٤٠ سنة).'],
+      ['أخرى', 'ما سافرت ولا سويت عملية قريب، وما عندي تورّم برجلي. ما عندي كحّة.']
+    ],
+    neg: ['سعال', 'حرارة', 'نفث الدم', 'تورّم الساق', 'سفر حديث', 'حرقة المعدة', 'عدوى فيروسية', 'جلطة قلب سابقة'],
+    ice: 'القلق: «بموت؟» التوقّع: مسكّن قوي الحين.'
+  },
+  ck: { tear: ['يتعرّف على الألم المفاجئ الممزّق المنتشر للظهر كتسلّخ أبهر محتمل', 'إعطاء مضادات الصفيحات/التخثّر لمتلازمة تاجية مفترضة في حالة تسلّخ قد يكون قاتلاً.'],
+    neuro: ['يسأل عن الإغماء وضعف الأطراف/خدرها', 'إصابة الفروع (السباتي/تحت الترقوة) تسبب علامات عصبية.'],
+    help: ['يذكر: طلب المساعدة، ABCDE، قياس الضغط في الذراعين، تصوير مقطعي عاجل للأبهر بالصبغة، تجنّب مضادات التخثّر حتى يُستبعد التسلّخ', 'هذه حالة جراحية طارئة (النوع A) ونسبة الوفاة فيها ترتفع كل ساعة.'] },
+  model: 'السيد سعيد، ٦٣ سنة، لديه ارتفاع ضغط غير منضبط وتاريخ عائلي لجراحة في الأبهر، يشكو من ألم صدري مفاجئ وأقصى منذ بدايته، ممزّق، يخترق إلى الظهر وينزل للأسفل، مع شبه إغماء عابر وتنميل في الذراع اليسرى. **هذا تسلّخ أبهر حتى يثبت العكس.** سأطلب مساعدة كبار الأطباء، وأتبع ABCDE، وأقيس الضغط في الذراعين، وأفحص النبض، وأعطي مسكّناً، وأضبط الضغط حسب البروتوكول، وأطلب تصويراً مقطعياً عاجلاً للأبهر، وأُشرك جراحة القلب والصدر/الأوعية. وسأمتنع عن مضادات الصفيحات والتخثّر حتى يُستبعد التسلّخ.',
+  teach: 'نفس بداية «ألم الصدر» في الحالة ١ — لكن الألم المفاجئ الأقصى الممزّق المنتشر للظهر مع أعراض عصبية عند مريض ضغط يغيّر العلاج كلياً.',
+  qs: {
+    ix: ['ما الفحوصات التي تؤكد أو تستبعد تسلّخ الأبهر هنا؟', '• **تخطيط القلب** — لاستبعاد الاحتشاء مع ارتفاع ST (قد يصل التسلّخ لفتحات الشرايين التاجية) قبل إعطاء أي مضاد تخثّر.\n• تحاليل: تعداد الدم، الكلى والأملاح، التخثّر، **مطابقة الدم**، التروبونين، اللاكتات؛ و**D-dimer** مفيد فقط عند انخفاض الاحتمال السريري (النتيجة السلبية مع خطورة منخفضة تجعل التسلّخ غير مرجّح).\n• **تصوير مقطعي للأبهر كاملاً بالصبغة** — الفحص الحاسم الأول عند المريض المستقر (السديلة البطانية، اللمعة الحقيقية والكاذبة، الامتداد → ستانفورد A أو B).\n• المريض غير المستقر: **تخطيط صدى عبر الصدر/عبر المريء** بجانب السرير (السديلة، قلس الأبهر، الاندحاس) دون نقله للأشعة المقطعية.\n• قد تُظهر أشعة الصدر اتساع المنصف، لكن الأشعة الطبيعية لا تستبعد التسلّخ.'],
+    mx: ['كيف تعالج تسلّخ الأبهر المشتبه من النوع A؟', '• ABCDE في غرفة الإنعاش، قسطرتان وريديتان واسعتان، مطابقة الدم، استدعاء كبار الأطباء و**جراحة القلب والصدر فوراً**.\n• **مسكّن أفيوني وريدي** و**حاصر بيتا وريدي** (مثل لابيتالول أو إسمولول) لخفض النبض (حوالي ٦٠/دقيقة) والضغط الانقباضي (إلى حوالي ١٠٠–١٢٠ ملم زئبق) — أضف موسّع أوعية فقط بعد حاصر بيتا.\n• **لا تعطِ مضادات الصفيحات أو التخثّر** (يشبه المتلازمة التاجية).\n• **النوع A → جراحة مفتوحة طارئة.** النوع B: ضبط الضغط والنبض دوائياً؛ إصلاح داخل الأوعية (TEVAR) إذا كان مختلطاً (نقص تروية الأعضاء، تمزّق، توسّع، ألم أو ضغط معنّد).\n• على المدى البعيد: ضبط صارم للضغط، تصوير متكرر للأبهر، وفحص الأقارب إذا اشتُبه بمرض وراثي في الأبهر.']
+  },
+  viva: [['تصنيف ستانفورد؟', 'النوع A يشمل الأبهر الصاعد (حالة جراحية طارئة)؛ النوع B بعد الشريان تحت الترقوة الأيسر (غالباً علاج دوائي ما لم يكن مختلطاً).'],
+    ['علامات الفحص السريري؟', 'فرق ضغط أكثر من ٢٠ ملم زئبق بين الذراعين، غياب أو ضعف النبض، نفخة انبساطية مبكرة لقلس الأبهر، عجز عصبي، علامات الاندحاس القلبي.']]
+});
+
+}
+</script>
 <script>/* zz-finalize.js */
 {
 /* Runs last: attaches mandatory investigation/management questions to mocks. */
@@ -5788,72 +6005,153 @@ function startMock(id) {
   const m = D.mocks[id]; const s = ST(m.st);
   go('mock', { st: s.id, mk: { id, phase: 'setup', mode: 'partner', secs: (s.time || 8) * 60, cand: Store.data.current, scores: {}, flags: {}, rev: {}, t0: null } });
 }
+/* ---- Study with Partner: English / العربية ---- */
+let LANG = 'en';
+const UIAR = {
+  'Mock setup': 'إعداد المحطة', 'Candidate': 'المتقدّم', 'The attempt is saved under this profile.': 'تُحفظ المحاولة في هذا الملف الشخصي.',
+  'How are you practising?': 'كيف ستتدرّب؟', 'With a partner': 'مع زميل', 'Solo': 'بمفردك',
+  'Your partner reads a private brief, plays the patient (or supplies findings), and scores you while you perform aloud.': 'يقرأ زميلك ملخص الحالة السرّي، ويؤدي دور المريض (أو يعطيك نتائج الفحص)، ويقيّمك وأنت تؤدي المحطة بصوت مسموع.',
+  'You see the door instructions; patient answers or findings are revealed only when you tap them. You score yourself at the end.': 'ترى تعليمات الباب فقط؛ ولا تظهر إجابات المريض أو نتائج الفحص إلا عند الضغط عليها. وتقيّم نفسك في النهاية.',
+  'Station time': 'وقت المحطة', '−1 min': '−١ دقيقة', '+1 min': '+١ دقيقة',
+  'Start — partner reads first': 'ابدأ — الزميل يقرأ أولاً', 'Start solo station': 'ابدأ المحطة بمفردك',
+  'Pass the iPad': 'مرّر الآيباد', 'Candidate: look away': 'المتقدّم: لا تنظر إلى الشاشة', 'Pass the iPad to your partner': 'مرّر الآيباد إلى زميلك',
+  'Partner: you will see the private patient brief and the scoring checklist. {n} should not see this screen.': 'الزميل: سترى ملخص المريض السرّي وقائمة التقييم. يجب ألا يرى {n} هذه الشاشة.',
+  "I'm the partner — show the brief": 'أنا الزميل — اعرض الملخص', 'Partner brief (private)': 'ملخص الزميل (سرّي)',
+  'Private — candidate must not see': 'سرّي — يجب ألا يراه المتقدّم', 'Read the brief, then pass the iPad back so the candidate can read the door instructions.': 'اقرأ الملخص، ثم أعد الآيباد ليقرأ المتقدّم تعليمات الباب.',
+  "I've read it — pass to candidate": 'قرأته — مرّره للمتقدّم', 'Pass the iPad to {n}': 'مرّر الآيباد إلى {n}',
+  'Candidate: you will see only the door instructions and the timer.': 'المتقدّم: سترى تعليمات الباب والمؤقّت فقط.', "I'm {n} — show door instructions": 'أنا {n} — اعرض تعليمات الباب',
+  'Start the clock and pass the iPad to the examiner': 'شغّل المؤقّت ومرّر الآيباد إلى الممتحن', 'Start the clock': 'شغّل المؤقّت',
+  'Examiner': 'الممتحن', 'Solo station': 'محطة فردية', 'Finish — score myself': 'إنهاء — قيّم نفسي', 'Self-score': 'التقييم الذاتي',
+  'Score yourself honestly': 'قيّم نفسك بصدق', 'Mark what you actually said or did aloud, not what you knew.': 'ضع علامة على ما قلته أو فعلته فعلاً بصوت مسموع، لا على ما كنت تعرفه.',
+  'See debrief': 'اعرض المراجعة', 'Debrief': 'المراجعة',
+  'Investigations': 'الفحوصات', 'Management': 'العلاج والخطة', 'Model answer': 'الإجابة النموذجية', 'Reference:': 'المرجع:',
+  'Setting': 'المكان', 'Patient': 'المريض', 'Task': 'المهمة', 'Time': 'الوقت', 'minutes': 'دقائق', 'Note': 'ملاحظة', 'At the end': 'في النهاية',
+  'The examiner will ask one question on investigations and one on management — leave time for them.': 'سيسأل الممتحن سؤالاً عن الفحوصات وسؤالاً عن العلاج — اترك لهما وقتاً.',
+  'Diagnosis / case (private)': 'التشخيص / الحالة (سرّي)', 'How to play it:': 'طريقة تمثيل الدور:',
+  'Opening line (say this when asked how you are / what brings you)': 'الجملة الافتتاحية (قلها عندما يُسأل المريض عن حاله أو سبب حضوره)',
+  'Volunteer freely': 'اذكرها من نفسك', 'Answer only if asked': 'أجب فقط إذا سُئلت', 'Relevant negatives (answer "no")': 'نفي مهم (أجب بـ«لا»)',
+  'Ideas, concerns, expectations': 'أفكار المريض ومخاوفه وتوقعاته', 'Findings to supply when the candidate performs each step': 'النتائج التي تعطيها عندما يؤدي المتقدّم كل خطوة',
+  'Mandatory questions — ask both before time runs out': 'أسئلة إلزامية — اطرح الاثنين قبل انتهاء الوقت',
+  'Preview the scoring checklist ({n} items)': 'معاينة قائمة التقييم ({n} بنود)', 'Safety': 'سلامة', 'tap': 'اضغط',
+  'Find a reply (e.g. smoking, radiation)': 'ابحث عن إجابة (مثلاً: تدخين، انتشار الألم)', 'Say "no" to:': 'أجب بـ«لا» عن:', 'ICE:': 'الأفكار والمخاوف والتوقعات:', 'Volunteer:': 'يذكرها من نفسه:',
+  'Findings & replies': 'النتائج والإجابات', 'Patient replies': 'إجابات المريض', 'Score': 'التقييم',
+  'Findings to give & patient replies': 'النتائج التي تعطيها وإجابات المريض', 'Score while they perform': 'قيّم أثناء الأداء',
+  'Ask before time ends (mandatory)': 'اسأل قبل انتهاء الوقت (إلزامي)',
+  'Ask after the candidate presents. If their diagnosis differs, ask the question for their diagnosis first, then reveal.': 'اسأل بعد أن يعرض المتقدّم الحالة. إذا اختلف تشخيصه، اسأله أولاً عن تشخيصه هو، ثم اكشف الإجابة.',
+  'End station & debrief': 'إنهاء المحطة والمراجعة',
+  'Findings — tap after you perform each step': 'النتائج — اضغط بعد أداء كل خطوة', 'Patient — ask aloud, then tap to reveal the reply': 'المريض — اسأل بصوت مسموع، ثم اضغط لإظهار الإجابة',
+  'Other questions (patient answers "no")': 'أسئلة أخرى (يجيب المريض بـ«لا»)', 'Mandatory questions': 'الأسئلة الإلزامية',
+  '— open only after you have presented your findings and diagnosis': '— افتحها فقط بعد أن تعرض نتائجك وتشخيصك', 'Answer each aloud, then reveal the model answer.': 'أجب عن كل سؤال بصوت مسموع، ثم اكشف الإجابة النموذجية.',
+  "Done = 1 · Partial = ½ · Missed = 0. Tap ⚑ to flag an important safety omission. Practice scoring only — not your faculty's mark scheme.": 'تم = ١ · جزئي = ½ · لم يتم = ٠. اضغط ⚑ لتسجيل إغفال مهم يتعلق بالسلامة. هذا تقييم للتدريب فقط — وليس سلّم درجات الكلية.',
+  'Mandatory question': 'سؤال إلزامي', 'Done': 'تم', 'Partial': 'جزئي', 'Missed': 'لم يتم', 'Flag safety omission': 'سجّل إغفالاً يتعلق بالسلامة',
+  'Investigations question: ': 'سؤال الفحوصات: ', 'Management question: ': 'سؤال العلاج: ',
+  '{n} items are unscored': '{n} بنود بلا تقييم', '1 item is unscored': 'بند واحد بلا تقييم',
+  '<p>Unscored items will count as <b>Missed</b>. Go back to score them, or finish now.</p>': '<p>البنود غير المقيّمة ستُحسب <b>لم يتم</b>. ارجع لتقييمها أو أنهِ الآن.</p>',
+  'Go back': 'رجوع', 'Finish': 'إنهاء', 'Attempt not found.': 'لم يتم العثور على المحاولة.',
+  'Debrief — {n}': 'المراجعة — {n}', 'practice score': 'درجة التدريب', 'done': 'تم', 'partial': 'جزئي', 'missed': 'لم يتم', 'used': 'مستخدَمة',
+  'Rule: Done 1, Partial ½, Missed 0, divided by {n} items. Safety omissions are reported separately and are never offset by a high score.': 'القاعدة: تم ١، جزئي ½، لم يتم ٠، مقسومة على {n} بنداً. إغفالات السلامة تُذكر منفصلة ولا تعوّضها الدرجة العالية.',
+  'important safety omission': 'إغفال مهم يتعلق بالسلامة', 'important safety omissions': 'إغفالات مهمة تتعلق بالسلامة', 'No safety omissions': 'لا توجد إغفالات تتعلق بالسلامة',
+  'The case': 'الحالة', 'What was missed — and why it mattered here': 'ما الذي فاتك — ولماذا كان مهماً هنا', 'Open lesson: ': 'افتح الدرس: ',
+  'Rehearse the missed items now': 'راجع البنود الفائتة الآن', 'Nothing missed. Excellent — try the contrast case next.': 'لم يفتك شيء. ممتاز — جرّب الحالة المقابلة بعدها.',
+  'Model presentation': 'العرض النموذجي', 'Investigations & management': 'الفحوصات والعلاج', 'Examiner follow-up questions': 'أسئلة المتابعة من الممتحن',
+  'Full case brief': 'ملخص الحالة كاملاً', 'Swap roles · new case': 'تبادلا الأدوار · حالة جديدة', 'Add partner profile to swap roles': 'أضف ملف الزميل لتبادل الأدوار',
+  'Fresh case': 'حالة جديدة', 'Language': 'اللغة', 'Not yet translated — shown in English.': 'لم تُترجم بعد — تظهر بالإنجليزية.'
+};
+const T = (s, n) => { let x = LANG === 'ar' ? (UIAR[s] ?? s) : s; return n == null ? x : x.split('{n}').join(n); };
+const ARD = () => (D._ar || {});
+function loc(m) {
+  if (LANG !== 'ar' || !m) return m;
+  const a = ARD()[m.id]; const C = D._arc || {};
+  const pick = (ar, en) => (ar == null || ar === '') ? en : ar;
+  const ck = c => { const x = (a && a.ck && a.ck[c.id]) || C[c.t] || null; let t = x ? x[0] : c.t, why = x && x[1] ? x[1] : (C[c.why] ? C[c.why][0] : c.why);
+    if (c.mq && a && a.qs && a.qs[c.mq]) t = T(c.mq === 'ix' ? 'Investigations question: ' : 'Management question: ') + a.qs[c.mq][0];
+    if (c.mq && !x) why = C['__mqwhy'] ? C['__mqwhy'][0] : why;
+    return { ...c, t, why }; };
+  if (!a) return { ...m, check: m.check.map(ck), _untr: true };
+  const pt = m.pt || {}, ap = a.pt || {};
+  const pairs = (en, ar) => en ? en.map((p, i) => (ar && ar[i]) ? [pick(ar[i][0], p[0]), pick(ar[i][1], p[1])] : p) : en;
+  return { ...m, title: pick(a.title, m.title), dx: pick(a.dx, m.dx), act: pick(a.act, m.act),
+    door: { ...m.door, ...(a.door || {}) },
+    pt: { ...pt, open: pick(ap.open, pt.open), vol: pt.vol ? pt.vol.map((x, i) => pick((ap.vol || [])[i], x)) : pt.vol, topics: pairs(pt.topics, ap.topics), neg: ap.neg || pt.neg, ice: pick(ap.ice, pt.ice) },
+    find: pairs(m.find, a.find), check: m.check.map(ck), model: pick(a.model, m.model), teach: pick(a.teach, m.teach),
+    qs: (m.qs || []).map(x => (a.qs && a.qs[x.kind]) ? { ...x, q: a.qs[x.kind][0], a: a.qs[x.kind][1] || x.a } : x),
+    viva: pairs(m.viva, a.viva) };
+}
+const langSeg = () => `<div class="seg langseg" role="group" aria-label="Language"><button aria-pressed="${LANG === 'en'}" data-act="mklang" data-v="en" lang="en">English</button><button aria-pressed="${LANG === 'ar'}" data-act="mklang" data-v="ar" lang="ar">العربية</button></div>`;
+const wrapLang = (html) => LANG === 'ar' ? html.replace('<h1>', '<h1 dir="rtl" lang="ar">').replace(/<main( |>)/, '<main dir="rtl" lang="ar" class="ar"$1').replace('class="ar" class="', 'class="ar ') : html;
+
 function vMock() {
-  const k = S.mk, m = D.mocks[k.id], s = ST(m.st), cand = Store.data.profiles[k.cand];
+  LANG = Store.data.prefs.mklang || 'en';
+  try { return wrapLang(vMockInner()); } finally { LANG = 'en'; }
+}
+function vMockInner() {
+  const k = S.mk, m = loc(D.mocks[k.id]), s = ST(m.st), cand = Store.data.profiles[k.cand];
   const ph = k.phase;
   const focus = ['door', 'run', 'solo'].includes(ph);
   document.body.classList.toggle('focus', focus);
-  const tb = k.t0 ? `<span class="timer" id="timer">${ftime(k.secs)}</span>` : '';
+  const tb = (k.t0 ? `<span class="timer" id="timer">${ftime(k.secs)}</span>` : '') + langSeg();
+  const LS = langSeg();
+  const untr = m._untr ? `<p class="small muted">${T('Not yet translated — shown in English.')}</p>` : '';
   if (ph === 'setup') {
     const others = Object.values(Store.data.profiles);
-    return bar('Mock setup', caseTitle(m)) + `<main class="fade"><h2>${esc(caseTitle(m))}</h2>
-    <div class="card"><h4 style="margin-top:0">Candidate</h4><select data-input="cand">${others.map(o => `<option value="${o.id}" ${o.id === k.cand ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select><p class="small muted">The attempt is saved under this profile.</p>
-    <h4>How are you practising?</h4><div class="seg">${[['partner', 'With a partner'], ['solo', 'Solo']].map(([v, l]) => `<button aria-pressed="${k.mode === v}" data-act="mkmode" data-v="${v}">${l}</button>`).join('')}</div>
-    <p class="small muted">${k.mode === 'partner' ? 'Your partner reads a private brief, plays the patient (or supplies findings), and scores you while you perform aloud.' : 'You see the door instructions; patient answers or findings are revealed only when you tap them. You score yourself at the end.'}</p>
-    <h4>Station time</h4><div class="row"><button class="btn" data-act="mktime" data-d="-60">−1 min</button><span class="timer">${ftime(k.secs)}</span><button class="btn" data-act="mktime" data-d="60">+1 min</button></div></div>
-    <button class="btn pri wide" data-act="mkbegin">${k.mode === 'partner' ? 'Start — partner reads first' : 'Start solo station'}</button></main>`;
+    return bar(T('Mock setup'), caseTitle(m), LS) + `<main class="fade"><h2>${esc(caseTitle(m))}</h2>${untr}
+    <div class="card"><h4 style="margin-top:0">${T('Candidate')}</h4><select data-input="cand">${others.map(o => `<option value="${o.id}" ${o.id === k.cand ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select><p class="small muted">${T('The attempt is saved under this profile.')}</p>
+    <h4>${T('How are you practising?')}</h4><div class="seg">${[['partner', 'With a partner'], ['solo', 'Solo']].map(([v, l]) => `<button aria-pressed="${k.mode === v}" data-act="mkmode" data-v="${v}">${T(l)}</button>`).join('')}</div>
+    <p class="small muted">${k.mode === 'partner' ? T('Your partner reads a private brief, plays the patient (or supplies findings), and scores you while you perform aloud.') : T('You see the door instructions; patient answers or findings are revealed only when you tap them. You score yourself at the end.')}</p>
+    <h4>${T('Station time')}</h4><div class="row"><button class="btn" data-act="mktime" data-d="-60">${T('−1 min')}</button><span class="timer" dir="ltr">${ftime(k.secs)}</span><button class="btn" data-act="mktime" data-d="60">${T('+1 min')}</button></div></div>
+    <button class="btn pri wide" data-act="mkbegin">${k.mode === 'partner' ? T('Start — partner reads first') : T('Start solo station')}</button></main>`;
   }
-  if (ph === 'cover1') return bar('Pass the iPad', '') + `<main><div class="cover fade"><div class="small muted" style="font-weight:800">Candidate: look away</div><div class="who">Pass the iPad to your partner</div><p>Partner: you will see the private patient brief and the scoring checklist. ${esc(cand.name)} should not see this screen.</p><button class="btn pri" data-act="mkph" data-p="brief">I'm the partner — show the brief</button></div></main>`;
-  if (ph === 'brief') return bar('Partner brief (private)', caseTitle(m)) + `<main class="fade"><div class="callout amb"><b>Private — candidate must not see</b>Read the brief, then pass the iPad back so the candidate can read the door instructions.</div>${briefHtml(m, s, true)}<button class="btn pri wide" data-act="mkph" data-p="cover2">I've read it — pass to candidate</button></main>`;
-  if (ph === 'cover2') return bar('Pass the iPad', '') + `<main><div class="cover fade"><div class="who">Pass the iPad to ${esc(cand.name)}</div><p>Candidate: you will see only the door instructions and the timer.</p><button class="btn pri" data-act="mkph" data-p="door">I'm ${esc(cand.name.split(' ')[0])} — show door instructions</button></div></main>`;
-  if (ph === 'door') return bar('Candidate', caseTitle(m), tb) + `<main class="fade">${doorHtml(m, s)}
-    ${k.mode === 'partner' ? `<button class="btn pri wide" data-act="mkgo">Start the clock and pass the iPad to the examiner</button>` : `<button class="btn pri wide" data-act="mkgo">Start the clock</button>`}</main>`;
-  if (ph === 'run') return bar('Examiner', caseTitle(m), tb) + `<main class="fade">${runHtml(m, s, true)}</main>`;
-  if (ph === 'solo') return bar('Solo station', caseTitle(m), tb) + `<main class="fade">${doorHtml(m, s, true)}${soloReveal(m, s)}<button class="btn pri wide" data-act="mkph" data-p="self">Finish — score myself</button></main>`;
-  if (ph === 'self') return bar('Self-score', caseTitle(m), tb) + `<main class="fade"><h2>Score yourself honestly</h2><p class="muted">Mark what you actually said or did aloud, not what you knew.</p>${checkHtml(m)}<button class="btn pri wide" data-act="mkfinish">See debrief</button></main>`;
-  if (ph === 'debrief') return bar('Debrief', caseTitle(m)) + `<main class="fade">${debriefHtml(m, s, k.att)}</main>`;
+  if (ph === 'cover1') return bar(T('Pass the iPad'), '', LS) + `<main><div class="cover fade"><div class="small muted" style="font-weight:800">${T('Candidate: look away')}</div><div class="who">${T('Pass the iPad to your partner')}</div><p>${T('Partner: you will see the private patient brief and the scoring checklist. {n} should not see this screen.', esc(cand.name))}</p><button class="btn pri" data-act="mkph" data-p="brief">${T("I'm the partner — show the brief")}</button></div></main>`;
+  if (ph === 'brief') return bar(T('Partner brief (private)'), caseTitle(m), LS) + `<main class="fade">${untr}<div class="callout amb"><b>${T('Private — candidate must not see')}</b>${T('Read the brief, then pass the iPad back so the candidate can read the door instructions.')}</div>${briefHtml(m, s, true)}<button class="btn pri wide" data-act="mkph" data-p="cover2">${T("I've read it — pass to candidate")}</button></main>`;
+  if (ph === 'cover2') return bar(T('Pass the iPad'), '', LS) + `<main><div class="cover fade"><div class="who">${T('Pass the iPad to {n}', esc(cand.name))}</div><p>${T('Candidate: you will see only the door instructions and the timer.')}</p><button class="btn pri" data-act="mkph" data-p="door">${T("I'm {n} — show door instructions", esc(cand.name.split(' ')[0]))}</button></div></main>`;
+  if (ph === 'door') return bar(T('Candidate'), caseTitle(m), tb) + `<main class="fade">${doorHtml(m, s)}
+    ${k.mode === 'partner' ? `<button class="btn pri wide" data-act="mkgo">${T('Start the clock and pass the iPad to the examiner')}</button>` : `<button class="btn pri wide" data-act="mkgo">${T('Start the clock')}</button>`}</main>`;
+  if (ph === 'run') return bar(T('Examiner'), caseTitle(m), tb) + `<main class="fade">${runHtml(m, s, true)}</main>`;
+  if (ph === 'solo') return bar(T('Solo station'), caseTitle(m), tb) + `<main class="fade">${doorHtml(m, s, true)}${soloReveal(m, s)}<button class="btn pri wide" data-act="mkph" data-p="self">${T('Finish — score myself')}</button></main>`;
+  if (ph === 'self') return bar(T('Self-score'), caseTitle(m), tb) + `<main class="fade"><h2>${T('Score yourself honestly')}</h2><p class="muted">${T('Mark what you actually said or did aloud, not what you knew.')}</p>${checkHtml(m)}<button class="btn pri wide" data-act="mkfinish">${T('See debrief')}</button></main>`;
+  if (ph === 'debrief') return bar(T('Debrief'), caseTitle(m), LS) + `<main class="fade">${debriefHtml(m, s, k.att)}</main>`;
   return '';
 }
 function qsHtml(m, open) {
-  return (m.qs || []).map(x => `<div class="mqbox"><div class="small" style="font-weight:800;color:var(--accent2,#b0306a)">${x.kind === 'ix' ? 'Investigations' : 'Management'}</div><div style="font-weight:700;margin:2px 0 6px">${fmt(x.q)}</div><details class="x"${open ? ' open' : ''}><summary>Model answer</summary><div>${fmt(x.a)}${x.ref ? `<p class="small muted" style="margin-top:8px"><b>Reference:</b> ${fmt(x.ref)}</p>` : ''}</div></details></div>`).join('');
+  return (m.qs || []).map(x => `<div class="mqbox"><div class="small" style="font-weight:800;color:var(--accent2,#b0306a)">${T(x.kind === 'ix' ? 'Investigations' : 'Management')}</div><div style="font-weight:700;margin:2px 0 6px">${fmt(x.q)}</div><details class="x"${open ? ' open' : ''}><summary>${T('Model answer')}</summary><div>${fmt(x.a)}${x.ref ? `<p class="small muted" style="margin-top:8px" dir="ltr" lang="en"><b>Reference:</b> ${fmt(x.ref)}</p>` : ''}</div></details></div>`).join('');
 }
 function doorHtml(m, s, compact) {
   const d = m.door;
-  return `<div class="card door"><span class="lab">Setting</span>${fmt(d.setting)}<span class="lab">Patient</span>${fmt(d.who || '')}<span class="lab">Task</span>${fmt(d.task)}<span class="lab">Time</span>${ftime(S.mk.secs)} minutes${d.extra ? `<span class="lab">Note</span>${fmt(d.extra)}` : ''}${m.qs && m.qs.length ? '<span class="lab">At the end</span>The examiner will ask one question on investigations and one on management — leave time for them.' : ''}</div>`;
+  return `<div class="card door"><span class="lab">${T('Setting')}</span>${fmt(d.setting)}<span class="lab">${T('Patient')}</span>${fmt(d.who || '')}<span class="lab">${T('Task')}</span>${fmt(d.task)}<span class="lab">${T('Time')}</span>${ftime(S.mk.secs)} ${T('minutes')}${d.extra ? `<span class="lab">${T('Note')}</span>${fmt(d.extra)}` : ''}${m.qs && m.qs.length ? `<span class="lab">${T('At the end')}</span>${T('The examiner will ask one question on investigations and one on management — leave time for them.')}` : ''}</div>`;
 }
 function briefHtml(m, s, withCheck) {
   const pt = m.pt || {};
-  return `<div class="card"><div class="small muted" style="font-weight:800">Diagnosis / case (private)</div><div style="font-size:19px;font-weight:800">${esc(m.dx)}</div>${m.act ? `<p class="small"><b>How to play it:</b> ${fmt(m.act)}</p>` : ''}</div>
-  ${pt.open ? `<div class="card"><h4 style="margin-top:0">Opening line (say this when asked how you are / what brings you)</h4><div class="bubble pt" style="font-size:19px">${fmt(pt.open)}</div>${pt.vol && pt.vol.length ? `<h4>Volunteer freely</h4><ul>${pt.vol.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
-  ${pt.topics && pt.topics.length ? `<div class="card"><h4 style="margin-top:0">Answer only if asked</h4>${topicsHtml(pt.topics, true)}</div>` : ''}
-  ${pt.neg && pt.neg.length ? `<div class="card"><h4 style="margin-top:0">Relevant negatives (answer "no")</h4><p>${pt.neg.map(esc).join(' · ')}</p></div>` : ''}
-  ${pt.ice ? `<div class="card"><h4 style="margin-top:0">Ideas, concerns, expectations</h4><p>${fmt(pt.ice)}</p></div>` : ''}
-  ${m.find && m.find.length ? `<div class="card"><h4 style="margin-top:0">Findings to supply when the candidate performs each step</h4>${topicsHtml(m.find, true)}</div>` : ''}
-  ${withCheck && m.qs && m.qs.length ? `<div class="card"><h4 style="margin-top:0">Mandatory questions — ask both before time runs out</h4>${qsHtml(m, false)}</div>` : ''}
-  ${withCheck ? `<details class="x"><summary>Preview the scoring checklist (${m.check.length} items)</summary><div><ol>${m.check.map(c => `<li>${fmt(c.t)}${c.s ? '<span class="safe">Safety</span>' : ''}</li>`).join('')}</ol></div></details>` : ''}`;
+  return `<div class="card"><div class="small muted" style="font-weight:800">${T('Diagnosis / case (private)')}</div><div style="font-size:19px;font-weight:800">${esc(m.dx)}</div>${m.act ? `<p class="small"><b>${T('How to play it:')}</b> ${fmt(m.act)}</p>` : ''}</div>
+  ${pt.open ? `<div class="card"><h4 style="margin-top:0">${T('Opening line (say this when asked how you are / what brings you)')}</h4><div class="bubble pt" style="font-size:19px">${fmt(pt.open)}</div>${pt.vol && pt.vol.length ? `<h4>${T('Volunteer freely')}</h4><ul>${pt.vol.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
+  ${pt.topics && pt.topics.length ? `<div class="card"><h4 style="margin-top:0">${T('Answer only if asked')}</h4>${topicsHtml(pt.topics, true)}</div>` : ''}
+  ${pt.neg && pt.neg.length ? `<div class="card"><h4 style="margin-top:0">${T('Relevant negatives (answer "no")')}</h4><p>${pt.neg.map(esc).join(' · ')}</p></div>` : ''}
+  ${pt.ice ? `<div class="card"><h4 style="margin-top:0">${T('Ideas, concerns, expectations')}</h4><p>${fmt(pt.ice)}</p></div>` : ''}
+  ${m.find && m.find.length ? `<div class="card"><h4 style="margin-top:0">${T('Findings to supply when the candidate performs each step')}</h4>${topicsHtml(m.find, true)}</div>` : ''}
+  ${withCheck && m.qs && m.qs.length ? `<div class="card"><h4 style="margin-top:0">${T('Mandatory questions — ask both before time runs out')}</h4>${qsHtml(m, false)}</div>` : ''}
+  ${withCheck ? `<details class="x"><summary>${T('Preview the scoring checklist ({n} items)', m.check.length)}</summary><div><ol>${m.check.map(c => `<li>${fmt(c.t)}${c.s ? `<span class="safe">${T('Safety')}</span>` : ''}</li>`).join('')}</ol></div></details>` : ''}`;
 }
-function topicsHtml(list, open) { return list.map(([t, a], i) => `<div class="topic"><button data-act="tp" aria-expanded="${!!open}">${esc(t)}<span class="muted small">${open ? '' : 'tap'}</span></button><div class="ans ${open ? '' : 'hide'}">${fmt(a)}</div></div>`).join(''); }
+function topicsHtml(list, open) { return list.map(([t, a], i) => `<div class="topic"><button data-act="tp" aria-expanded="${!!open}">${esc(t)}<span class="muted small">${open ? '' : T('tap')}</span></button><div class="ans ${open ? '' : 'hide'}">${fmt(a)}</div></div>`).join(''); }
 function runHtml(m, s) {
   const pt = m.pt || {};
-  const replies = `${pt.open ? `<div class="bubble pt">${fmt(pt.open)}</div>` : ''}<input type="search" placeholder="Find a reply (e.g. smoking, radiation)" data-input="tpfind" style="margin:6px 0">
+  const replies = `${pt.open ? `<div class="bubble pt">${fmt(pt.open)}</div>` : ''}<input type="search" placeholder="${esc(T('Find a reply (e.g. smoking, radiation)'))}" data-input="tpfind" style="margin:6px 0">
    <div id="tplist">${pt.topics ? topicsHtml(pt.topics, false) : ''}${m.find ? topicsHtml(m.find, false) : ''}</div>
-   ${pt.neg && pt.neg.length ? `<p class="small"><b>Say "no" to:</b> ${pt.neg.map(esc).join(' · ')}</p>` : ''}${pt.ice ? `<p class="small"><b>ICE:</b> ${fmt(pt.ice)}</p>` : ''}${pt.vol && pt.vol.length ? `<p class="small"><b>Volunteer:</b> ${pt.vol.map(esc).join(' · ')}</p>` : ''}`;
+   ${pt.neg && pt.neg.length ? `<p class="small"><b>${T('Say "no" to:')}</b> ${pt.neg.map(esc).join(' · ')}</p>` : ''}${pt.ice ? `<p class="small"><b>${T('ICE:')}</b> ${fmt(pt.ice)}</p>` : ''}${pt.vol && pt.vol.length ? `<p class="small"><b>${T('Volunteer:')}</b> ${pt.vol.map(esc).join(' · ')}</p>` : ''}`;
   S.mk.tab = S.mk.tab || 'reply';
-  return `<div class="seg tabsonly" style="margin-bottom:10px">${[['reply', m.find ? 'Findings & replies' : 'Patient replies'], ['score', 'Score']].map(([v, l]) => `<button aria-pressed="${S.mk.tab === v}" data-act="mktab" data-v="${v}">${l}</button>`).join('')}</div>
-  <div class="mockwrap two"><div class="pane" data-pane="reply"><h4 style="margin-top:0">${m.find ? 'Findings to give & patient replies' : 'Patient replies'} <span class="small muted">(${esc(m.dx)})</span></h4>${replies}</div>
-  <div class="pane" data-pane="score"><h4 style="margin-top:0">Score while they perform</h4>${m.qs && m.qs.length ? `<div class="card mq"><h4 style="margin-top:0">Ask before time ends (mandatory)</h4><p class="small muted">Ask after the candidate presents. If their diagnosis differs, ask the question for their diagnosis first, then reveal.</p>${qsHtml(m, false)}</div>` : ''}${checkHtml(m)}<button class="btn pri wide" data-act="mkfinish">End station & debrief</button></div></div>`;
+  return `<div class="seg tabsonly" style="margin-bottom:10px">${[['reply', m.find ? 'Findings & replies' : 'Patient replies'], ['score', 'Score']].map(([v, l]) => `<button aria-pressed="${S.mk.tab === v}" data-act="mktab" data-v="${v}">${T(l)}</button>`).join('')}</div>
+  <div class="mockwrap two"><div class="pane" data-pane="reply"><h4 style="margin-top:0">${T(m.find ? 'Findings to give & patient replies' : 'Patient replies')} <span class="small muted">(${esc(m.dx)})</span></h4>${replies}</div>
+  <div class="pane" data-pane="score"><h4 style="margin-top:0">${T('Score while they perform')}</h4>${m.qs && m.qs.length ? `<div class="card mq"><h4 style="margin-top:0">${T('Ask before time ends (mandatory)')}</h4><p class="small muted">${T('Ask after the candidate presents. If their diagnosis differs, ask the question for their diagnosis first, then reveal.')}</p>${qsHtml(m, false)}</div>` : ''}${checkHtml(m)}<button class="btn pri wide" data-act="mkfinish">${T('End station & debrief')}</button></div></div>`;
 }
 function soloReveal(m) {
   const pt = m.pt || {};
-  return `<div class="card"><h4 style="margin-top:0">${m.find ? 'Findings — tap after you perform each step' : 'Patient — ask aloud, then tap to reveal the reply'}</h4>
+  return `<div class="card"><h4 style="margin-top:0">${T(m.find ? 'Findings — tap after you perform each step' : 'Patient — ask aloud, then tap to reveal the reply')}</h4>
   ${pt.open ? `<div class="bubble pt">${fmt(pt.open)}</div>` : ''}${pt.topics ? topicsHtml(pt.topics, false) : ''}${m.find ? topicsHtml(m.find, false) : ''}
-  ${pt.neg && pt.neg.length ? `<details class="x"><summary>Other questions (patient answers "no")</summary><div>${pt.neg.map(esc).join(' · ')}</div></details>` : ''}${pt.ice ? `<details class="x"><summary>Ideas, concerns, expectations</summary><div>${fmt(pt.ice)}</div></details>` : ''}</div>
-  ${m.qs && m.qs.length ? `<details class="x card"><summary><b>Mandatory questions</b> — open only after you have presented your findings and diagnosis</summary><div><p class="small muted">Answer each aloud, then reveal the model answer.</p>${qsHtml(m, false)}</div></details>` : ''}`;
+  ${pt.neg && pt.neg.length ? `<details class="x"><summary>${T('Other questions (patient answers "no")')}</summary><div>${pt.neg.map(esc).join(' · ')}</div></details>` : ''}${pt.ice ? `<details class="x"><summary>${T('Ideas, concerns, expectations')}</summary><div>${fmt(pt.ice)}</div></details>` : ''}</div>
+  ${m.qs && m.qs.length ? `<details class="x card"><summary><b>${T('Mandatory questions')}</b> ${T('— open only after you have presented your findings and diagnosis')}</summary><div><p class="small muted">${T('Answer each aloud, then reveal the model answer.')}</p>${qsHtml(m, false)}</div></details>` : ''}`;
 }
 function checkHtml(m) {
   const k = S.mk;
-  return `<p class="small muted">Done = 1 · Partial = ½ · Missed = 0. Tap ⚑ to flag an important safety omission. Practice scoring only — not your faculty's mark scheme.</p>` + m.check.map(c => `<div class="ck" data-ck="${c.id}"><div class="ckt">${c.mq ? '<span class="chip" style="margin-right:6px">Mandatory question</span>' : ''}${fmt(c.t)}${c.s ? '<span class="safe">Safety</span>' : ''}</div>
-   <div class="bt"><button class="d" data-act="sc" data-v="d" aria-pressed="${k.scores[c.id] === 'd'}">Done</button><button class="p" data-act="sc" data-v="p" aria-pressed="${k.scores[c.id] === 'p'}">Partial</button><button class="m" data-act="sc" data-v="m" aria-pressed="${k.scores[c.id] === 'm'}">Missed</button><button class="f" data-act="flag" aria-pressed="${!!k.flags[c.id]}" aria-label="Flag safety omission">⚑</button></div></div>`).join('');
+  return `<p class="small muted">${T("Done = 1 · Partial = ½ · Missed = 0. Tap ⚑ to flag an important safety omission. Practice scoring only — not your faculty's mark scheme.")}</p>` + m.check.map(c => `<div class="ck" data-ck="${c.id}"><div class="ckt">${c.mq ? `<span class="chip" style="margin-inline-end:6px">${T('Mandatory question')}</span>` : ''}${fmt(c.t)}${c.s ? `<span class="safe">${T('Safety')}</span>` : ''}</div>
+   <div class="bt"><button class="d" data-act="sc" data-v="d" aria-pressed="${k.scores[c.id] === 'd'}">${T('Done')}</button><button class="p" data-act="sc" data-v="p" aria-pressed="${k.scores[c.id] === 'p'}">${T('Partial')}</button><button class="m" data-act="sc" data-v="m" aria-pressed="${k.scores[c.id] === 'm'}">${T('Missed')}</button><button class="f" data-act="flag" aria-pressed="${!!k.flags[c.id]}" aria-label="${esc(T('Flag safety omission'))}">⚑</button></div></div>`).join('');
 }
 function finishMock() {
   const k = S.mk, m = D.mocks[k.id];
@@ -5876,26 +6174,26 @@ function finishMock() {
     save();
     k.att = a.id; k.phase = 'debrief'; stopTimer(); render(); window.scrollTo(0, 0);
   };
-  if (uns.length) modal(`${uns.length} item${uns.length > 1 ? 's are' : ' is'} unscored`, '<p>Unscored items will count as <b>Missed</b>. Go back to score them, or finish now.</p>', [['Go back', null], ['Finish', doit]]);
+  if (uns.length) { LANG = Store.data.prefs.mklang || 'en'; const mm = modal(uns.length > 1 ? T('{n} items are unscored', uns.length) : T('1 item is unscored'), T('<p>Unscored items will count as <b>Missed</b>. Go back to score them, or finish now.</p>'), [[T('Go back'), null], [T('Finish'), doit]]); if (LANG === 'ar') mm.setAttribute('dir', 'rtl'); LANG = 'en'; }
   else doit();
 }
 function findAttempt(id) { for (const p of Object.values(Store.data.profiles)) { const a = p.attempts.find(x => x.id === id); if (a) return [a, p]; } return [null, null]; }
 function debriefHtml(m, s, attId) {
-  const [a, owner] = findAttempt(attId); if (!a) return '<p>Attempt not found.</p>';
+  const [a, owner] = findAttempt(attId); if (!a) return `<p>${T('Attempt not found.')}</p>`;
   const miss = m.check.filter(c => a.scores[c.id] !== 'd');
   const safe = m.check.filter(c => a.safety.includes(c.id));
   const g = { d: 0, p: 0, m: 0 }; m.check.forEach(c => g[a.scores[c.id] || 'm']++);
-  return `<h2>Debrief — ${esc(owner.name)}</h2>
-  <div class="grid2"><div class="card"><div class="score">${a.pct}%</div><p class="muted">practice score · ${g.d} done · ${g.p} partial · ${g.m} missed${a.dur ? ` · ${ftime(a.dur)} used` : ''}</p><p class="small muted">Rule: Done 1, Partial ½, Missed 0, divided by ${m.check.length} items. Safety omissions are reported separately and are never offset by a high score.</p></div>
-  <div class="card ${safe.length ? '' : ''}" style="background:${safe.length ? 'var(--badbg)' : 'var(--okbg)'}"><h4 style="margin-top:0">${safe.length ? `⚑ ${safe.length} important safety omission${safe.length > 1 ? 's' : ''}` : 'No safety omissions'}</h4>${safe.map(c => `<p><b>${fmt(c.t)}</b><br><span class="small">${fmt(c.why || '')}</span></p>`).join('')}</div></div>
-  <div class="card"><div class="small muted" style="font-weight:800">The case</div><div style="font-size:20px;font-weight:800">${esc(m.dx)}</div>${m.teach ? `<p>${fmt(m.teach)}</p>` : ''}</div>
-  <h3>What was missed — and why it mattered here</h3>
-  ${miss.length ? miss.map(c => `<div class="card"><div class="row" style="justify-content:space-between"><b>${fmt(c.t)}</b><span class="chip ${a.scores[c.id] === 'p' ? 'warn' : 'bad'}">${a.scores[c.id] === 'p' ? 'Partial' : 'Missed'}</span></div><p class="small">${fmt(c.why || '')}</p>${c.step && stepOf(s, c.step) ? `<button class="btn" data-act="gostepst" data-st="${s.id}" data-id="${c.step}">Open lesson: ${esc(stepOf(s, c.step).t)}</button>` : ''}</div>`).join('') + `<button class="btn pri wide" data-act="rehatt" data-id="${a.id}">Rehearse the missed items now</button>` : '<p>Nothing missed. Excellent — try the contrast case next.</p>'}
-  <h3>Model presentation</h3><div class="card">${fmt(m.model)}</div>
-  ${m.qs && m.qs.length ? `<h3>Investigations & management</h3><div class="card">${qsHtml(m, true)}</div>` : ''}
-  ${m.viva && m.viva.length ? `<h3>Examiner follow-up questions</h3>${m.viva.map(([q, x]) => `<details class="x"><summary>${esc(q)}</summary><div>${fmt(x)}</div></details>`).join('')}` : ''}
-  <details class="x"><summary>Full case brief</summary><div>${briefHtml(m, s, false)}</div></details>
-  <div class="row" style="margin-top:16px">${Object.keys(Store.data.profiles).length > 1 ? '<button class="btn pri" data-act="swap">Swap roles · new case</button>' : '<button class="btn pri" data-act="addpartner">Add partner profile to swap roles</button>'}<button class="btn" data-act="fresh">Fresh case</button><button class="btn" data-act="home">Done</button></div>`;
+  return `<h2>${T('Debrief — {n}', esc(owner.name))}</h2>
+  <div class="grid2"><div class="card"><div class="score" dir="ltr">${a.pct}%</div><p class="muted">${T('practice score')} · ${g.d} ${T('done')} · ${g.p} ${T('partial')} · ${g.m} ${T('missed')}${a.dur ? ` · ${ftime(a.dur)} ${T('used')}` : ''}</p><p class="small muted">${T('Rule: Done 1, Partial ½, Missed 0, divided by {n} items. Safety omissions are reported separately and are never offset by a high score.', m.check.length)}</p></div>
+  <div class="card" style="background:${safe.length ? 'var(--badbg)' : 'var(--okbg)'}"><h4 style="margin-top:0">${safe.length ? `⚑ ${safe.length} ${T(safe.length > 1 ? 'important safety omissions' : 'important safety omission')}` : T('No safety omissions')}</h4>${safe.map(c => `<p><b>${fmt(c.t)}</b><br><span class="small">${fmt(c.why || '')}</span></p>`).join('')}</div></div>
+  <div class="card"><div class="small muted" style="font-weight:800">${T('The case')}</div><div style="font-size:20px;font-weight:800">${esc(m.dx)}</div>${m.teach ? `<p>${fmt(m.teach)}</p>` : ''}</div>
+  <h3>${T('What was missed — and why it mattered here')}</h3>
+  ${miss.length ? miss.map(c => `<div class="card"><div class="row" style="justify-content:space-between"><b>${fmt(c.t)}</b><span class="chip ${a.scores[c.id] === 'p' ? 'warn' : 'bad'}">${T(a.scores[c.id] === 'p' ? 'Partial' : 'Missed')}</span></div><p class="small">${fmt(c.why || '')}</p>${c.step && stepOf(s, c.step) ? `<button class="btn" data-act="gostepst" data-st="${s.id}" data-id="${c.step}">${T('Open lesson: ')}<span lang="en" dir="ltr">${esc(stepOf(s, c.step).t)}</span></button>` : ''}</div>`).join('') + `<button class="btn pri wide" data-act="rehatt" data-id="${a.id}">${T('Rehearse the missed items now')}</button>` : `<p>${T('Nothing missed. Excellent — try the contrast case next.')}</p>`}
+  <h3>${T('Model presentation')}</h3><div class="card">${fmt(m.model)}</div>
+  ${m.qs && m.qs.length ? `<h3>${T('Investigations & management')}</h3><div class="card">${qsHtml(m, true)}</div>` : ''}
+  ${m.viva && m.viva.length ? `<h3>${T('Examiner follow-up questions')}</h3>${m.viva.map(([q, x]) => `<details class="x"><summary>${esc(q)}</summary><div>${fmt(x)}</div></details>`).join('')}` : ''}
+  <details class="x"><summary>${T('Full case brief')}</summary><div>${briefHtml(m, s, false)}</div></details>
+  <div class="row" style="margin-top:16px">${Object.keys(Store.data.profiles).length > 1 ? `<button class="btn pri" data-act="swap">${T('Swap roles · new case')}</button>` : `<button class="btn pri" data-act="addpartner">${T('Add partner profile to swap roles')}</button>`}<button class="btn" data-act="fresh">${T('Fresh case')}</button><button class="btn" data-act="home">${T('Done')}</button></div>`;
 }
 
 /* ---------------- review, progress, curriculum, backup ---------------- */
@@ -6005,7 +6303,7 @@ function render() {
   if (S.view === 'mock' && S.mk && S.mk.t0) startTick();
   if (S.view === 'mock' && S.mk && S.mk.phase === 'run') applyTab();
 }
-function vAtt() { const [a] = findAttempt(S.att); if (!a) return bar('Attempt') + '<main>Not found</main>'; const m = D.mocks[a.mock]; if (!m) return bar('Attempt') + '<main><p>This case is no longer in the app, but the attempt is kept.</p></main>'; S.mk = { att: a.id }; return bar('Debrief', caseTitle(m)) + `<main class="fade">${debriefHtml(m, ST(m.st), a.id).replace(/<div class="row" style="margin-top:16px">[\s\S]*$/, '')}</main>`; }
+function vAtt() { const [a] = findAttempt(S.att); if (!a) return bar('Attempt') + '<main>Not found</main>'; const m = D.mocks[a.mock]; if (!m) return bar('Attempt') + '<main><p>This case is no longer in the app, but the attempt is kept.</p></main>'; S.mk = { att: a.id }; LANG = Store.data.prefs.mklang || 'en'; try { const lm = loc(m); return wrapLang(bar(T('Debrief'), caseTitle(lm), langSeg()) + `<main class="fade">${debriefHtml(lm, ST(m.st), a.id).replace(/<div class="row" style="margin-top:16px">[\s\S]*$/, '')}</main>`); } finally { LANG = 'en'; } }
 function applyTab() { const wide = matchMedia('(min-width:1000px) and (orientation:landscape)').matches; $$('[data-pane]').forEach(el => el.classList.toggle('hide', !wide && el.dataset.pane !== S.mk.tab)); }
 addEventListener('resize', () => { if (S.view === 'mock' && S.mk && S.mk.phase === 'run') applyTab(); });
 
@@ -6042,6 +6340,7 @@ const A = {
   clearmiss: d => { const p = P(); if (p.missed[d.k]) p.missed[d.k].cleared = now(); save(); render(); },
   startmock: d => startMock(d.id || d.mock),
   openatt: d => go('att', { att: d.id }),
+  mklang: d => { Store.data.prefs.mklang = d.v; save(); const y = scrollY; render(); window.scrollTo(0, y); },
   mkmode: d => { S.mk.mode = d.v; render(); },
   mktime: d => { S.mk.secs = Math.max(60, Math.min(30 * 60, S.mk.secs + +d.d)); render(); },
   mkbegin: () => { S.mk.phase = S.mk.mode === 'partner' ? 'cover1' : 'door'; render(); window.scrollTo(0, 0); },
