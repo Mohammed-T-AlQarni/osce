@@ -301,28 +301,26 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 
 ## 7. Progress
 
-> **Claude #1, read this first (20 Dec, Claude #2):** the user asked Claude #2 to prepare everything on the branch **`reema223-ready`**, and wants you only to **review quickly and publish**. Run `git fetch origin reema223-ready && git checkout reema223-ready`, then read **§9** of that branch's HANDOFF.md. The live site (`main`) stays unchanged until you merge.
+> **Claude #1, read §9 first (20 Dec, Claude #2).** All prompts are prepared on the branch `reema223-ready`. Your job is a quick review, then merge to `main`. Once merged, nothing here is left to build.
 
 | Prompt | Status | Notes |
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
 | P02 | DONE (20 Dec, Claude #2) | 3 stations (`rn-hx-volume`, `rn-hx-edema`, `rn-ex-avf`), 6 mocks (`m-rn-vol-1/2`, `m-rn-ede-1/2`, `m-rn-avf-1/2`), all with ix/mx and Arabic; AVF insp blocks + 3 verified videos. Files `k1-`, `k1m-`, `k1q-`, `k1w-`, `k1a-renal223*.js` — **use these as the format example for P03–P10**. Nothing skipped. Commit: see git log "P02:" |
-| P03 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P04 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P05 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P06 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P07 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P08 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P09 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P10 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P11 | PARTIAL (20 Dec, Claude #1) | **Part A DONE**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Left (part B, do after P10):** gi-ex-abdo surgical special signs (B12 p. 30, B34 pp. 35–39) and GI/ENT history headings in 60-git.js / a0-ent.js; full HPI wording comparison beyond cardio/resp/neuro. |
+| P03 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `rn-hx-uropain`, `rn-ex-uro`, `rn-ex-genital`; 5 mocks; 2 cyan DRE steps. Files `k2-`, `k2a-`. |
+| P04 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `dm-hx-skin`, `dm-ex-skin`; 4 mocks, exam mocks use Commons photos. Files `k3-`, `k3a-`. |
+| P05 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `an-sk-airway`; 2 mocks. Files `k4-`, `k4a-`. |
+| P06 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `et-hx-ent`; 3 mocks, 2 with photos. Files `k5-`, `k5a-`. |
+| P07 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `pl-sk-burns` (all 16 of Reema’s questions), `pl-hx-general`, `pl-ex-hand`; 7 mocks. Files `k6-`, `k6a-`. |
+| P08 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `br-hx-lump`, `br-ex-breast`; 4 mocks. Files `k7-`, `k7a-`. |
+| P09 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `ho-hx-scd`; 2 mocks. Files `k8-`, `k8a-`. |
+| P10 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `mk-hx-ortho`, `mk-hx-backinf`, `nr-ex-gait`; 4 mocks. Files `k9-partial223*`, `k9a-`. |
+| P11 | DONE (part A Claude #1; part B Claude #2, on branch `reema223-ready`) | **Part A**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Part B:** 6 cyan steps on `gi-ex-abdo` (peritonism, appendicitis signs, aorta, Traube/bladder/renal angle, rub/hum/scratch test, hernial orifices), new mock `m-gi-ex-3` (file `ka-gi223.js`), 2 cyan background steps on all 5 GI histories, 2 cyan steps on `et-ex-nose`. **Not done (optional):** a line-by-line comparison of Reema’s HPI wording beyond cardio/resp/neuro. |
+| P12 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | Every new mock has ix/mx and Arabic (136/136). All new exam stations have insp blocks and verified videos, **except `pl-sk-burns`: photos and charts, no video**. |
+| P13 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | §4 tests pass, old-ID check: 0 removed, no PDF in git. README and video list updated. The home page has no “What’s new” line. **Left for Claude #1: §9.** |
 
-> If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
-| P12 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-| P13 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
-
-Counts before the update: 66 stations, 98 mocks, all 98 in Arabic. **After P02: 69 stations, 104 mocks, all 104 in Arabic; 16 stations pending.**
+Counts before the update: 66 stations, 98 mocks. **After P13: 85 stations, 136 mocks, all 136 in Arabic; 0 stations pending.**
 
 ## 8. Reema 223 page map (what is new vs already covered)
 
@@ -404,3 +402,43 @@ Counts before the update: 66 stations, 98 mocks, all 98 in Arabic. **After P02: 
 | Vascular ulcer history | 77–78 | have |
 | Vascular pain history | 79–80 | have |
 | Vascular exam | 81–82 | have |
+
+## 9. Review and publish (for Claude #1)
+
+Everything is built, tested and pushed on `reema223-ready`. The live site still shows P02. The user wants a **quick review, then publish**.
+
+**1. Check out and test (about 10 minutes)**
+
+```
+git fetch origin && git checkout reema223-ready && git pull
+python3 tools/build.py && git status --short      # only index.html may change (build stamp, if any)
+node tools/validate.js                            # stations 85 mocks 136 … pending 0 issues 0; missing 0
+node tools/archeck.js                             # translated 136 / 136 issues 0
+python3 tools/e2e.py | grep -c ^PASS              # 31
+python3 tools/artest.py | grep -c PASS            # 15
+python3 tools/smoke.py | tail -3                  # page errors []
+python3 tools/arsweep.py                          # bad [] 0
+python3 tools/shot223.py plastic pl-hx-general pl-sk-burns tbsa,fluid m-pl-bu-1   # then look at .shots/n-*.png
+```
+
+**2. Look at these, as they matter most**
+- **Photos on a real connection:** dermatology exam mocks, burns mocks, ENT mocks 2 and 3. Captions must not give away the diagnosis. All 13 URLs loaded on 20 Dec.
+- **Medical points where sources differ** (each explained in a note in its lesson or answer):
+  - Burns fluids: Parkland 4 mL/kg/% is used, as Reema does; ATLS now starts adults at 2 mL/kg/%.
+  - Gait: Reema writes “steppage (sensory)”; the lesson separates foot drop from sensory ataxia.
+  - Abdomen: Reema lists liver cancer under “aortic bruits”; the lesson says hepatic bruit.
+- **References:** guidelines are cited by name from knowledge; Claude #2 did not open each one. Spot-check doses and thresholds in `k4-` (naloxone), `k6-` (burns fluids), `k8-` (sickle cell), `k9-` (Parkinson’s, spondyloarthritis) and `ka-` (appendicitis).
+- **Videos:** link, title, channel and embedding were checked, but the videos were not watched. Least known channel: `0JARTWmhiyA` (appendicitis, step `app223`).
+
+**3. Publish**
+
+```
+git checkout main && git pull --rebase
+git merge --no-ff reema223-ready      # HANDOFF.md or index.html conflict → keep the branch version, then rebuild
+python3 tools/build.py && node tools/validate.js && node tools/archeck.js
+git add -A && git commit --no-edit 2>/dev/null; git push
+```
+
+Wait about a minute, then open the live site and check that the home page shows Dermatology, Anaesthesia, Plastic Surgery and Breast Surgery. Delete nothing: ids are permanent.
+
+**4. After publishing:** remove “on branch” from §7, and tell the user the totals: 85 stations, 136 cases.

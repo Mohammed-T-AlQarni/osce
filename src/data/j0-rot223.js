@@ -61,7 +61,7 @@ OSCE.arc({
 
 /* Openly licensed images (Wikimedia Commons), each viewed and checked on 20 Dec 2026 — see docs/images.md.
    Keep alt text neutral: it is shown to the candidate before the diagnosis. */
-{ const W = 'https://commons.wikimedia.org/wiki/File:', T = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
+{ const W = 'https://commons.wikimedia.org/wiki/File:', T = 'https://upload.wikimedia.org/wikipedia/commons/thumb/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
   const i = (src, alt, credit, license, file) => ({ src, alt, credit, license, link: W + file });
   OSCE.img223 = {
     psor: i(T + 'c/c8/An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg/960px-An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg', 'Photo of the forearm', 'MediaJet', 'CC BY-SA 3.0', 'An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg'),
