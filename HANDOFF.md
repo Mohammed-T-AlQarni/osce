@@ -3,7 +3,7 @@
 **For any Claude picking this up:** the user will say **“run next prompt”**. Do this:
 
 1. `git pull --rebase` in this repo (clone `Mohammed-T-AlQarni/osce` if needed).
-2. Open **§7 Progress**, take the **first row whose status is `TODO`**.
+2. Open **§7 Progress**. If any row is `PARTIAL`, finish that first, unless its note says to do it later; otherwise take the **first row whose status is `TODO`**.
 3. Change it to `IN PROGRESS (<date>, <your session>)`, commit and push **before** working, so two sessions never take the same prompt.
 4. Do the prompt exactly as written in **§6**, following the rules in §3–§5.
 5. Test (§4), build, then commit and push. Mark the row `DONE`, with one line of notes on what changed, anything skipped, and the commit hash.
@@ -304,16 +304,16 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
-| P02 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P03 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P04 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P05 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P06 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P07 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P08 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P09 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P10 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P11 | PARTIAL (20 Dec, Claude #1) | **Part A DONE**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. **Left (part B):** gi-ex-abdo surgical special signs (B12 p. 30, B34 pp. 35–39) and GI/ENT history headings in 60-git.js / a0-ent.js; full HPI wording comparison beyond cardio/resp/neuro. |
+| P02 | IN PROGRESS (20 Dec, Claude #2) | Claude #1's agent pushed nothing; started fresh |
+| P03 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P04 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P05 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P06 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P07 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P08 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P09 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P10 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P11 | PARTIAL (20 Dec, Claude #1) | **Part A DONE**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Left (part B, do after P10):** gi-ex-abdo surgical special signs (B12 p. 30, B34 pp. 35–39) and GI/ENT history headings in 60-git.js / a0-ent.js; full HPI wording comparison beyond cardio/resp/neuro. |
 
 > If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
 | P12 | TODO | |
