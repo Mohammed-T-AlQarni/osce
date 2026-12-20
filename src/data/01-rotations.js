@@ -12,7 +12,7 @@ OSCE.rot({ id: 'git', name: 'Gastroenterology / General Surgery', blurb: 'PDF �
 OSCE.rot({ id: 'endo', name: 'Endocrinology & Diabetes', blurb: 'PDF “Endocrine” (pp. 167–180) and “Diabetes Mellitus” (pp. 181–192), plus the thyroid summary.' });
 OSCE.rot({ id: 'hemonc', name: 'Hematology / Oncology', blurb: 'PDF “Hematology” (pp. 219–233) and “Oncology” (pp. 234–247), plus the lymph-node and neck-mass summaries.' });
 OSCE.rot({ id: 'neuro', name: 'Neurology / Neurosurgery', blurb: 'PDF “Neurosurgery” (pp. 255–274), “Neurology” (pp. 275–291) and “Cranial nerves” (pp. 292–297).' });
-OSCE.rot({ id: 'ent', name: 'ENT', blurb: 'PDF “ENT” (pp. 193–211). Your sources contain ENT examination only — no ENT history station.' });
+OSCE.rot({ id: 'ent', name: 'ENT', blurb: 'PDF “ENT” (pp. 193–211): examination. Reema 223 (Block 3+4 pp. 22–23) adds the ENT history. Exam format: describe the image → history → examination → diagnosis → management.' });
 OSCE.rot({ id: 'ophth', name: 'Ophthalmology', blurb: 'PDF “Ophthalmology” (pp. 302–314).' });
 OSCE.rot({ id: 'id', name: 'Infectious Diseases', blurb: 'PDF “Infectious Diseases (ID)” (pp. 212–216).' });
 OSCE.rot({ id: 'psych', name: 'Psychiatry — Cognition (MSE)', blurb: 'PDF “MSE” (pp. 298–301): cognitive examination (MMSE). No psychiatric history station is in your sources.' });

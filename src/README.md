@@ -71,3 +71,9 @@ You may freely change titles, text, questions, Arabic wording, findings and mode
 - **Walkthrough → step Details:** "Added · with reference" inspection-by-area blocks (data/f0–f3-walk-*.js, `OSCE.insp`) and "Added · verified video" blocks (`OSCE.vids`) with say-lines (patient / examiner / normal report / measurement). Every video was checked on 9 Dec 2026 via YouTube oEmbed (title, channel, embedding allowed); start times come from each video's chapter list. The inline player loads only on "▶ Play here" (youtube-nocookie); "Open video ↗" always works.
 - **Study with Partner → English / العربية:** UI strings in app.js (`UIAR`), shared checklist strings in data/g0-ar-common.js (`OSCE.arc`), per-case translations in data/h*/i*-ar-*.js (`OSCE.ar`). Patient lines are in Saudi dialect; examiner material is in medical Arabic. Language is stored in `prefs.mklang`; switching only re-renders, so the case, timer, scores and flags are kept. Untranslated fields fall back to English. References stay in English.
 - Check translations: `node tools/archeck.js` (needs the data folder path inside).
+
+## Reema 223 update (20 Dec 2026)
+- 19 new stations and 38 new mock cases (data/k*-*223*.js), marked with the cyan "NEW · Reema 223" chip (`n223: 1`). New rotations: Dermatology, Anaesthesia, Plastic Surgery, Breast Surgery. Cyan steps were also added to existing stations.
+- Shared helpers for these files are in data/j0-rot223.js: `OSCE.h223` (question and checklist builders) and `OSCE.img223` (photos).
+- Photos are hot-linked from Wikimedia Commons, so they need internet; authors and licences are listed in docs/images.md and under each photo. Keep every `alt` neutral: it is shown as the caption before the diagnosis is revealed.
+- Totals: 85 stations, 136 mock cases, all in English and Arabic.

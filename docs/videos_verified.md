@@ -30,3 +30,16 @@ GTVnlhyUWxk GM Schober clip; JXQrhIaEN4E GM Rectal exam; xCVKkf17jXE GM Trendele
 OTHXK37scEM YaleCourses "Hemodialysis Access 101 03 - Physical Exam of AVF" (6:38, no chapters; Yale page lists thrill, bruit, pulsatility, augmentation, arm elevation, sequential occlusion)
 m1-C61AOY3Q Atrium Health Wake Forest Baptist "Physical Examination of Arteriovenous Fistula" (Dr Tushar Vachharajani; no chapters)
 ySc65YwOPAo احمد محمد "KFHU Renal Examination OSCE ( Dialysis fistula )" (student video by IAU batch 209; no chapters)
+
+# Added 2026-12-20 (P03-P11, oEmbed OK = public and embeddable; titles and channels checked, videos NOT watched in full)
+KzOEc7X6RQw GM Testicular exam: insp 0:56, palp 1:44, standing 2:34, transillumination 3:37, cremasteric 4:47, Prehn 5:14
+Mb7fHBb4Idk GM Transillumination clip; teL-GFw-IQs GM Testicular palpation clip
+qI4E9JDs2Tw Stanford Medicine 25 Dermatology exam
+7NNe_Qje3yg GM Airway manoeuvres: head tilt 2:17, jaw thrust 2:48; cF2PZ5NpcLA GM OPA: 2:16, 2:56; _hri0MCSFYM GM NPA: 2:38
+MHxCbbScW4E Miami-Dade Fire Rescue i-gel; zUGw90iL0Qw Medscape bag-valve-mask
+CVnWAySnEO8 GM Motor assessment of the hand; hT0nR5d4Rnk and PP9yKcDXfzA Sarah Tucker, Oxford (FDS/FDP; median nerve)
+xrCbsjEfMcY Don't Forget The Bubbles flexor tendon: 1:59, 3:15, 3:36; RAD5zsPNk7g Houston Methodist DeBakey Allen test
+76g_tNWMhCE GM Breast exam: 0:50, 1:04, 1:10, 1:35, 2:24, 3:03, 3:27, 4:00, 4:30
+FFki8FtaByw Stanford Medicine 25 Gaits Examination (9:14, no chapters)
+0JARTWmhiyA Surgery Decoded - Dr Mujahid, Acute appendicitis examination (3:13); m4ldpvIYEDM Doctor O'Donovan, Psoas sign
+Dropped: mhAz8B7eSEw (404).
