@@ -144,6 +144,7 @@ python3 tools/e2e.py | grep -c ^PASS     # 31 (or more), no FAIL
 python3 tools/artest.py | grep -c PASS   # 15
 python3 tools/smoke.py | tail -3          # page errors [] (“short” notes are fine)
 python3 tools/arsweep.py                  # bad [] 0, errors []
+python3 tools/cyanshot.py [rot-id]        # cyan chips on home + that rotation, dark & light -> .shots/cyan-*.png
 git add -A && git commit -m "<prompt id>: <summary>" && git push
 ```
 
@@ -185,6 +186,7 @@ Files: `src/app.js`, `src/app.css`, `src/data/00-registry.js`, new `src/data/j0-
   - `derm` Dermatology; `anaes` Anaesthesia; `plastic` Plastic Surgery; `breast` Breast Surgery;
   - each with `n223: 1`, a blurb citing the Reema 223 pages, and source-inventory entries (`OSCE.source`) for all 19 new and partial topics with their planned station ids from P02–P10. Pending ones then show as “Pending” in the curriculum view automatically.
 - **Test:** e2e, artest, darkshot (check the chip and borders in **dark** mode). Build, commit, push.
+- **As built (P01 notes):** helpers at the top of `app.js`: `NEWC(obj)` returns the cyan chip if `obj.n223`; `NC(obj)` returns the `' n223'` class; `figHtml(imgs)` renders figures with the credit line. `topicsHtml` (the mock `find` rows) accepts a third element `[title, answer, imgs]`. Mock `img` shows above the door card (door and solo phases) and at the top of the partner brief. The curriculum table rows with `n223` get the chip. **Rotations with no stations are hidden on the home screen**, so the 4 new rotations appear automatically once P04/P05/P07/P08 add stations.
 
 ### P02 — Nephrology: urine-volume history, lower-limb oedema history, AV fistula exam
 Files: `src/data/k1-renal223.js` (stations), `k1m-renal223-mocks.js`, `k1q-renal223-qs.js`, `k1w-renal223-walk.js`, `k1a-renal223-ar.js`.
@@ -301,7 +303,7 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 | Prompt | Status | Notes |
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
-| P01 | TODO | |
+| P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
 | P02 | TODO | |
 | P03 | TODO | |
 | P04 | TODO | |

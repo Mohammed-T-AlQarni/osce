@@ -11,7 +11,7 @@ LAYOUT: one column ≤940px, sticky app bar + station bar, big touch targets, tw
 --pink:light-dark(#fde3ee,#3a2230);--pink2:light-dark(#f8c9dc,#5a2b42);--rose:light-dark(#b8326d,#ff8fbd);
 --blue:light-dark(#e2effd,#1f2f45);--blue2:light-dark(#bcd8f7,#2c4a70);--navy:light-dark(#215a9c,#9ccbff);
 --ok:light-dark(#1f7a4d,#7ee0ab);--okbg:light-dark(#e3f5ea,#183a29);--warn:light-dark(#9a5b00,#ffcf7a);--warnbg:light-dark(#fff3dc,#3d2f12);
---bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
+--cyan:light-dark(#0b7f93,#5fd8ec);--cyanbg:light-dark(#dff7fb,#0f3940);--bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
 --grad:linear-gradient(115deg,var(--pink) 0%,var(--blue) 100%);
 --grad2:linear-gradient(115deg,var(--pink2) 0%,var(--blue2) 100%);
 --r:16px;--sh:0 1px 2px rgb(20 30 60/.06),0 6px 20px rgb(20 30 60/.06)}
@@ -185,3 +185,14 @@ main.ar [lang=en]{font-family:inherit}
 .sayn .lab{font-size:12px;font-weight:850;border-radius:8px;padding:2px 8px;background:var(--paper);color:var(--rose)}
 .addbox .ref{color:var(--muted)}
 .vbox a.vid{color:var(--navy)}
+
+/* Reema 223 marker (cyan) */
+.chip.cyan{background:var(--cyanbg);color:var(--cyan);border-color:transparent;font-weight:800}
+.step.n223{border-left:5px solid var(--cyan)}
+.q.n223{border-left:4px solid var(--cyan);padding-left:10px}
+.ck.n223{border-left:5px solid var(--cyan);padding-left:10px}
+ol.rapid li.n223{border-left:4px solid var(--cyan);padding-left:8px}
+.n223 > summary .tt::after{content:" · 223";color:var(--cyan);font-weight:800;font-size:13px}
+main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--cyan);padding-right:10px}
+.fig{margin:10px 0}.fig img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
+.fig figcaption{margin-top:4px}

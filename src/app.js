@@ -72,6 +72,9 @@ const save = () => { clearTimeout(saveT); saveT = setTimeout(() => Store.save(),
 /* ---------------- content helpers ---------------- */
 const ST = id => D.st[id];
 const ROT = id => D.rots.find(r => r.id === id);
+const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
+const NC = (o) => o && o.n223 ? ' n223' : '';
+const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}Image: ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''} · Wikimedia Commons</figcaption></figure>`).join('');
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
@@ -186,8 +189,8 @@ function vHome() {
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
-  <h3>Rotations</h3>
-  <div class="grid2">${D.rots.map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges"><span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
+  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p>
+  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
   <h3>Find a station</h3><input type="search" id="q" placeholder="Search e.g. knee, syncope, hematuria" data-input="search" autocomplete="off"><div id="qres" class="list" style="margin-top:8px"></div>
   <div class="row" style="margin-top:22px"><button class="btn" data-act="curr">Curriculum & sources</button><button class="btn" data-act="progress">My progress</button><button class="btn" data-act="backup">Backup & profiles</button></div>
   <p class="small muted" style="margin-top:14px">${storageLine()}</p><p class="small muted">Version ${esc(BUILD ? BUILD.replace('T', ' ').slice(0, 16) + ' UTC' : 'local')}</p></main>`;
@@ -196,7 +199,7 @@ function vHome() {
 function vRot() {
   const rt = ROT(S.rot), p = P();
   const hx = stationsOf(rt.id, 'hx'), ex = stationsOf(rt.id, 'ex');
-  return bar(rt.name, 'Rotation') + `<main class="fade"><h2>${esc(rt.name)}</h2><p class="muted">${esc(rt.blurb || '')}</p>
+  return bar(rt.name, 'Rotation') + `<main class="fade"><h2>${esc(rt.name)} ${NEWC(rt)}</h2><p class="muted">${esc(rt.blurb || '')}</p>
   <div class="grid2">
    <button class="big g choice" data-act="openlist" data-k="hx" ${hx.length ? '' : 'disabled'}><b>History Taking</b><span>${hx.length ? hx.length + ' complaint-specific lessons' : 'No history stations in your sources for this rotation'}</span></button>
    <button class="big g choice" data-act="openlist" data-k="ex"><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
@@ -205,13 +208,13 @@ function vRot() {
 }
 function mockItem(m, p) {
   const at = p.attempts.filter(a => a.mock === m.id); const l = at[at.length - 1];
-  return `<button class="item" data-act="startmock" data-id="${m.id}"><span class="grow"><span class="t">${esc(caseTitle(m))}</span><span class="d" style="display:block">${esc(kindName(ST(m.st).kind))} · ${ST(m.st).time || 8} min${l ? ` · last ${l.pct}% on ${fdate(l.ts)}` : ''}</span></span><span class="chip">${m.level === 2 ? 'Harder' : 'Core'}</span></button>`;
+  return `<button class="item" data-act="startmock" data-id="${m.id}"><span class="grow"><span class="t">${esc(caseTitle(m))}</span><span class="d" style="display:block">${esc(kindName(ST(m.st).kind))} · ${ST(m.st).time || 8} min${l ? ` · last ${l.pct}% on ${fdate(l.ts)}` : ''}</span></span>${NEWC(m)}<span class="chip">${m.level === 2 ? 'Harder' : 'Core'}</span></button>`;
 }
 function vList() {
   const rt = ROT(S.rot), p = P(), list = stationsOf(rt.id, S.kind);
   return bar(kindName(S.kind), rt.name) + `<main class="fade"><h2>${esc(kindName(S.kind))}</h2>
   ${rt.focus && S.kind === 'hx' ? `<div class="callout blu">${fmt(rt.focus)}</div>` : ''}
-  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
+  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${NEWC(s)}${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
 }
 
 /* ----- station ----- */
@@ -232,7 +235,7 @@ function srcLine(s) {
   return `<p class="small muted">Source: ${s.src.map(esc).join(' · ')}${s.tag === 'supplement' ? ' · <b>Supplementary teaching</b> (not in your supplied sources)' : ''}</p>`;
 }
 function head(s) {
-  return `<h2>${esc(s.title)}</h2>${srcLine(s)}
+  return `<h2>${esc(s.title)} ${NEWC(s)}</h2>${srcLine(s)}
   <div class="card tint"><div class="small" style="font-weight:800">Typical door instruction</div><div class="door" style="font-size:18px">${fmt(s.door)}</div><div class="small muted" style="margin-top:6px">${s.time || 8} minutes · ${esc(s.kind === 'hx' ? 'history station' : 'examination station')}</div></div>
   <p>${fmt(s.intro)}</p>
   ${s.focus ? `<div class="callout blu"><b>How this station's focus differs</b>${fmt(s.focus)}</div>` : ''}
@@ -241,7 +244,7 @@ function head(s) {
 function qHtml(q, si, qi) {
   const ar = Store.data.prefs.ar, key = `${si}.${qi}`;
   const show = ar || (S.arOpen && S.arOpen[key]);
-  return `<div class="q"><div><span class="say">${fmt(q.en)}</span>${q.p === 1 ? '<span class="prio p1">Priority</span>' : ''}${q.ar ? `<button class="arbtn" data-act="arq" data-k="${key}" aria-label="Show Arabic wording" lang="ar">ع</button>` : ''}</div>
+  return `<div class="q${NC(q)}"><div><span class="say">${fmt(q.en)}</span>${q.p === 1 ? '<span class="prio p1">Priority</span>' : ''}${q.ar ? `<button class="arbtn" data-act="arq" data-k="${key}" aria-label="Show Arabic wording" lang="ar">ع</button>` : ''}</div>
   ${q.ar && show ? `<div class="arline" lang="ar">${esc(q.ar)}</div>` : ''}
   ${q.why ? `<div class="why">${fmt(q.why)}</div>` : ''}</div>`;
 }
@@ -250,8 +253,8 @@ function learnHx(s, p) {
   S.open = S.open || {};
   return head(s) + simBlock(s) + `<h3>Step by step — what to say, and why</h3>
   <p class="small muted">Tap a step. <span class="prio p1">Priority</span> marks questions to keep when time is short. Tap <span lang="ar">ع</span> for Saudi Arabic patient wording.</p>
-  ${steps(s).map((st, i) => `<details class="step${S.step === st.id ? ' hl' : ''}" id="st-${st.id}" ${S.open[st.id] || S.step === st.id ? 'open' : ''} data-step="${st.id}"><summary><span class="n">${i + 1}</span><span class="tt">${esc(st.t)}</span>${stepBadge(p, s, st)}${I.chev}</summary><div class="body">
-   ${st.note ? `<p>${fmt(st.note)}</p>` : ''}
+  ${steps(s).map((st, i) => `<details class="step${S.step === st.id ? ' hl' : ''}${NC(st)}" id="st-${st.id}" ${S.open[st.id] || S.step === st.id ? 'open' : ''} data-step="${st.id}"><summary><span class="n">${i + 1}</span><span class="tt">${esc(st.t)}</span>${stepBadge(p, s, st)}${I.chev}</summary><div class="body">
+   ${st.note ? `<p>${fmt(st.note)}</p>` : ''}${figHtml(st.img)}
    ${(st.q || []).map((q, qi) => qHtml(q, i, qi)).join('')}
    ${(st.br || []).map(b => `<div class="branch"><div class="pt">${fmt(b.pt)}</div><div class="nx">${fmt(b.nx)}</div></div>`).join('')}
   </div></details>`).join('')}
@@ -322,8 +325,8 @@ function learnEx(s, p) {
   let ph = '';
   return head(s) + `${s.equip ? `<div class="grid2"><div class="card"><h4 style="margin-top:0">Equipment</h4><ul style="margin:0;padding-left:20px">${s.equip.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div><div class="card"><h4 style="margin-top:0">Position & exposure</h4>${fmt(s.position || '')}</div></div>` : ''}
   <h3>Bedside walkthrough — in performing order</h3><p class="small muted"><span class="chip blue">DO</span> = what your hands do · <span class="chip pink">SAY</span> = words to the patient or examiner. Tap a step for coaching.</p>
-  ${steps(s).map((st, i) => { const h = st.ph && st.ph !== ph ? `<h4 style="color:var(--rose)">${esc(st.ph)}</h4>` : ''; ph = st.ph || ph; return h + `<details class="step${S.step === st.id ? ' hl' : ''}" id="st-${st.id}" ${S.open[st.id] || S.step === st.id ? 'open' : ''} data-step="${st.id}"><summary><span class="n">${i + 1}</span><span class="tt">${esc(st.t)}</span>${stepBadge(p, s, st)}${I.chev}</summary><div class="body">
-    ${st.do ? `<div class="do"><span class="lab">DO</span><div>${fmt(st.do)}</div></div>` : ''}
+  ${steps(s).map((st, i) => { const h = st.ph && st.ph !== ph ? `<h4 style="color:var(--rose)">${esc(st.ph)}</h4>` : ''; ph = st.ph || ph; return h + `<details class="step${S.step === st.id ? ' hl' : ''}${NC(st)}" id="st-${st.id}" ${S.open[st.id] || S.step === st.id ? 'open' : ''} data-step="${st.id}"><summary><span class="n">${i + 1}</span><span class="tt">${esc(st.t)}</span>${stepBadge(p, s, st)}${I.chev}</summary><div class="body">
+    ${figHtml(st.img)}${st.do ? `<div class="do"><span class="lab">DO</span><div>${fmt(st.do)}</div></div>` : ''}
     ${st.say ? `<div class="sayx"><span class="lab">SAY</span><div>${fmt(st.say)}</div></div>` : ''}
     ${(st.look || st.normal || st.abn || st.err || st.stop || st.vid) ? `<dl class="coach">
       ${st.look ? `<dt>Look / feel / listen for</dt><dd>${fmt(st.look)}</dd>` : ''}
@@ -337,10 +340,10 @@ function learnEx(s, p) {
   ${tail(s)}`;
 }
 function rapid(s) {
-  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => `<li><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
+  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
    ${s.ddx ? `<h3>Differentials</h3><ul>${s.ddx.map(r => `<li><b>${esc(r.dx)}</b>: ${fmt(r.for)}</li>`).join('')}</ul>` : ''}${s.short ? `<h3>If short on time</h3><ol>${s.short.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}`;
   let ph = '';
-  return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
+  return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
   ${s.present && s.present.normal ? `<h3>Normal presentation</h3><p>${fmt(s.present.normal)}</p>` : ''}`;
 }
 
@@ -448,7 +451,7 @@ const UIAR = {
   'Rehearse the missed items now': 'راجع البنود الفائتة الآن', 'Nothing missed. Excellent — try the contrast case next.': 'لم يفتك شيء. ممتاز — جرّب الحالة المقابلة بعدها.',
   'Model presentation': 'العرض النموذجي', 'Investigations & management': 'الفحوصات والعلاج', 'Examiner follow-up questions': 'أسئلة المتابعة من الممتحن',
   'Full case brief': 'ملخص الحالة كاملاً', 'Swap roles · new case': 'تبادلا الأدوار · حالة جديدة', 'Add partner profile to swap roles': 'أضف ملف الزميل لتبادل الأدوار',
-  'Fresh case': 'حالة جديدة', 'Language': 'اللغة', 'Not yet translated — shown in English.': 'لم تُترجم بعد — تظهر بالإنجليزية.'
+  'Fresh case': 'حالة جديدة', 'Image for this station': 'الصورة الخاصة بهذه المحطة', 'Language': 'اللغة', 'Not yet translated — shown in English.': 'لم تُترجم بعد — تظهر بالإنجليزية.'
 };
 const T = (s, n) => { let x = LANG === 'ar' ? (UIAR[s] ?? s) : s; return n == null ? x : x.split('{n}').join(n); };
 const ARD = () => (D._ar || {});
@@ -462,7 +465,7 @@ function loc(m) {
     return { ...c, t, why }; };
   if (!a) return { ...m, check: m.check.map(ck), _untr: true };
   const pt = m.pt || {}, ap = a.pt || {};
-  const pairs = (en, ar) => en ? en.map((p, i) => (ar && ar[i]) ? [pick(ar[i][0], p[0]), pick(ar[i][1], p[1])] : p) : en;
+  const pairs = (en, ar) => en ? en.map((p, i) => (ar && ar[i]) ? [pick(ar[i][0], p[0]), pick(ar[i][1], p[1]), ...p.slice(2)] : p) : en;
   return { ...m, title: pick(a.title, m.title), dx: pick(a.dx, m.dx), act: pick(a.act, m.act),
     door: { ...m.door, ...(a.door || {}) },
     pt: { ...pt, open: pick(ap.open, pt.open), vol: pt.vol ? pt.vol.map((x, i) => pick((ap.vol || [])[i], x)) : pt.vol, topics: pairs(pt.topics, ap.topics), neg: ap.neg || pt.neg, ice: pick(ap.ice, pt.ice) },
@@ -487,7 +490,7 @@ function vMockInner() {
   const untr = m._untr ? `<p class="small muted">${T('Not yet translated — shown in English.')}</p>` : '';
   if (ph === 'setup') {
     const others = Object.values(Store.data.profiles);
-    return bar(T('Mock setup'), caseTitle(m), LS) + `<main class="fade"><h2>${esc(caseTitle(m))}</h2>${untr}
+    return bar(T('Mock setup'), caseTitle(m), LS) + `<main class="fade"><h2>${esc(caseTitle(m))} ${NEWC(m)}</h2>${untr}
     <div class="card"><h4 style="margin-top:0">${T('Candidate')}</h4><select data-input="cand">${others.map(o => `<option value="${o.id}" ${o.id === k.cand ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select><p class="small muted">${T('The attempt is saved under this profile.')}</p>
     <h4>${T('How are you practising?')}</h4><div class="seg">${[['partner', 'With a partner'], ['solo', 'Solo']].map(([v, l]) => `<button aria-pressed="${k.mode === v}" data-act="mkmode" data-v="${v}">${T(l)}</button>`).join('')}</div>
     <p class="small muted">${k.mode === 'partner' ? T('Your partner reads a private brief, plays the patient (or supplies findings), and scores you while you perform aloud.') : T('You see the door instructions; patient answers or findings are revealed only when you tap them. You score yourself at the end.')}</p>
@@ -510,11 +513,11 @@ function qsHtml(m, open) {
 }
 function doorHtml(m, s, compact) {
   const d = m.door;
-  return `<div class="card door"><span class="lab">${T('Setting')}</span>${fmt(d.setting)}<span class="lab">${T('Patient')}</span>${fmt(d.who || '')}<span class="lab">${T('Task')}</span>${fmt(d.task)}<span class="lab">${T('Time')}</span>${ftime(S.mk.secs)} ${T('minutes')}${d.extra ? `<span class="lab">${T('Note')}</span>${fmt(d.extra)}` : ''}${m.qs && m.qs.length ? `<span class="lab">${T('At the end')}</span>${T('The examiner will ask one question on investigations and one on management — leave time for them.')}` : ''}</div>`;
+  return `${m.img && m.img.length ? `<div class="card"><div class="small muted" style="font-weight:800">${T('Image for this station')}</div>${figHtml(m.img)}</div>` : ''}<div class="card door"><span class="lab">${T('Setting')}</span>${fmt(d.setting)}<span class="lab">${T('Patient')}</span>${fmt(d.who || '')}<span class="lab">${T('Task')}</span>${fmt(d.task)}<span class="lab">${T('Time')}</span>${ftime(S.mk.secs)} ${T('minutes')}${d.extra ? `<span class="lab">${T('Note')}</span>${fmt(d.extra)}` : ''}${m.qs && m.qs.length ? `<span class="lab">${T('At the end')}</span>${T('The examiner will ask one question on investigations and one on management — leave time for them.')}` : ''}</div>`;
 }
 function briefHtml(m, s, withCheck) {
   const pt = m.pt || {};
-  return `<div class="card"><div class="small muted" style="font-weight:800">${T('Diagnosis / case (private)')}</div><div style="font-size:19px;font-weight:800">${esc(m.dx)}</div>${m.act ? `<p class="small"><b>${T('How to play it:')}</b> ${fmt(m.act)}</p>` : ''}</div>
+  return `${m.img && m.img.length ? `<div class="card">${figHtml(m.img)}</div>` : ''}<div class="card"><div class="small muted" style="font-weight:800">${T('Diagnosis / case (private)')}</div><div style="font-size:19px;font-weight:800">${esc(m.dx)}</div>${m.act ? `<p class="small"><b>${T('How to play it:')}</b> ${fmt(m.act)}</p>` : ''}</div>
   ${pt.open ? `<div class="card"><h4 style="margin-top:0">${T('Opening line (say this when asked how you are / what brings you)')}</h4><div class="bubble pt" style="font-size:19px">${fmt(pt.open)}</div>${pt.vol && pt.vol.length ? `<h4>${T('Volunteer freely')}</h4><ul>${pt.vol.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>` : ''}</div>` : ''}
   ${pt.topics && pt.topics.length ? `<div class="card"><h4 style="margin-top:0">${T('Answer only if asked')}</h4>${topicsHtml(pt.topics, true)}</div>` : ''}
   ${pt.neg && pt.neg.length ? `<div class="card"><h4 style="margin-top:0">${T('Relevant negatives (answer "no")')}</h4><p>${pt.neg.map(esc).join(' · ')}</p></div>` : ''}
@@ -523,7 +526,7 @@ function briefHtml(m, s, withCheck) {
   ${withCheck && m.qs && m.qs.length ? `<div class="card"><h4 style="margin-top:0">${T('Mandatory questions — ask both before time runs out')}</h4>${qsHtml(m, false)}</div>` : ''}
   ${withCheck ? `<details class="x"><summary>${T('Preview the scoring checklist ({n} items)', m.check.length)}</summary><div><ol>${m.check.map(c => `<li>${fmt(c.t)}${c.s ? `<span class="safe">${T('Safety')}</span>` : ''}</li>`).join('')}</ol></div></details>` : ''}`;
 }
-function topicsHtml(list, open) { return list.map(([t, a], i) => `<div class="topic"><button data-act="tp" aria-expanded="${!!open}">${esc(t)}<span class="muted small">${open ? '' : T('tap')}</span></button><div class="ans ${open ? '' : 'hide'}">${fmt(a)}</div></div>`).join(''); }
+function topicsHtml(list, open) { return list.map(([t, a, im], i) => `<div class="topic"><button data-act="tp" aria-expanded="${!!open}">${esc(t)}<span class="muted small">${open ? '' : T('tap')}</span></button><div class="ans ${open ? '' : 'hide'}">${fmt(a)}${figHtml(im)}</div></div>`).join(''); }
 function runHtml(m, s) {
   const pt = m.pt || {};
   const replies = `${pt.open ? `<div class="bubble pt">${fmt(pt.open)}</div>` : ''}<input type="search" placeholder="${esc(T('Find a reply (e.g. smoking, radiation)'))}" data-input="tpfind" style="margin:6px 0">
@@ -543,7 +546,7 @@ function soloReveal(m) {
 }
 function checkHtml(m) {
   const k = S.mk;
-  return `<p class="small muted">${T("Done = 1 · Partial = ½ · Missed = 0. Tap ⚑ to flag an important safety omission. Practice scoring only — not your faculty's mark scheme.")}</p>` + m.check.map(c => `<div class="ck" data-ck="${c.id}"><div class="ckt">${c.mq ? `<span class="chip" style="margin-inline-end:6px">${T('Mandatory question')}</span>` : ''}${fmt(c.t)}${c.s ? `<span class="safe">${T('Safety')}</span>` : ''}</div>
+  return `<p class="small muted">${T("Done = 1 · Partial = ½ · Missed = 0. Tap ⚑ to flag an important safety omission. Practice scoring only — not your faculty's mark scheme.")}</p>` + m.check.map(c => `<div class="ck${NC(c)}" data-ck="${c.id}"><div class="ckt">${c.mq ? `<span class="chip" style="margin-inline-end:6px">${T('Mandatory question')}</span>` : ''}${fmt(c.t)}${c.s ? `<span class="safe">${T('Safety')}</span>` : ''}</div>
    <div class="bt"><button class="d" data-act="sc" data-v="d" aria-pressed="${k.scores[c.id] === 'd'}">${T('Done')}</button><button class="p" data-act="sc" data-v="p" aria-pressed="${k.scores[c.id] === 'p'}">${T('Partial')}</button><button class="m" data-act="sc" data-v="m" aria-pressed="${k.scores[c.id] === 'm'}">${T('Missed')}</button><button class="f" data-act="flag" aria-pressed="${!!k.flags[c.id]}" aria-label="${esc(T('Flag safety omission'))}">⚑</button></div></div>`).join('');
 }
 function finishMock() {
@@ -607,7 +610,7 @@ function vCurr() {
   const typeOf = s => s.tag === 'supplement' ? 'Supplementary' : 'Source-based';
   const byRot = D.rots.map(r => {
     const inv = D.inv.filter(x => x.rot === r.id);
-    return `<h3>${esc(r.name)}</h3><div class="scroll"><table><thead><tr><th>Source topic</th><th>Where</th><th>Lesson</th><th>Type</th></tr></thead><tbody>${inv.map(x => { const s = x.st && ST(x.st); return `<tr><td>${esc(x.topic)}</td><td class="small">${esc(x.where)}</td><td>${s ? `<a href="#" data-act="openst" data-id="${s.id}">${esc(s.title)}</a>` : (x.st ? '<span class="chip warn">Pending</span>' : '<span class="small muted">' + esc(x.note || 'Merged') + '</span>')}</td><td class="small">${s ? typeOf(s) : ''}</td></tr>`; }).join('')}
+    return `<h3>${esc(r.name)}</h3><div class="scroll"><table><thead><tr><th>Source topic</th><th>Where</th><th>Lesson</th><th>Type</th></tr></thead><tbody>${inv.map(x => { const s = x.st && ST(x.st); return `<tr class="${x.n223 ? 'n223' : ''}"><td>${esc(x.topic)} ${NEWC(x)}</td><td class="small">${esc(x.where)}</td><td>${s ? `<a href="#" data-act="openst" data-id="${s.id}">${esc(s.title)}</a>` : (x.st ? '<span class="chip warn">Pending</span>' : '<span class="small muted">' + esc(x.note || 'Merged') + '</span>')}</td><td class="small">${s ? typeOf(s) : ''}</td></tr>`; }).join('')}
     ${stationsOf(r.id).filter(s => s.tag === 'supplement').map(s => `<tr><td><i>Not in sources</i></td><td class="small">—</td><td><a href="#" data-act="openst" data-id="${s.id}">${esc(s.title)}</a></td><td class="small">Supplementary</td></tr>`).join('')}</tbody></table></div>
     <p class="small muted">${mocksOfRot(r.id).length} practice cases written for this app (fictional patients; not from your sources).</p>`;
   }).join('');
@@ -763,7 +766,7 @@ function nextCase(m, pid, sameStation) {
 function pickMockModal(sugg) {
   const p = P();
   const html = `<p class="small muted">Case titles are neutral. Pick one, or take the suggestion.</p>${sugg ? `<button class="btn pri wide" data-act="pickcase" data-id="${sugg.id}">Suggested: ${esc(caseTitle(sugg))}</button>` : ''}
-  <div style="max-height:50vh;overflow:auto;margin-top:10px">${D.rots.map(r => { const ms = mocksOfRot(r.id); return ms.length ? `<h4>${esc(r.name)}</h4>${ms.map(m => `<button class="item" style="margin:6px 0" data-act="pickcase" data-id="${m.id}"><span class="grow"><span class="t" style="font-size:16px">${esc(caseTitle(m))}</span><span class="d" style="display:block">${esc(kindName(ST(m.st).kind))}${p.attempts.some(a => a.mock === m.id) ? ' · done before' : ''}</span></span></button>`).join('')}` : ''; }).join('')}</div>`;
+  <div style="max-height:50vh;overflow:auto;margin-top:10px">${D.rots.map(r => { const ms = mocksOfRot(r.id); return ms.length ? `<h4>${esc(r.name)}</h4>${ms.map(m => `<button class="item" style="margin:6px 0" data-act="pickcase" data-id="${m.id}"><span class="grow"><span class="t" style="font-size:16px">${esc(caseTitle(m))} ${NEWC(m)}</span><span class="d" style="display:block">${esc(kindName(ST(m.st).kind))}${p.attempts.some(a => a.mock === m.id) ? ' · done before' : ''}</span></span></button>`).join('')}` : ''; }).join('')}</div>`;
   modal('Practice with a partner', html, [['Close', null]]);
 }
 
