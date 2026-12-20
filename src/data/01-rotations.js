@@ -6,7 +6,7 @@ OSCE.rot({ id: 'cardio', name: 'Cardiology / Cardiac Surgery', blurb: 'PDF “Ca
 OSCE.rot({ id: 'vasc', name: 'Vascular Surgery', blurb: 'PDF “Vascular Surgery” (pp. 22–43) and leg-ulcer pages (pp. 163–166), plus the Talley arterial-pulse and DVT summaries.' });
 OSCE.rot({ id: 'resp', name: 'Respiratory Medicine / Thoracic Surgery', blurb: 'PDF “Respiratory system” (pp. 43–65): cough, haemoptysis, breathlessness, respiratory examination, breath sounds and chest tubes.',
   focus: '**Respiratory focus:** the same breathlessness or chest pain is approached through airway, parenchyma, pleura and pulmonary vessels — infection, asthma/COPD, pneumothorax, PE, malignancy and TB exposure, smoking pack-years and occupation.' });
-OSCE.rot({ id: 'renal', name: 'Nephrology / Urology', blurb: 'PDF “Renal system” (pp. 65–87): incontinence, haematuria, dysuria, renal examination and genitourinary imaging.' });
+OSCE.rot({ id: 'renal', name: 'Nephrology / Urology', blurb: 'PDF “Renal system” (pp. 65–87): incontinence, haematuria, dysuria, renal examination and genitourinary imaging. Added from Reema 223: change in urine volume, lower-limb oedema and AV fistula examination.' });
 OSCE.rot({ id: 'msk', name: 'Rheumatology / Orthopaedics', blurb: 'PDF “Musculoskeletal system” (pp. 87–124) plus the Talley rheumatology, hand and knee summaries.' });
 OSCE.rot({ id: 'git', name: 'Gastroenterology / General Surgery', blurb: 'PDF “GIT system” (pp. 125–153) and NGT skill (pp. 249–253), plus the Talley abdominal summary.' });
 OSCE.rot({ id: 'endo', name: 'Endocrinology & Diabetes', blurb: 'PDF “Endocrine” (pp. 167–180) and “Diabetes Mellitus” (pp. 181–192), plus the thyroid summary.' });

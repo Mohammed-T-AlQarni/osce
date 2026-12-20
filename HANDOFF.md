@@ -55,7 +55,7 @@ A static, iPad-first OSCE study site for IAU 4th-year medical students (MED224/2
 - `OSCE_BLOCK_12_Checklists_By_Reema.pdf` (94 pp.)
 - `OSCE_BLOCK_34_Checklists_By_Reema.pdf` (82 pp.)
 
-The user calls these **“223”**. They are not in this repo because the repo is public and they are someone else’s notes. If you need them and they are not in `/mnt/user-data/uploads/`, **ask the user to attach both files**. Extract them with `pdftotext -layout`.
+The user calls these **“223”**. They are not in this repo because the repo is public and they are someone else’s notes. **Never commit them.** If you need them and they are not in `/mnt/user-data/uploads/`, **ask the user to attach both files**. Extract them with `pdftotext -layout`.
 
 ## 2. The update (decided with the user, 20 Dec 2026)
 
@@ -145,6 +145,7 @@ python3 tools/artest.py | grep -c PASS   # 15
 python3 tools/smoke.py | tail -3          # page errors [] (“short” notes are fine)
 python3 tools/arsweep.py                  # bad [] 0, errors []
 python3 tools/cyanshot.py [rot-id]        # cyan chips on home + that rotation, dark & light -> .shots/cyan-*.png
+python3 tools/shot223.py <rot> <hx-id> <ex-id> <step,step> <mock-id>   # new stations + Arabic brief, dark iPad size -> .shots/n-*.png; LOOK at them
 git add -A && git commit -m "<prompt id>: <summary>" && git push
 ```
 
@@ -160,7 +161,7 @@ git add -A && git commit -m "<prompt id>: <summary>" && git push
 - **Mandatory questions:** every new mock gets `OSCE.qs` with an `ix` and an `mx`, each with a `ref`.
 - **Arabic:** every new mock gets `OSCE.ar` with the full overlay. Patient lines in natural Saudi dialect; examiner and checklist text in clear medical Arabic; drug and test names may stay in English inside the Arabic.
 - **History stations:** `q.ar` is Saudi-dialect Arabic for each question (it shows in Learn with the عربي toggle).
-- **Videos:** before using a YouTube id, WebFetch `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json` and check that the title and channel match and the response has an `<iframe>`. Take start times from the video’s chapter list (WebFetch the watch page). Record every id you checked in `docs/videos_verified.md`.
+- **Videos:** before using a YouTube id, WebFetch `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json` and check that the title and channel match and the response has an `<iframe>`. Take start times from the video’s chapter list (WebFetch the watch page). Record every id you checked in `docs/videos_verified.md`, and put the check date on the video as `chk: '20 Dec 2026'` (without `chk` the site shows 9 Dec 2026).
 - **Photos:** Wikimedia Commons only, with licence CC0, CC-BY or CC-BY-SA.
   - Check the file page and record it in `docs/images.md` (file URL, author, licence).
   - Images use the `img` field added in P01, which renders the credit line under the image.
@@ -304,7 +305,7 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
-| P02 | IN PROGRESS (20 Dec, Claude #2) | Claude #1's agent pushed nothing; started fresh |
+| P02 | DONE (20 Dec, Claude #2) | 3 stations (`rn-hx-volume`, `rn-hx-edema`, `rn-ex-avf`), 6 mocks (`m-rn-vol-1/2`, `m-rn-ede-1/2`, `m-rn-avf-1/2`), all with ix/mx and Arabic; AVF insp blocks + 3 verified videos. Files `k1-`, `k1m-`, `k1q-`, `k1w-`, `k1a-renal223*.js` — **use these as the format example for P03–P10**. Nothing skipped. Commit: see git log "P02:" |
 | P03 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
 | P04 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
 | P05 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
@@ -319,7 +320,7 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 | P12 | TODO | |
 | P13 | TODO | |
 
-Counts before the update: 66 stations, 98 mocks, all 98 in Arabic.
+Counts before the update: 66 stations, 98 mocks, all 98 in Arabic. **After P02: 69 stations, 104 mocks, all 104 in Arabic; 16 stations pending.**
 
 ## 8. Reema 223 page map (what is new vs already covered)
 

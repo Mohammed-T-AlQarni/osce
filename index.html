@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-12-20T11:50:28">
-<script>window.OSCE_BUILD="2026-12-20T11:50:28";</script>
+<meta name="osce-build" content="2026-12-20T12:01:57">
+<script>window.OSCE_BUILD="2026-12-20T12:01:57";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -281,7 +281,7 @@ OSCE.rot({ id: 'cardio', name: 'Cardiology / Cardiac Surgery', blurb: 'PDF “Ca
 OSCE.rot({ id: 'vasc', name: 'Vascular Surgery', blurb: 'PDF “Vascular Surgery” (pp. 22–43) and leg-ulcer pages (pp. 163–166), plus the Talley arterial-pulse and DVT summaries.' });
 OSCE.rot({ id: 'resp', name: 'Respiratory Medicine / Thoracic Surgery', blurb: 'PDF “Respiratory system” (pp. 43–65): cough, haemoptysis, breathlessness, respiratory examination, breath sounds and chest tubes.',
   focus: '**Respiratory focus:** the same breathlessness or chest pain is approached through airway, parenchyma, pleura and pulmonary vessels — infection, asthma/COPD, pneumothorax, PE, malignancy and TB exposure, smoking pack-years and occupation.' });
-OSCE.rot({ id: 'renal', name: 'Nephrology / Urology', blurb: 'PDF “Renal system” (pp. 65–87): incontinence, haematuria, dysuria, renal examination and genitourinary imaging.' });
+OSCE.rot({ id: 'renal', name: 'Nephrology / Urology', blurb: 'PDF “Renal system” (pp. 65–87): incontinence, haematuria, dysuria, renal examination and genitourinary imaging. Added from Reema 223: change in urine volume, lower-limb oedema and AV fistula examination.' });
 OSCE.rot({ id: 'msk', name: 'Rheumatology / Orthopaedics', blurb: 'PDF “Musculoskeletal system” (pp. 87–124) plus the Talley rheumatology, hand and knee summaries.' });
 OSCE.rot({ id: 'git', name: 'Gastroenterology / General Surgery', blurb: 'PDF “GIT system” (pp. 125–153) and NGT skill (pp. 249–253), plus the Talley abdominal summary.' });
 OSCE.rot({ id: 'endo', name: 'Endocrinology & Diabetes', blurb: 'PDF “Endocrine” (pp. 167–180) and “Diabetes Mellitus” (pp. 181–192), plus the thyroid summary.' });
@@ -9418,6 +9418,614 @@ OSCE.source([
 
 }
 </script>
+<script>/* k1-renal223.js */
+{
+/* Reema 223 update, P02 — Nephrology: change in urine volume, lower-limb oedema, AV fistula examination.
+   Source: Reema Marzouq Altaleb, OSCE Block 1+2 checklists, pp. 34–35, 41–42, 45–46. */
+const PMH_Q = [
+  { en: 'Have you had anything like this before? Do you have any long-term illnesses?', ar: 'صار لك نفس الشي قبل؟ عندك أمراض مزمنة؟', why: 'Previous episodes and chronic disease (diabetes, hypertension, kidney disease).', p: 1 },
+  { en: 'Have you ever been in hospital, had an operation or a blood transfusion? Are your vaccinations up to date?', ar: 'قد تنوّمت أو سويت عملية أو نقلوا لك دم؟ تطعيماتك كاملة؟', why: 'Reema’s standard past-history headings: admissions, operations, transfusion, immunisation.' }
+];
+const SOC_Q = [
+  { en: 'Do you smoke or drink alcohol? How much, and for how long?', ar: 'تدخن؟ أو تشرب كحول؟ كم، ومن متى؟', why: 'Quantify: type, packs per day, duration.', p: 1 },
+  { en: 'What is your job? Who is at home with you? Any stress, money worries or recent travel?', ar: 'وش شغلك؟ مين ساكن معك؟ عندك ضغوط أو هم مادي؟ سافرت مؤخراً؟', why: 'Occupation, support, stress, finances and travel — Reema’s social history headings.' }
+];
+
+OSCE.station({
+  id: 'rn-hx-volume', rot: 'renal', kind: 'hx', n223: 1, title: 'Change in urine volume', sub: 'Oliguria, anuria or polyuria', keys: 'oliguria anuria polyuria AKI urine output less more diabetes insipidus retention nocturia',
+  src: ['Reema 223 Block 1+2 pp. 34–35 (Change in urine volume; risk factors)'], time: 8,
+  door: 'A 72-year-old man says he is hardly passing any urine. Take a history and present your differential.',
+  intro: 'First decide **which way the volume has changed**, and put a number on it: **oliguria < 400 mL/day, anuria < 50 mL/day, polyuria > 2.5–3 L/day** (Reema). Then each direction has its own framework. **Too little** → think **pre-renal** (fluid loss, low blood pressure, drugs), **renal** (nephritis, nephrotoxins) or **post-renal** (obstruction). **Too much** → think **sugar, calcium, drugs, or water handling** (diabetes insipidus). Do not confuse polyuria with **frequency** — many small voids are a bladder problem, not a volume problem.',
+  terms: [['Oliguria / anuria', 'Less than 400 mL/day / less than 50 mL/day. **Sudden complete anuria is obstruction until proven otherwise.**'], ['Polyuria', 'More than about 3 L/day (Reema: > 2.5–3 L). Osmotic (glucose) or water diuresis (diabetes insipidus, excess drinking).'], ['Frequency', 'Passing urine often; the total daily volume may be normal.'], ['Diabetes insipidus', 'Failure to concentrate urine: **cranial** (too little ADH; now also called AVP deficiency) or **nephrogenic** (kidney resists ADH; AVP resistance — lithium, high calcium, low potassium).'], ['Uraemic symptoms', 'Anorexia, metallic taste, nausea, hiccups, itch, fatigue, insomnia, bruising — waste products building up.']],
+  sim: { start: 'a', end: 'Almost no urine for a day, a full painful lower abdomen, long-standing poor stream and a new cold remedy → **acute urinary retention with post-renal AKI from prostate enlargement**. It is the fastest cause to fix: bladder scan and catheter. You still needed the fluid-loss and drug questions to exclude pre-renal AKI.', nodes: {
+    a: { pt: '“Doctor, I’m hardly passing any urine.”', ch: [
+      { q: 'Since when, and roughly how much — a few drops, a cupful, or nothing at all?', ok: 2, fb: 'Quantifying separates oliguria from anuria. Complete anuria points to obstruction.', go: 'b' },
+      { q: 'Have you ever had kidney stones?', ok: 1, fb: 'A useful risk factor, but first define the symptom.', go: 'b' }] },
+    b: { pt: '“Since yesterday, only a few drops. Before that I was normal… well, slow.”', ch: [
+      { q: 'Do you feel that you need to go but cannot? Any pain low in your tummy?', ok: 2, fb: 'Separates “cannot pass it” (retention) from “not making it” (pre-renal or renal).', go: 'c' },
+      { q: 'Are you thirsty?', ok: 1, fb: 'Relevant to dehydration, but the urge question discriminates better here.', go: 'c' }] },
+    c: { pt: '“Yes! I’m bursting, and it really hurts here, above the bone.”', ch: [
+      { q: 'What was your stream like before this, and have you taken any new medicine, even for a cold?', ok: 2, fb: 'Prostate symptoms plus a decongestant or antihistamine is the classic trigger for acute retention.', go: null }] } } },
+  steps: [
+    { id: 'open', t: 'Open the consultation', k: 'Hand hygiene, introduce, privacy, consent; name, age, job, marital status; open question.', q: [{ en: 'Please tell me what has changed with your urine.', ar: 'احكي لي، وش اللي تغيّر في البول عندك؟', why: 'Let the patient say “more” or “less” in their own words.', p: 1 }] },
+    { id: 'define', t: 'More or less? Put a number on it', cue: 'He says his urine “has changed”. What must you pin down first?', k: 'More or less; number of voids; amount each time; oliguria < 400 mL, anuria < 50 mL, polyuria > 2.5–3 L per day; frequency is not polyuria.', q: [
+      { en: 'Are you passing more urine than usual, or less?', ar: 'البول زاد عن العادة ولا قلّ؟', why: 'Every later question depends on the direction.', p: 1 },
+      { en: 'How many times a day do you go, and how much comes out each time — a little, or a full bladder?', ar: 'كم مرة تروح الحمام باليوم؟ وكل مرة كم ينزل، شوي ولا كثير؟', why: 'Many small voids = frequency (bladder). Many large voids = polyuria.', p: 1 },
+      { en: 'Is it completely stopped, or just reduced?', ar: 'وقف تماماً ولا بس قلّ؟', why: 'Sudden total anuria → obstruction (or a vascular catastrophe).', p: 1 }] },
+    { id: 'course', t: 'Onset, timing and progression', k: 'Sudden or gradual; constant or on and off; day and night; worse, better or the same.', q: [
+      { en: 'When did it start, and was it sudden or gradual? Is it getting worse?', ar: 'متى بدأ؟ فجأة ولا شوي شوي؟ وقاعد يزيد؟', why: 'Hours to days → AKI or retention; months → chronic kidney disease or diabetes.', p: 1 },
+      { en: 'Do you get up at night to pass urine? How many times?', ar: 'تقوم بالليل عشان تتبول؟ كم مرة؟', why: 'True polyuria wakes the patient. Nocturia is also an early sign of chronic kidney disease.', p: 1 }] },
+    { id: 'fluid', t: 'Fluid balance', cue: 'What tells you whether the kidneys are short of blood flow?', k: 'Vomiting, diarrhoea, fever, bleeding, poor intake, dizziness on standing; thirst and how much the patient drinks.', q: [
+      { en: 'Have you had vomiting, diarrhoea, fever or bleeding, or been unable to drink?', ar: 'جاك ترجيع أو إسهال أو حرارة أو نزيف؟ أو ما قدرت تشرب؟', why: 'Fluid loss → pre-renal AKI (Reema: risk of AKI).', p: 1 },
+      { en: 'Do you feel dizzy when you stand up?', ar: 'تحس بدوخة لما توقف؟', why: 'Postural symptoms → volume depletion.' },
+      { en: 'Are you very thirsty? How much do you drink in a day, and do you wake at night to drink?', ar: 'تعطش كثير؟ كم تشرب باليوم؟ تقوم بالليل عشان تشرب؟', why: 'Polyuria with night-time thirst → diabetes mellitus or diabetes insipidus rather than habit drinking.', p: 1 }] },
+    { id: 'luts', t: 'Obstruction and bladder symptoms (LUTS)', k: 'Voiding: retention, hesitancy, weak or interrupted stream, straining, dribbling, incomplete emptying, double voiding. Storage: frequency, nocturia, urgency. Incontinence.', q: [
+      { en: 'Do you feel the urge to go but cannot pass it? Any pain or fullness low in your tummy?', ar: 'تحس إنك محصور وما تقدر تتبول؟ فيه ألم أو امتلاء أسفل بطنك؟', why: 'Acute urinary retention — post-renal and quickly reversible.', p: 1 },
+      { en: 'Is your stream weak or stop-start? Do you strain, dribble, or feel you have not emptied?', ar: 'البول ضعيف أو يتقطع؟ تحزق؟ ينقط بعد ما تخلص أو تحس ما فضيت؟', why: 'Prostate enlargement or stricture.', p: 1 },
+      { en: 'Any sudden urgency or leaking?', ar: 'تجيك زنقة مفاجئة أو يتسرب منك بول؟', why: 'Storage symptoms; overflow incontinence can hide retention.' }] },
+    { id: 'urine', t: 'Urine appearance, pain and infection', k: 'Colour (red, tea or cola, dark), froth, cloudiness, smell; dysuria; flank, back, suprapubic or perineal pain; fever, discharge.', q: [
+      { en: 'Has the colour changed — red, or brown like tea or cola? Is it frothy?', ar: 'لون البول تغيّر؟ أحمر أو بني مثل الشاي أو الكولا؟ فيه رغوة؟', why: 'Cola-coloured → glomerulonephritis; very dark after muscle injury → myoglobin; froth → protein.', p: 1 },
+      { en: 'Any burning, cloudy or smelly urine, fever, or pain in your side or back?', ar: 'فيه حرقان، أو البول عكر أو ريحته قوية؟ حرارة؟ ألم بجنبك أو ظهرك؟', why: 'Infection or a stone. An infected obstructed kidney is an emergency.', p: 1 }] },
+    { id: 'uraemia', t: 'Uraemia and fluid overload', cue: 'Which symptoms suggest the kidneys are already failing?', k: 'Anorexia, metallic taste, nausea and vomiting, hiccups, itch, fatigue, insomnia, bruising; leg or face swelling, breathlessness, weight gain.', q: [
+      { en: 'Have you lost your appetite, or had a metallic taste, hiccups, itching or unusual tiredness?', ar: 'شهيتك قلّت؟ تحس بطعم معدن بفمك؟ حازوقة؟ حكة؟ تعب غير طبيعي؟', why: 'Uraemic symptoms (Reema).', p: 1 },
+      { en: 'Any swelling of your legs or face, or shortness of breath, especially lying flat?', ar: 'فيه انتفاخ بالرجلين أو الوجه؟ أو كتمة، خصوصاً لما تنسدح؟', why: 'Fluid overload and pulmonary oedema can need urgent dialysis.', p: 1 }] },
+    { id: 'poly', t: 'If polyuria: sugar, calcium, drugs, head', cue: 'She passes 5 litres a day. Which causes do you screen?', k: 'Weight loss and thirst (diabetes mellitus); constipation, bone pain, stones, low mood (hypercalcaemia); lithium, diuretics; head injury, pituitary surgery, headache, visual change (cranial DI).', q: [
+      { en: 'Have you lost weight, or been told your blood sugar is high?', ar: 'نزل وزنك؟ أو قالوا لك سكرك مرتفع؟', why: 'Diabetes mellitus is the commonest cause of true polyuria.', p: 1 },
+      { en: 'Any constipation, bone pain, kidney stones or low mood?', ar: 'عندك إمساك أو ألم عظام أو حصى كلى أو مزاجك نازل؟', why: 'Hypercalcaemia → nephrogenic diabetes insipidus.' },
+      { en: 'Any head injury, brain surgery, new headaches or change in vision?', ar: 'جاك ضربة على الراس أو عملية بالمخ؟ صداع جديد أو تغيّر بالنظر؟', why: 'Cranial diabetes insipidus from pituitary or hypothalamic disease.' }] },
+    { id: 'sys', t: 'Systemic disease and red flags', k: 'Rash, joint pain, mouth ulcers, coughing blood, recent sore throat; fever, night sweats, weight loss.', q: [
+      { en: 'Any rash, joint pains, mouth ulcers or coughing up blood? Any sore throat recently?', ar: 'فيه طفح أو ألم مفاصل أو تقرحات بالفم؟ كحة فيها دم؟ التهاب حلق قريب؟', why: 'Lupus, vasculitis or post-infectious glomerulonephritis (Reema: rash and arthritis).', p: 1 },
+      { en: 'Any fever, night sweats or weight loss?', ar: 'حرارة أو تعرّق بالليل أو نزول بالوزن؟', why: 'Infection or malignancy.' }] },
+    { id: 'ice', t: 'ICE and impact', k: 'Ideas, concerns, expectations; sleep, work, prayer.', q: [{ en: 'What do you think is causing this? What worries you most? How is it affecting your sleep and your day?', ar: 'وش تتوقع السبب؟ وش أكثر شي مقلقك؟ وكيف أثر على نومك ويومك؟', p: 1 }] },
+    { id: 'pmh', t: 'Risk factors and past history', cue: 'Which risk factors does Reema list for every renal history?', k: 'Diabetes, hypertension, kidney disease, stones, UTI, prostate, autoimmune disease, cancer; catheter, trauma; urinalysis, biopsy or cystoscopy; admissions, transfusion, immunisation.', q: [PMH_Q[0],
+      { en: 'Any kidney disease, stones, urine infections, prostate trouble, lupus or cancer? Have you had a catheter, or a camera test or biopsy of the kidneys or bladder?', ar: 'عندك مرض كلى أو حصى أو التهابات بول أو بروستات أو ذئبة أو ورم؟ ركّبوا لك قسطرة أو سووا لك منظار أو خزعة؟', why: 'Connective tissue disease can cause AKI; catheters bring infection and trauma.', p: 1 }, PMH_Q[1]] },
+    { id: 'gyn', t: 'Menstrual and obstetric history (women)', k: 'LMP, pregnancy, heavy bleeding; pre-eclampsia, hypertension or miscarriages in pregnancy.', q: [{ en: 'When was your last period? Could you be pregnant? Any high blood pressure or problems in pregnancy?', ar: 'متى آخر دورة؟ ممكن تكونين حامل؟ صار معك ضغط أو مضاعفات بالحمل؟', why: 'Pregnancy changes the differential and the drugs. Miscarriages suggest lupus or antiphospholipid syndrome.' }] },
+    { id: 'drugs', t: 'Drugs and allergies', cue: 'Which drugs reduce urine output, and which increase it?', k: 'Less: NSAIDs, ACE inhibitors or ARBs, diuretics, gentamicin, contrast, anticholinergics, decongestants, opioids. More: lithium, diuretics, SGLT2 inhibitors. Herbal, over-the-counter; allergies.', q: [
+      { en: 'Which medicines do you take? Any painkillers such as ibuprofen, blood-pressure tablets or water tablets?', ar: 'وش الأدوية اللي تاخذها؟ مسكنات مثل البروفين؟ حبوب ضغط؟ حبوب مدرة؟', why: 'NSAID + ACE inhibitor or ARB + diuretic is the “triple whammy” for AKI.', p: 1 },
+      { en: 'Any lithium, cold remedies, antibiotics, or a scan with dye recently?', ar: 'تاخذ ليثيوم؟ أدوية زكام؟ مضاد حيوي؟ سويت أشعة بصبغة قريب؟', why: 'Lithium → polyuria; decongestants and antihistamines → retention; gentamicin and contrast → kidney injury.', p: 1 },
+      { en: 'Any herbal remedies, hormones or non-prescribed drugs? Any allergies?', ar: 'تاخذ أعشاب أو هرمونات أو شي بدون وصفة؟ عندك حساسية من شي؟' }] },
+    { id: 'fhsh', t: 'Family and social history', k: 'Kidney disease, polycystic kidneys, stones, diabetes, autoimmune disease, cancer; smoking, alcohol, diet, occupation (heat, dyes), stress, support, finances, travel.', q: [
+      { en: 'Does anyone in the family have kidney disease, dialysis, stones or diabetes?', ar: 'أحد من أهلك عنده مرض كلى أو غسيل أو حصى أو سكر؟', p: 1 }, ...SOC_Q] },
+    { id: 'close', t: 'Systems review, summarise and close', k: 'Two symptoms from each system; summarise; explain urgent blood test, urine test, bladder scan.', q: [{ en: 'Let me check I have understood. We need a blood test and a urine test today, and a quick scan of your bladder.', ar: 'خلني أتأكد إني فهمت عليك. نحتاج اليوم تحليل دم وبول، وأشعة سريعة على المثانة.', p: 1 }] }
+  ],
+  ddx: [
+    { dx: 'Pre-renal AKI', urg: 1, for: 'Vomiting, diarrhoea, bleeding, sepsis or heart failure; thirst, postural dizziness; NSAID, ACE inhibitor, diuretic.', vs: 'Recovers with volume if early. High urea:creatinine ratio, low urinary sodium.' },
+    { dx: 'Post-renal AKI / retention', urg: 1, for: 'Older man, poor stream, suprapubic pain or fullness, sudden anuria; stones, pelvic cancer; anticholinergic.', vs: 'Bladder scan, catheter, renal ultrasound.' },
+    { dx: 'Intrinsic renal AKI', urg: 1, for: 'Cola or frothy urine, oedema, hypertension, rash, arthritis, haemoptysis; nephrotoxic drugs, contrast, muscle injury.', vs: 'Urinalysis: blood, protein, casts.' },
+    { dx: 'Chronic kidney disease', for: 'Months of nocturia, itch, anorexia, fatigue; diabetes, hypertension.', vs: 'Old creatinine results; small kidneys on ultrasound.' },
+    { dx: 'Diabetes mellitus', urg: 1, for: 'Polyuria, thirst, weight loss, infections. Vomiting or drowsiness → ketoacidosis.', vs: 'Capillary glucose and ketones now.' },
+    { dx: 'Diabetes insipidus', for: 'Large volumes of pale urine day and night with intense thirst; lithium, high calcium (nephrogenic); head injury, pituitary disease (cranial).', vs: 'High serum sodium with dilute urine; specialist testing.' },
+    { dx: 'Primary polydipsia', for: 'Drinks for habit or in psychiatric illness; often little nocturia.', vs: 'Low or low-normal serum sodium.' },
+    { dx: 'Frequency without polyuria', for: 'Small voids with urgency or dysuria.', vs: 'UTI, overactive bladder, prostate; bladder diary.' }
+  ],
+  short: ['More or less? How much?', 'Cannot pass it, or not making it?', 'Fluid loss and drugs (NSAID, ACE inhibitor, diuretic)', 'Colour and froth', 'Breathless or swollen; uraemic symptoms', 'If polyuria: glucose, calcium, lithium'],
+  worked: '**Mr Salem, 72, retired driver.** Almost no urine since yesterday morning, only drops, with severe lower abdominal pain and a constant urge. For 3 years he has had hesitancy, a weak stream, dribbling and nocturia ×4. Three days ago he started a pharmacy cold remedy (antihistamine with decongestant). No vomiting, diarrhoea or fever. No haematuria, froth, rash or joint pain. No back pain, leg weakness or saddle numbness. Hypertension on amlodipine; no NSAIDs; no allergies. Ex-smoker. Worried that his kidneys have stopped.',
+  present: 'Mr Salem is a 72-year-old man with one day of near-anuria, a painful urge to void and suprapubic pain, on a background of three years of voiding symptoms, after starting an antihistamine–decongestant cold remedy. There is no fluid loss, nephritic feature or neurological red flag. **Most likely acute urinary retention from benign prostatic enlargement, precipitated by the cold remedy, with a risk of post-renal AKI.** Differentials: urethral stricture, prostate cancer, urinary infection; pre-renal AKI is unlikely. Plan: abdominal examination and bladder scan, immediate catheterisation recording the residual volume, U&E, urinalysis and culture, stop the trigger, watch for post-obstructive diuresis, start an alpha-blocker before a trial without catheter, and urology follow-up.',
+  viva: [['How is AKI defined?', 'KDIGO: creatinine up by ≥ 26.5 µmol/L in 48 hours, **or** to ≥ 1.5 times baseline within 7 days, **or** urine output < 0.5 mL/kg/h for 6 hours.'], ['How do you separate polyuria from frequency?', 'Measure it: a bladder diary or a 24-hour collection. Polyuria is more than about 3 L/day in an adult.'], ['Indications for urgent dialysis?', 'Refractory **A**cidosis, **E**lectrolytes (hyperkalaemia), **I**ntoxication (e.g. lithium), fluid **O**verload, and **U**raemic complications (pericarditis, encephalopathy).']],
+  omit: ['Not asking whether it is more or less, and how much.', 'Missing retention (the urge to go but cannot).', 'Forgetting over-the-counter NSAIDs and cold remedies.', 'Calling frequency “polyuria”.'],
+  notes: [{ t: 'Tea-coloured urine', d: 'Reema’s table labels brown or tea-coloured urine “nephrotic/renal disease”. Tea or cola colour means glomerular bleeding, which is the **nephritic** pattern. **Nephrotic** urine is typically **frothy**.' }]
+});
+
+OSCE.station({
+  id: 'rn-hx-edema', rot: 'renal', kind: 'hx', n223: 1, title: 'Lower-limb swelling (oedema)', sub: 'One leg or both? Heart, kidney, liver, vein or drug', keys: 'edema oedema leg swelling nephrotic DVT heart failure amlodipine ankle frothy',
+  src: ['Reema 223 Block 1+2 pp. 41–42 (Lower limb edema)'], time: 8,
+  door: 'A 59-year-old woman has noticed swelling of her legs. Take a history and present your differential.',
+  intro: 'The first question does most of the work: **one leg or both?** **One leg, sudden** → **DVT until excluded** (then cellulitis, ruptured Baker’s cyst). **Both legs** → a systemic cause: **heart, kidney, liver, thyroid, veins or drugs**. Reema’s checklist walks through these systems in order; use it as your associated-symptoms list, and always ask about **breathlessness** — it may be heart failure or a pulmonary embolus.',
+  terms: [['Pitting oedema', 'Thumb pressure leaves a dent: heart, kidney, liver, veins, drugs.'], ['Non-pitting oedema', 'No dent: lymphoedema, or myxoedema of thyroid disease.'], ['Nephrotic syndrome', 'Heavy proteinuria (> 3.5 g/day), low albumin and oedema, often with high lipids. Frothy urine and puffy eyes in the morning.'], ['Nephritic syndrome', 'Haematuria (cola urine), hypertension, oliguria and mild oedema.'], ['Orthopnoea / PND', 'Breathless lying flat / waking at night gasping — heart failure.']],
+  sim: { start: 'a', end: 'Both ankles, worse in the evening, gone by morning, starting weeks after amlodipine was increased, with no cardiac, renal or liver symptoms → **amlodipine-induced oedema**. You reached it by asking one leg or both, then excluding the dangerous causes, then the drug history.', nodes: {
+    a: { pt: '“My legs are swollen, doctor.”', ch: [
+      { q: 'Is it one leg or both, and how far up does it go?', ok: 2, fb: 'The single most useful question: one leg → DVT or infection; both → systemic cause.', go: 'b' },
+      { q: 'Do your shoes feel tight?', ok: 1, fb: 'It measures impact, but does not separate the causes.', go: 'b' }] },
+    b: { pt: '“Both ankles. It’s bad by evening and nearly gone in the morning.”', ch: [
+      { q: 'Are you breathless, especially lying flat or at night? Any chest pain?', ok: 2, fb: 'Screens heart failure, the cause you must not miss in both-leg swelling.', go: 'c' },
+      { q: 'Do you eat a lot of salt?', ok: 1, fb: 'A contributor. Ask it after the major causes.', go: 'c' }] },
+    c: { pt: '“No, my breathing is fine. And my urine is normal.”', ch: [
+      { q: 'Have any of your medicines been started or increased recently, such as blood-pressure tablets?', ok: 2, fb: 'Calcium channel blockers are the drug cause named in Reema’s checklist.', go: null }] } } },
+  steps: [
+    { id: 'open', t: 'Open the consultation', k: 'Hand hygiene, introduce, privacy, consent; name, age, job, marital status; open question.', q: [{ en: 'Tell me about the swelling.', ar: 'احكي لي عن الانتفاخ اللي لاحظته.', p: 1 }] },
+    { id: 'site', t: 'Site: one leg or both?', cue: 'She says her legs are swollen. What is the most useful next question?', k: 'One or both; ankle, calf or whole limb; anywhere else — face, hands, abdomen, scrotum.', q: [
+      { en: 'Is the swelling in one leg or both? Is it just the ankle, or the whole leg?', ar: 'الانتفاخ برجل وحدة ولا الثنتين؟ بس عند الكاحل ولا الرجل كلها؟', why: 'One leg → DVT, cellulitis. Both → systemic.', p: 1 },
+      { en: 'Is there swelling anywhere else, such as your face, hands or tummy?', ar: 'فيه انتفاخ بمكان ثاني؟ الوجه أو اليدين أو البطن؟', why: 'Morning facial puffiness → kidney. Abdomen first → liver.', p: 1 }] },
+    { id: 'course', t: 'Onset, timing and progression', k: 'Sudden or gradual; worse in the evening or the morning; better with elevation; getting worse.', q: [
+      { en: 'When did it start, and did it come on suddenly or slowly? Is it getting worse?', ar: 'متى بدأ؟ فجأة ولا شوي شوي؟ وقاعد يزيد؟', why: 'Sudden → DVT. Gradual → heart, kidney, liver, veins.', p: 1 },
+      { en: 'Is it worse at any time of day? Does it go down when you raise your legs or overnight?', ar: 'يزيد بوقت معيّن؟ يخف لما ترفع رجلينك أو بعد النوم؟', why: 'Worse in the evening and better overnight → veins, drugs, heart failure.', p: 1 }] },
+    { id: 'char', t: 'Character and impact', k: 'Does pressing leave a dent (pitting)? Skin tight or weeping? Walking, shoes, daily activities.', q: [
+      { en: 'If you press on it, does your finger leave a dent?', ar: 'لو ضغطت عليه بإصبعك، يترك حفرة؟', why: 'Pitting vs non-pitting (lymphoedema, thyroid).', p: 1 },
+      { en: 'Is it difficult to walk or wear your shoes? What can you no longer do?', ar: 'صعب عليك تمشي أو تلبس جزمتك؟ وش اللي ما عاد تقدر تسويه؟', why: 'Severity in Reema’s checklist is the effect on walking and daily activities.' }] },
+    { id: 'vasc', t: 'Vascular: DVT, veins, infection', cue: 'Which questions find a DVT?', k: 'Pain, redness, warmth, varicose veins, itching; immobility, travel, surgery, cancer, previous clot, OCP; sudden breathlessness or chest pain (PE).', q: [
+      { en: 'Is the leg painful, red or hot?', ar: 'الرجل تألم أو حمرا أو حارة؟', why: 'DVT or cellulitis.', p: 1 },
+      { en: 'Have you had an operation, a long journey, a plaster cast or time in bed recently? Have you or your family ever had a clot?', ar: 'سويت عملية؟ سفر طويل؟ جبس؟ أو جلست بالفراش مدة؟ صار لك أو لأحد من أهلك جلطة؟', why: 'Risk factors for DVT.', p: 1 },
+      { en: 'Any sudden shortness of breath, chest pain or coughing blood?', ar: 'جاك ضيق نفس مفاجئ أو ألم بالصدر أو كحة فيها دم؟', why: 'Pulmonary embolism — emergency.', p: 1 },
+      { en: 'Do you have varicose veins, or itching and darkening of the skin?', ar: 'عندك دوالي؟ أو حكة وتغيّر بلون الجلد؟', why: 'Chronic venous insufficiency.' }] },
+    { id: 'heart', t: 'Heart failure', k: 'Exertional breathlessness, orthopnoea, PND, chest pain, palpitations.', q: [
+      { en: 'Are you breathless on walking or lying flat? How many pillows do you use? Do you wake at night gasping?', ar: 'يضيق نفسك مع المشي أو لما تنسدح؟ كم مخدة تستخدم؟ تقوم بالليل مكتوم؟', why: 'Left heart failure with ankle swelling → congestive cardiac failure.', p: 1 },
+      { en: 'Any chest pain or palpitations?', ar: 'ألم بالصدر أو خفقان؟', why: 'Ischaemia or atrial fibrillation as the cause.' }] },
+    { id: 'kidney', t: 'Kidney: nephrotic or nephritic', cue: 'Which four urine and face questions do you ask?', k: 'Frothy urine, morning facial puffiness, change in urine amount, red or tea-coloured urine, dysuria, flank pain, weight gain.', q: [
+      { en: 'Is your urine frothy? Is your face or are your eyes puffy in the morning?', ar: 'البول فيه رغوة؟ وجهك أو عيونك تنتفخ الصبح؟', why: 'Nephrotic syndrome.', p: 1 },
+      { en: 'Are you passing more or less urine? Has it turned red or like tea?', ar: 'كمية البول زادت أو قلّت؟ لونه صار أحمر أو مثل الشاي؟', why: 'Oliguria with cola urine → nephritic syndrome.', p: 1 },
+      { en: 'Any burning, pain in your side, or sudden weight gain?', ar: 'حرقان أو ألم بجنبك؟ وزنك زاد بسرعة؟', why: 'Weight gain tracks fluid retention. Flank pain in nephrotic syndrome → renal vein thrombosis.' }] },
+    { id: 'liver', t: 'Liver disease', k: 'Abdominal distension, jaundice, easy bruising; hepatitis, alcohol.', q: [{ en: 'Has your tummy swollen? Any yellow eyes, easy bruising, or hepatitis in the past?', ar: 'بطنك انتفخ؟ عيونك صفّرت؟ تتكدم بسهولة؟ جاك التهاب كبد قبل؟', why: 'Cirrhosis with low albumin. Ascites usually comes before leg swelling.', p: 1 }] },
+    { id: 'endo', t: 'Thyroid and rheumatology', k: 'Fatigue, cold intolerance, weight gain; rash, mouth ulcers, hair loss, eye problems, joint pain, Raynaud.', q: [
+      { en: 'Do you feel unusually tired or cold?', ar: 'تحس بتعب أو برد أكثر من غيرك؟', why: 'Hypothyroidism.' },
+      { en: 'Any rash, mouth ulcers, hair loss, joint pains, or fingers that turn white in the cold?', ar: 'طفح أو تقرحات بالفم أو تساقط شعر أو ألم مفاصل؟ أصابعك تبيّض مع البرد؟', why: 'Lupus can present with nephrotic syndrome.', p: 1 }] },
+    { id: 'ice', t: 'ICE', k: 'Ideas, concerns, expectations.', q: [{ en: 'What do you think is causing it? What worries you, and what were you hoping we could do?', ar: 'وش تتوقع السبب؟ وش اللي مقلقك؟ ووش تتمنى نسوي لك؟', p: 1 }] },
+    { id: 'pmh', t: 'Past history and cancer screen', k: 'Diabetes, hypertension, heart disease, CKD, liver disease, autoimmune disease, cancer; pelvic surgery or radiotherapy; admissions, operations, transfusion, immunisation.', q: [PMH_Q[0],
+      { en: 'Any heart, kidney, liver or thyroid disease, or lupus? Any cancer, weight loss or fever?', ar: 'عندك مرض قلب أو كلى أو كبد أو غدة أو ذئبة؟ ورم أو نزول وزن أو حرارة؟', why: 'Pelvic cancer can compress veins or lymphatics, and raises clot risk.', p: 1 }, PMH_Q[1]] },
+    { id: 'gyn', t: 'Menstrual and obstetric history (women)', k: 'LMP, pregnancy; pre-eclampsia, hypertension, miscarriages.', q: [{ en: 'When was your last period? Could you be pregnant? Any high blood pressure or miscarriages in pregnancy?', ar: 'متى آخر دورة؟ ممكن تكونين حامل؟ صار معك ضغط أو إسقاط بالحمل؟', why: 'Pregnancy: normal oedema, pre-eclampsia, DVT.', p: 1 }] },
+    { id: 'drugs', t: 'Drugs and allergies', cue: 'Which drugs cause leg swelling?', k: '**Calcium channel blockers (amlodipine)**, NSAIDs, steroids, pioglitazone, gabapentin or pregabalin, hormones (OCP, HRT); herbal (liquorice); allergies.', q: [
+      { en: 'Which medicines do you take? Was anything started or increased before the swelling began?', ar: 'وش الأدوية اللي تاخذها؟ فيه دواء بديته أو زادوا جرعته قبل الانتفاخ؟', why: 'The timing gives the answer. Amlodipine oedema depends on the dose.', p: 1 },
+      { en: 'Any painkillers, steroids, hormones, or herbal remedies? Any allergies?', ar: 'تاخذ مسكنات أو كورتيزون أو هرمونات أو أعشاب؟ عندك حساسية؟', why: 'NSAIDs retain salt and can cause nephrotic syndrome; oestrogen raises DVT risk.', p: 1 }] },
+    { id: 'fhsh', t: 'Family and social history', k: 'Kidney, heart, autoimmune disease, clots; smoking, alcohol, salt, exercise, prolonged standing, support, travel.', q: [
+      { en: 'Does anyone in the family have kidney, heart or autoimmune disease, or clots?', ar: 'أحد من أهلك عنده مرض كلى أو قلب أو مناعة، أو جلطات؟', p: 1 }, ...SOC_Q] },
+    { id: 'close', t: 'Systems review, summarise and close', k: 'Two symptoms from each system; summarise; explain examination, urine dipstick and bloods.', q: [{ en: 'To summarise what you have told me… Next I would like to examine your legs, heart and tummy, and test your urine.', ar: 'خلني ألخّص اللي قلته لي… بعدها بفحص رجلينك وقلبك وبطنك، وبنحلل البول.', p: 1 }] }
+  ],
+  ddx: [
+    { dx: 'Deep vein thrombosis', urg: 1, for: 'One leg, sudden, painful, warm; surgery, immobility, cancer, oestrogen. Breathless → PE.', vs: 'Wells score, then proximal leg ultrasound or D-dimer.' },
+    { dx: 'Heart failure', urg: 1, for: 'Both legs, exertional breathlessness, orthopnoea, PND, previous MI or hypertension.', vs: 'NT-proBNP, ECG, echocardiogram.' },
+    { dx: 'Nephrotic syndrome', for: 'Both legs with puffy face, frothy urine; diabetes, lupus, NSAIDs.', vs: 'Urine protein:creatinine ratio, low albumin.' },
+    { dx: 'Nephritic syndrome / renal failure', urg: 1, for: 'Cola urine, less urine, hypertension, recent infection.', vs: 'Urinalysis, U&E.' },
+    { dx: 'Cirrhosis', for: 'Abdominal swelling first, jaundice, bruising, alcohol, hepatitis.', vs: 'LFT, INR, ultrasound.' },
+    { dx: 'Chronic venous insufficiency', for: 'Evening swelling, varicose veins, itching, brown skin, long standing.', vs: 'Venous duplex.' },
+    { dx: 'Drug-induced', for: 'Amlodipine, NSAIDs, steroids, pioglitazone, gabapentinoids.', vs: 'Timing; improves when the drug is changed.' },
+    { dx: 'Cellulitis', urg: 1, for: 'One leg, red, hot, fever, broken skin, diabetes.', vs: 'Clinical; spreading margin.' },
+    { dx: 'Lymphoedema / hypothyroidism', for: 'Non-pitting; previous pelvic surgery or radiotherapy; tired and cold.', vs: 'TSH; examine the groin and pelvis.' }
+  ],
+  short: ['One leg or both?', 'Sudden, painful, recent surgery or travel (DVT)', 'Breathless, orthopnoea, chest pain', 'Frothy urine and puffy face', 'Jaundice and abdominal swelling', 'New drugs: amlodipine, NSAIDs'],
+  worked: '**Mrs Norah, 59, teacher.** Six weeks of painless swelling of both ankles, worse by evening and almost gone by morning. Shoes are tight. No calf pain, redness, recent travel or surgery. No breathlessness, orthopnoea, PND or chest pain. Urine normal in colour and amount, no froth; no facial puffiness. No jaundice, abdominal swelling, cold intolerance, rash or joint pain. Hypertension for 4 years; amlodipine was increased from 5 to 10 mg eight weeks ago. No NSAIDs; no allergies. Postmenopausal. Non-smoker. Worried that her kidneys are failing like her mother’s.',
+  present: 'Mrs Norah is a 59-year-old woman with six weeks of painless, bilateral, evening-predominant ankle swelling that began two weeks after her amlodipine was doubled to 10 mg. She has no features of heart failure, nephrotic syndrome, liver disease, hypothyroidism or DVT. **Most likely amlodipine-induced ankle oedema.** Differentials: chronic venous insufficiency, early heart failure, nephrotic syndrome. Plan: examine the heart, abdomen and legs; BP; urine dipstick and protein:creatinine ratio; U&E, albumin, LFT, TSH; NT-proBNP if any cardiac feature. If these are normal, reduce or change the amlodipine, for example to an ACE inhibitor or ARB based regimen, and **avoid adding a diuretic just to treat the swelling**. Reassure her about her kidneys once the results are back.',
+  viva: [['Why does amlodipine cause oedema, and why do diuretics not help?', 'It dilates arterioles more than veins, so capillary pressure rises and fluid leaks out. It is not salt and water overload. An ACE inhibitor or ARB dilates the veins too and can reduce it.'], ['Complications of nephrotic syndrome?', 'Venous thrombosis (including renal vein thrombosis and PE), infection, hyperlipidaemia, AKI.'], ['Causes of non-pitting oedema?', 'Lymphoedema (primary; secondary to cancer, surgery, radiotherapy, filariasis) and thyroid myxoedema.']],
+  omit: ['Not asking one leg or both.', 'Missing breathlessness — heart failure or PE.', 'Forgetting frothy urine and facial puffiness.', 'Not linking the start date to a new drug.']
+});
+
+OSCE.station({
+  id: 'rn-ex-avf', rot: 'renal', kind: 'ex', n223: 1, title: 'Arteriovenous fistula (AVF) examination', sub: 'Look, feel, listen, two bedside tests, and the hand', keys: 'AV fistula dialysis access thrill bruit steal stenosis thrombosis aneurysm haemodialysis',
+  src: ['Reema 223 Block 1+2 pp. 45–46 (AVF examination; indications and complications)'], time: 8,
+  door: 'Mr Adel, 57, receives haemodialysis. Examine his dialysis access and present your findings.',
+  intro: 'A fistula joins an artery to a vein so that the vein enlarges and can be needled for haemodialysis. Your job is to answer three questions: **Is it working?** (soft, continuous thrill and bruit) **Is it narrowed, blocked or infected?** **Is the hand getting enough blood?** Look, feel and listen as in Reema’s checklist, then add two quick tests: **arm elevation** (outflow) and **augmentation** (inflow).',
+  terms: [['Thrill', 'The buzzing you feel over a working fistula. Normal = soft and **continuous** through systole and diastole.'], ['Bruit', 'The same turbulence heard with the bell. Normal = low-pitched and continuous.'], ['Inflow / outflow', 'Inflow = artery and the join (anastomosis). Outflow = the vein draining towards the heart.'], ['Steal syndrome', 'The fistula takes blood away from the hand: cold, pale, painful, numb hand, worse on dialysis.'], ['Sites', 'Radiocephalic (wrist), brachiocephalic (elbow), brachiobasilic (upper arm, long medial scar).']],
+  equip: ['Stethoscope (use the bell)', 'Gloves if the skin is broken', 'Pillow to rest the arm', 'Doppler (mention)'], position: 'Sitting or lying at 45°, both arms exposed to the shoulder and resting on a pillow, palms up. Compare both arms.',
+  steps: [
+    OSCE.prep('fistula and both arms', 'Sit the patient comfortably with both arms resting on a pillow, palms up', 'both upper limbs to the shoulder', 'Ask which arm has the fistula, when it was last used and whether there have been any problems.'),
+    { id: 'gen', ph: 'General', t: 'General appearance and vitals', k: 'Vitals (BP on the **other** arm); pain, breathlessness, altered mental state, hydration, hiccups; pallor, bruising, bronze skin; dialysis machine, lines, oxygen.',
+      do: 'Look from the end of the bed and compare both arms. Ask for the observations.', say: '“I would like the vital signs. Blood pressure should be taken on the arm without the fistula.”',
+      normal: 'Comfortable, not breathless, no signs of uraemia or fluid overload.', abn: 'Breathless with raised JVP and leg swelling → fluid overload, or high-output heart failure from a large fistula. Facial or whole-arm swelling → central vein stenosis.',
+      stop: '**Never** take BP, take blood or put a cannula in a fistula arm.' },
+    { id: 'insp', ph: 'Look', t: 'Inspect the fistula', k: 'Site (radiocephalic, brachiocephalic, brachiobasilic); scars, needle marks; redness, ulcer, discharge; aneurysm; dilated veins, arm swelling; collapsed or dark.',
+      do: 'Find the scar and follow the vein up the arm to the shoulder and chest wall. Look at the skin over any swelling: is it shiny, thin or ulcerated?', say: '“There is a scar at the left wrist with a dilated vein running up the forearm, consistent with a radiocephalic fistula.”',
+      normal: 'Healed scar, uniformly dilated vein, recent needle marks, healthy skin.', abn: 'Redness or discharge → infection. Focal bulge → aneurysm from repeated needling. Swollen arm with chest wall veins → central vein stenosis (venous hypertension). Collapsed, dark, no visible pulsation → failed fistula (Reema).',
+      stop: 'Thin, shiny or ulcerated skin, or a scab over an aneurysm → **risk of rupture**. Do not press. Escalate the same day.' },
+    { id: 'hand', ph: 'Look', t: 'Inspect the hand (steal)', k: 'Compare with the other hand: pallor or blue colour, wasting, ulcers, fingertip gangrene.',
+      do: 'Place both hands side by side. Ask about pain, coldness or numbness, especially during dialysis.', say: '“Does this hand feel cold, painful or numb, particularly during dialysis?”', normal: 'Both hands pink, with no wasting or ulcers.', abn: 'Pale, painful hand with fingertip ulcers → steal syndrome with ischaemia.', err: 'Examining only the fistula and forgetting the hand.' },
+    { id: 'palp', ph: 'Feel', t: 'Temperature, tenderness, pulse and thrill', k: 'Back of the hand for temperature; tenderness; fingers flat for pulse and thrill along the whole vein.',
+      do: 'Compare temperature with the back of your hand. Then rest the pads of your fingers **lightly** over the join, and move up the vein. Note how firm the vein is and whether the buzz is continuous.', say: '“I’m going to rest my fingers gently on the fistula. Tell me if it is sore.”',
+      normal: 'Soft, easily compressed vein with a **continuous thrill**, strongest at the join.', abn: '**No thrill and no pulse → thrombosis** (a same-day emergency). **Firm, pulsatile fistula with a short systolic thrill → outflow stenosis**. Weak, flat fistula → inflow stenosis. Warm and tender → infection or thrombophlebitis.', err: 'Pressing hard: you lose the thrill and may stop the flow.' },
+    { id: 'perf', ph: 'Feel', t: 'Perfusion of the hand', k: 'Temperature, capillary refill, radial and ulnar pulses, sensation, grip; compare sides.',
+      do: 'Compare hand temperature and capillary refill. Feel the radial and ulnar pulses. Check light touch and grip. If you suspect steal, compress the fistula **for a few seconds only** and see whether the pulse and colour improve.', normal: 'Warm hands, capillary refill under 2 seconds, pulses present, normal sensation and grip.', abn: 'Cold hand, slow refill and weak pulse that **improve when the fistula is briefly compressed** → steal syndrome.', stop: 'Keep the compression brief. Leave it out if the patient is in pain or the fistula looks fragile.' },
+    { id: 'ausc', ph: 'Listen', t: 'Auscultate with the bell', k: 'Join, along the vein, up to the shoulder; pitch; continuous or systolic only.',
+      do: 'Place the bell lightly over the join, then move up the vein.', say: '“I can hear a low-pitched bruit throughout systole and diastole.”', normal: 'Low-pitched, **continuous** bruit.', abn: '**Absent → thrombosis. High-pitched, mainly systolic → stenosis** at that point. If you feel no thrill, always listen: a bruit can be present when the thrill is not felt.', err: 'Pressing the stethoscope hard creates an artificial bruit.' },
+    { id: 'elev', ph: 'Special tests', t: 'Arm elevation test (outflow)', k: 'Raise the arm above the heart: a normal fistula collapses.',
+      do: 'With the arm down, note how full the vein is. Ask the patient to raise the straight arm above the level of the heart, and watch the vein.', say: '“Please lift this arm up straight, and hold it there.”', normal: 'The vein **collapses**.', abn: 'It **stays distended → outflow (venous) stenosis**. It may collapse only beyond the narrowing, which shows you where the stenosis is.' },
+    { id: 'aug', ph: 'Special tests', t: 'Augmentation test (inflow)', k: 'Occlude the vein above the join: the pulse should get stronger and the thrill disappear.',
+      do: 'Rest the fingers of one hand on the fistula near the join. With the other hand, briefly press the vein closed several centimetres higher up. Feel what happens, then release.', say: '“I’m going to press on the vein for a moment.”', normal: 'The pulse becomes **stronger** and the thrill stops.', abn: '**Pulse does not strengthen → inflow stenosis.** Thrill continues → a side branch is carrying blood away.', stop: 'A few seconds only. Skip it in a new, painful, infected or aneurysmal fistula.' },
+    { id: 'end', ph: 'Completion', t: 'Complete', k: 'Thank, cover, wash hands. Heart and JVP, lungs, oedema, other access sites, dialysis records, duplex ultrasound.',
+      say: '“To complete, I would examine the heart, JVP and lungs for fluid overload or high-output failure, look for other access sites and lines, review the dialysis records for venous pressures, clearance and prolonged bleeding, and request a duplex ultrasound if I found an abnormality.”' }
+  ],
+  present: { normal: 'Mr Adel is comfortable, with no signs of fluid overload. There is a healed scar at the left wrist with a uniformly dilated cephalic vein and recent needle marks, consistent with a **left radiocephalic fistula**. The skin is healthy, with no redness, aneurysm or arm swelling. The fistula is soft and non-tender with a **continuous thrill** and a **low-pitched continuous bruit**. It collapses on arm elevation and augments normally. Both hands are warm with normal capillary refill, pulses and sensation. **This is a functioning left radiocephalic arteriovenous fistula with no evidence of stenosis, infection or steal.**', abn: 'Mr Adel has a left brachiocephalic fistula. It is **firm and pulsatile** with a short systolic thrill near the elbow, and there is a **high-pitched systolic bruit** in the upper arm. The vein **stays distended on arm elevation**. There is no redness or discharge, and the hand is warm and well perfused. **These findings suggest an outflow (venous) stenosis.** I would request a duplex ultrasound and refer to the vascular access team for fistulography and angioplasty before it thromboses.' },
+  practice: [
+    { q: 'A patient due for dialysis says the fistula “has gone quiet” since this morning. The vein feels firm, like a cord. There is no thrill and no bruit.', a: '**Thrombosed fistula.** This is urgent: call the vascular access or surgical team the same day for thrombectomy or thrombolysis. Do not needle it. Check potassium and fluid status, because dialysis will be delayed; a temporary line may be needed. Ask about a recent drop in blood pressure or pressure on the arm.' },
+    { q: 'A 48-year-old has a fistula with a 3 cm bulge. The skin over it is thin and shiny with a dark scab, and it bled for 40 minutes after the last session.', a: '**Aneurysm with threatened rupture** (and prolonged bleeding suggests an outflow stenosis). Same-day surgical review. Do not needle the area. Teach firm direct pressure, arm elevation and calling for emergency help if it bleeds.' },
+    { q: 'A 66-year-old with a large upper-arm fistula is increasingly breathless. Pulse 104 and bounding, JVP raised, ankles swollen. The pulse slows when the fistula is briefly compressed.', a: '**High-output heart failure** from a high-flow fistula. The slowing of the pulse on compression is the Nicoladoni–Branham sign. Arrange an echocardiogram and fistula flow measurement; consider flow reduction or closure.' }
+  ],
+  viva: [['Why is a fistula preferred to a dialysis catheter?', 'Less infection, less thrombosis and longer survival of the access (Reema). It must be planned early because it needs weeks to months to mature.'], ['Complications of a fistula?', '**Early:** bleeding, infection, thrombosis. **Late:** stenosis (the commonest), aneurysm, steal syndrome, high-output cardiac failure, venous hypertension.'], ['Indication for a fistula?', 'Long-term haemodialysis access in advanced chronic kidney disease.'], ['How do you protect a fistula arm?', 'No BP, blood tests or cannulas in that arm; no tight clothing, watch or heavy weight on it. Teach the patient to feel the thrill every day and to come the same day if it stops.']],
+  omit: ['Not checking the hand for steal.', 'Pressing too hard.', 'Not saying “no BP or cannula in this arm”.', 'Forgetting arm elevation and augmentation.']
+});
+
+}
+</script>
+<script>/* k1a-renal223-ar.js */
+{
+/* Reema 223 update, P02 — Arabic for the nephrology cases (Saudi dialect for the patient, medical Arabic for the examiner). */
+const A = (...x) => x.map(t => '• ' + t).join('\n');
+const NOBP = ['يذكر: لا قياس ضغط ولا سحب دم ولا قسطرة وريدية في ذراع الناسور', 'يحمي منفذ الغسيل الذي تعتمد عليه حياة المريض.'];
+const SITE = ['يحدد موضع الناسور ونوعه', 'الندبة ومسار الوريد يحددان نوع الناسور.'];
+
+OSCE.ar('m-rn-vol-1', {
+  title: 'الحالة ١ · امرأة عمرها ٧٠ سنة · قلة البول',
+  door: { setting: 'قسم الطوارئ', who: 'السيدة منيرة السبيعي، ٧٠ سنة', task: 'كمية البول عندها قليلة جداً. خذ تاريخاً مرضياً واعرض تشخيصك التفريقي وخطتك.' },
+  dx: 'أذية كلوية حادة قبل كلوية بسبب التهاب المعدة والأمعاء، مع مسكن NSAID ومثبط ACE ومدر للبول',
+  act: 'تعبانة، شفايفها ناشفة، تتكلم ببطء. تطلب ماء كل شوي.',
+  pt: { open: 'من أمس ما نزل مني بول إلا شي بسيط.',
+    topics: [
+      ['الكمية', 'مرتين من أمس، وكل مرة شوي ولونه غامق.'],
+      ['البداية', 'صار خلال يومين. قبلها كنت طبيعية.'],
+      ['الإحساس / الألم', 'ما أحس إني محصورة ولا بطني مليان. ما يجيني أصلاً.'],
+      ['ترجيع / إسهال', 'إسهال مثل الموية ٨ مرات باليوم من ٣ أيام، ورجّعت ٥ مرات. بدون دم.'],
+      ['الشرب', 'رشفات بس، وأرجّعها.'],
+      ['الدوخة', 'أدوخ مرة لما أوقف. كنت بطيح اليوم الصبح.'],
+      ['البول', 'أصفر غامق. ما فيه دم ولا رغوة.'],
+      ['حرقان / ألم الجنب / حرارة', 'لا.'],
+      ['النفس / الانتفاخ', 'ما عندي ضيق نفس ولا انتفاخ.'],
+      ['حكة / حازوقة / طعم', 'لا.'],
+      ['طفح / مفاصل / كحة بدم', 'لا طفح ولا كحة. خشونة قديمة بالركب.'],
+      ['التاريخ المرضي', 'ضغط وسكر نوع ثاني. قالوا لي السنة اللي راحت إن الكلى «ضعيفة شوي».'],
+      ['الأدوية', 'ليزينوبريل، هيدروكلوروثيازايد، ميتفورمين. **وبروفين ثلاث مرات باليوم لركبي هالأسبوع.** وما وقفت ولا واحد منها.'],
+      ['الحساسية', 'ما عندي.'],
+      ['المخالطون', 'اثنين من أحفادي جاهم نفس الإسهال بعد عزيمة.'],
+      ['الوضع الاجتماعي', 'أرملة، ساكنة مع ولدي. عمري ما دخنت.']
+    ],
+    neg: ['ألم فوق العانة', 'ضعف مجرى البول', 'دم في البول', 'رغوة في البول', 'ضيق النفس', 'انتفاخ الرجلين', 'طفح', 'كحة بدم', 'حرارة'],
+    ice: 'خايفة توصل لغسيل الكلى مثل أختها. تتمنى المغذي يحل المشكلة.' },
+  ck: { quant: ['يحدد كمية البول ويسأل عن البداية', 'يعرّف قلة البول ويحدد زمنها.'],
+    ret: ['يسأل عن الإحساس بالحصر وألم فوق العانة وقوة مجرى البول', 'يستبعد الانسداد، وهو أسرع سبب يمكن علاجه.'],
+    loss: ['يسأل عن الترجيع والإسهال والنزيف وكمية الشرب', 'فقد السوائل يشير إلى سبب قبل كلوي.'],
+    post: ['يسأل عن الدوخة عند الوقوف', 'تشير إلى نقص حجم الدم.'],
+    app: ['يسأل عن لون البول والدم والرغوة', 'يتحرّى أمراض الكلى الداخلية.'],
+    urae: ['يسأل عن أعراض اليوريميا وزيادة السوائل', 'يكشف المضاعفات التي تحتاج غسيلاً عاجلاً.'],
+    sys: ['يسأل عن الطفح والمفاصل ونفث الدم', 'التهاب الأوعية والذئبة.'],
+    drug: ['يكتشف اجتماع مسكن NSAID ومثبط ACE ومدر، مع الميتفورمين', 'تزيد الأذية الكلوية ويجب إيقافها الآن.'],
+    ckd: ['يسأل عن مرض كلوي سابق والسكري والضغط', 'مرض الكلى المزمن هو عامل الخطر الرئيسي للأذية الكلوية الحادة.'] },
+  model: 'السيدة منيرة، ٧٠ سنة، لديها سكري نوع ثانٍ وارتفاع ضغط ومرض كلوي مزمن خفيف، تشكو من قلة البول منذ يومين بعد ثلاثة أيام من إسهال وترجيع شديدين وقلة شرب ودوخة عند الوقوف. استمرت على الليزينوبريل والهيدروكلوروثيازايد والميتفورمين، وأخذت الإيبوبروفين ثلاث مرات يومياً هذا الأسبوع. لا توجد أعراض انسداد أو التهاب كبيبات أو يوريميا أو زيادة سوائل. **الأرجح أذية كلوية حادة قبل كلوية بسبب نقص السوائل، زادها مسكن NSAID ومثبط ACE ومدر.** التفريقي: نخر أنبوبي حاد إذا طال الأمر؛ انسداد بعد كلوي؛ مرض كلوي داخلي. الخطة: ABCDE وتقييم السوائل، تخطيط قلب وبوتاسيوم عاجل، وظائف الكلى، غازات وريدية، تحليل البول، مسح المثانة، سوائل وريدية مع إعادة التقييم، إيقاف الأدوية الأربعة، ومتابعة كمية البول.',
+  teach: 'في كل حالة أذية كلوية حادة اسأل ثلاثة أسئلة: وش فقدت من السوائل؟ هل تقدر تتبول؟ وأي حبوب ما زالت تاخذها؟',
+  qs: {
+    ix: ['ما الفحوصات التي تطلبها لأذيتها الكلوية، وماذا تتوقع؟', A('**اليوم وبشكل عاجل:** تخطيط قلب و**بوتاسيوم** (الغازات الوريدية تعطي البوتاسيوم والحموضة واللاكتات خلال دقائق).', '**وظائف الكلى والكرياتينين مقارنة بنتائجها القديمة** — حدد مرحلة الأذية (KDIGO)؛ تعداد الدم، CRP، السكر، البيكربونات.', '**تحليل البول** قبل القسطرة: طبيعي تقريباً في السبب قبل الكلوي؛ والدم مع البروتين يشيران إلى التهاب الكبيبات.', '**مسح المثانة**؛ موجات فوق صوتية للكلى خلال ٢٤ ساعة إذا لم يتضح السبب، أو أسرع (خلال ٦ ساعات) عند الاشتباه بكلية مسدودة ملتهبة.', 'زراعة براز إذا كان الإسهال شديداً أو دموياً أو مستمراً؛ وزراعة دم عند الاشتباه بالإنتان.', 'المتوقع: ارتفاع اليوريا والكرياتينين، بول مركّز، صوديوم منخفض في البول (غير موثوق مع المدرّات).')],
+    mx: ['كيف تعالجها؟', A('**ABCDE**؛ قيّم السوائل: النبض، الضغط مستلقية وواقفة، امتلاء الشعيرات، الأغشية المخاطية، الضغط الوريدي، قاعدتي الرئتين.', '**أوقف** الإيبوبروفين والليزينوبريل والهيدروكلوروثيازايد و**الميتفورمين** (خطر الحماض اللبني). راجع جرعات كل الأدوية الأخرى.', '**محلول بلوري متوازن أو ملحي ٥٠٠ مل وريدياً خلال أقل من ١٥ دقيقة ثم أعد التقييم**، وكرّر حسب الاستجابة؛ بحذر في فشل القلب.', 'راقب كمية البول والعلامات الحيوية ووظائف الكلى يومياً؛ القسطرة فقط عند الحاجة لمراقبة دقيقة أو وجود احتباس.', '**ارتفاع البوتاسيوم مع تغيّر التخطيط:** كالسيوم وريدي، إنسولين مع جلوكوز، بخار سالبيوتامول.', 'اتصل بالكلى/العناية المركزة عند بوتاسيوم أو حماض لا يستجيب، أو وذمة رئوية، أو مضاعفات يوريميا.', 'بعد التعافي: **تعليمات «أيام المرض»**، تجنّب المسكنات NSAID، وأعد فحص الكلى قبل الرجوع للحبوب.')] },
+  viva: [['ما هي «الضربة الثلاثية» (triple whammy)؟', 'مسكن NSAID مع مثبط ACE أو ARB مع مدر للبول. المدر يقلل الحجم، والمسكن يضيّق الشُّرين الوارد، ومثبط ACE يوسّع الشُّرين الصادر، فينخفض ضغط الترشيح.'],
+    ['ما النتائج التي ترجّح السبب قبل الكلوي على الأذية الأنبوبية؟', 'بول مركّز، صوديوم البول أقل من ٢٠ ملمول/لتر، الإطراح الجزئي للصوديوم أقل من ١٪ (غير موثوق مع المدرّات)، راسب بولي طبيعي، وتحسّن مع السوائل. الأسطوانات البنية الطينية تشير إلى نخر أنبوبي حاد.']]
+});
+
+OSCE.ar('m-rn-vol-2', {
+  title: 'الحالة ٢ · امرأة عمرها ٣٨ سنة · كثرة البول',
+  door: { setting: 'عيادة الباطنة', who: 'الأستاذة دلال الرشيدي، ٣٨ سنة', task: 'تتبول كميات كبيرة. خذ تاريخاً مرضياً واعرض تشخيصك التفريقي وخطتك.' },
+  dx: 'السكري الكاذب الكلوي (مقاومة الفازوبريسين) بسبب استخدام الليثيوم لفترة طويلة',
+  act: 'ودودة، معها قارورة ماء كبيرة وتشرب منها طول المقابلة. لا تذكر الليثيوم إلا إذا سُئلت عن كل الأدوية أو عن الصحة النفسية.',
+  pt: { open: 'أنا بالحمام طول الوقت، ليل ونهار.',
+    topics: [
+      ['الكمية', 'كل مرة المثانة مليانة، تقريباً ١٢ مرة باليوم. قستها مرة: قريب ٦ لتر.'],
+      ['البداية', 'شوي شوي من ٨ شهور، وقاعد يزيد.'],
+      ['بالليل', 'أقوم ٤ أو ٥ مرات أتبول، وكل مرة أشرب.'],
+      ['العطش', 'شي مو طبيعي. أحب الموية المثلجة. وإذا ما شربت أتعب.'],
+      ['البول', 'فاتح مرة مثل الموية. ما فيه دم ولا رغوة.'],
+      ['حرقان / زنقة', 'لا.'],
+      ['الوزن / الشهية', 'وزني ثابت.'],
+      ['السكر', 'سكر الصيام طلع طبيعي الشهر اللي راح.'],
+      ['إمساك / ألم عظام / حصى', 'إمساك بسيط. لا حصى ولا ألم عظام.'],
+      ['ضربة راس / صداع / نظر', 'لا.'],
+      ['التاريخ المرضي', 'اضطراب ثنائي القطب من ٩ سنوات، ومستقر.'],
+      ['الأدوية', '**ليثيوم من ٩ سنوات.** وبروفين أحياناً لألم الدورة. ما آخذ مدرّات. ما عندي حساسية.'],
+      ['تحاليل الدم', 'ما سويت تحليل الليثيوم هالسنة.'],
+      ['رجفة / ترجيع / عدم اتزان', 'رجفة خفيفة بيدي بس. لا ترجيع ولا عدم اتزان.'],
+      ['آخر دورة', 'قبل أسبوعين؛ مو حامل.'],
+      ['العائلة', 'أمي عندها مرض بالغدة.'],
+      ['الوضع الاجتماعي', 'أشتغل في بنك، وكل شوي أترك مكاني. ما أدخن.']
+    ],
+    neg: ['نقص الوزن', 'ارتفاع السكر', 'حرقان البول', 'دم في البول', 'ضربة على الراس', 'صداع', 'تغيّر النظر', 'مدرّات البول'],
+    ice: 'تظن إنه سكر. وخايفة إذا وقفت الليثيوم ترجع لها الحالة.' },
+  ck: { quant: ['يفرّق بين كثرة البول وكثرة التبول بالسؤال عن كمية كل مرة', 'الكميات الكبيرة تعني مشكلة في الماء لا في المثانة.'],
+    noct: ['يسأل عن التبول والعطش بالليل', 'كثرة البول الحقيقية تستمر بالليل؛ وشرب العادة غالباً لا يستمر.'],
+    dm: ['يتحرّى داء السكري (العطش، نقص الوزن، السكر)', 'السبب الأكثر شيوعاً، وخطير إذا فات.'],
+    ca: ['يتحرّى أعراض ارتفاع الكالسيوم', 'ارتفاع الكالسيوم يسبب كثرة البول، والليثيوم قد يرفع الكالسيوم.'],
+    head: ['يسأل عن إصابة الرأس والصداع والنظر', 'السكري الكاذب المركزي.'],
+    uti: ['يستبعد حرقان البول والإلحاح', 'التهاب المسالك وفرط نشاط المثانة يسببان كثرة التبول.'],
+    lith: ['يأخذ تاريخاً دوائياً كاملاً ويكتشف الليثيوم', 'هو السبب عند هذه المريضة.'],
+    tox: ['يسأل عن الرجفة والترجيع وعدم الاتزان واستخدام المسكنات NSAID', 'الجفاف والمسكنات يرفعان مستوى الليثيوم: سُمّية.'],
+    water: ['يسأل إن كانت تستطيع الوصول للماء دائماً', 'بدون ماء قد يرتفع الصوديوم إلى مستوى خطير.'],
+    mh: ['يستكشف صحتها النفسية وخوفها من إيقاف الليثيوم', 'الإيقاف المفاجئ قد يسبب انتكاسة؛ ويجب أن تكون الخطة مشتركة.'] },
+  model: 'الأستاذة دلال، ٣٨ سنة، لديها اضطراب ثنائي القطب وتستخدم الليثيوم منذ تسع سنوات، تشكو منذ ثمانية أشهر من كثرة بول متزايدة تصل إلى ٦ لترات يومياً، مع تبول ليلي وعطش شديد ليلاً ونهاراً وبول فاتح. وزنها وسكر الصيام طبيعيان، ولا توجد عدوى أو إصابة رأس أو صداع أو أعراض بصرية. لديها إمساك خفيف، ولم تتابع تحاليل الليثيوم، وتستخدم الإيبوبروفين أحياناً. **الأرجح السكري الكاذب الكلوي بسبب الليثيوم.** التفريقي: ارتفاع الكالسيوم (وقد يسببه الليثيوم)، داء السكري، العطاش الأولي، السكري الكاذب المركزي. الخطة: السكر، وظائف الكلى، الصوديوم، الكالسيوم، مستوى الليثيوم، وظائف الغدة، أسمولية الدم والبول معاً؛ توفير الماء دائماً؛ تجنّب المسكنات NSAID؛ مراجعة مشتركة مع الطب النفسي — ولا يوقف الليثيوم فجأة.',
+  teach: 'إذا كان السكر طبيعياً، اسأل عن الليثيوم وافحص الكالسيوم.',
+  qs: {
+    ix: ['كيف تتحرّى سبب كثرة البول عندها؟', A('**تأكيدها:** حجم البول خلال ٢٤ ساعة (أكثر من ٣ لترات) أو مذكّرة المثانة.', '**استبعاد الأسباب الشائعة:** السكر/HbA1c، وظائف الكلى، **الصوديوم، الكالسيوم**، البوتاسيوم.', '**مستوى الليثيوم** (بعد ١٢ ساعة من الجرعة)، وظائف الغدة الدرقية، eGFR.', '**أسمولية الدم والبول معاً:** صوديوم مرتفع أو في الحد الأعلى مع بول مخفف (أقل من ٣٠٠ ملي أوسمول/كغ) يدعم السكري الكاذب.', '**الكوبيبتين أو اختبار الحرمان من الماء تحت الإشراف مع الديزموبريسين**، ترتّبه عيادة الغدد. في النوع الكلوي يبقى البول مخففاً بعد الديزموبريسين.', 'رنين الغدة النخامية فقط إذا كان النوع مركزياً. لا تطلب منها أبداً تقليل الماء في البيت.')],
+    mx: ['كيف تعالجها؟', A('**توفر الماء لها في كل وقت**؛ خطة مكتوبة للمرض والصيام والتنويم (بما فيها نصائح رمضان).', '**لا توقف الليثيوم فجأة.** تواصل مع طبيبها النفسي: أقل جرعة فعّالة، جرعة واحدة يومياً، أو تبديل مخطط له إلى مثبّت مزاج آخر.', '**أوقف المسكنات NSAID** — فهي ترفع مستوى الليثيوم. علّمها علامات السُّمّية: رجفة خشنة، ترجيع، إسهال، عدم اتزان، ارتباك.', 'حمية قليلة الملح؛ **الأميلورايد** بإشراف مختص. الثيازايد يقلل البول لكنه **يرفع مستوى الليثيوم**، فلا يُستخدم إلا مع متابعة دقيقة.', 'إذا ارتفع الصوديوم: تنويم، تعويض الماء بحذر (بالفم أو جلوكوز ٥٪ وريدياً)، وقياس الصوديوم بشكل متكرر.', 'إعادة المتابعة المنتظمة: مستوى الليثيوم، وظائف الكلى، الكالسيوم، والغدة كل ٦ أشهر على الأقل.')] },
+  viva: [['كيف يختلف السكري الكاذب المركزي عن الكلوي بعد الديزموبريسين؟', 'المركزي: يتركّز البول (ترتفع الأسمولية أكثر من ٥٠٪ تقريباً). الكلوي: تغيّر بسيط أو لا تغيّر.'],
+    ['لماذا يجب أن يتوفر لها الماء دائماً؟', 'كليتاها لا تستطيعان حفظ الماء. إذا صامت أو رجّعت أو فقدت الوعي قد يرتفع الصوديوم بسرعة وبشدة، وقد يصل الليثيوم إلى مستوى سام.']]
+});
+
+OSCE.ar('m-rn-ede-1', {
+  title: 'الحالة ١ · رجل عمره ٢٤ سنة · انتفاخ الرجلين',
+  door: { setting: 'عيادة الكلى', who: 'السيد راكان الجهني، ٢٤ سنة', task: 'يشكو من انتفاخ الرجلين. خذ تاريخاً مرضياً واعرض تشخيصك التفريقي وخطتك.' },
+  dx: 'المتلازمة الكلوية النفروزية (احتمال: داء التغيّر الأدنى، اعتلال الكلية الغشائي، أو التصلب الكبيبي البؤري القطعي)',
+  act: 'جفونه منتفخة، مؤدب، وقلقان شوي.',
+  pt: { open: 'رجليني تنتفخ من ثلاثة أسابيع.',
+    topics: [
+      ['المكان', 'الرجلين الثنتين، ووصل الحين للركب.'],
+      ['الوجه', 'عيوني منتفخة كل صباح. أهلي لاحظوها قبلي.'],
+      ['التوقيت', 'الوجه أسوأ الصبح، والرجلين أسوأ بالليل.'],
+      ['البداية', 'شوي شوي خلال ٣ أسابيع، وقاعد يزيد.'],
+      ['الضغط عليه', 'إيه، الشراب وإصبعي يتركون أثر.'],
+      ['البول', 'فيه رغوة كثيرة مثل الصابون. لونه طبيعي. وأقل شوي من العادة.'],
+      ['الوزن', 'زدت ٧ كيلو خلال ٣ أسابيع.'],
+      ['النفس / ألم الصدر', 'لا، حتى وأنا منسدح.'],
+      ['ألم / احمرار الرجل', 'ما تألم وما هي حمرا.'],
+      ['ألم الجنب', 'لا.'],
+      ['الكبد', 'ما فيه صفار. بطني أحسه مليان شوي.'],
+      ['طفح / تقرحات / مفاصل / شعر', 'لا.'],
+      ['التهاب حلق / عدوى', 'زكام قبل شهر.'],
+      ['التاريخ المرضي', 'إكزيما وأنا صغير. ما عندي سكر.'],
+      ['الأدوية', 'ديكلوفيناك لإصابات الكورة، أغلب الأيام من شهرين. ما عندي حساسية. ما آخذ مكملات نادي.'],
+      ['العائلة', 'ما فيه مرض كلى ولا جلطات.'],
+      ['الوضع الاجتماعي', 'طالب جامعة، ألعب كورة، ما أدخن. ما سافرت مؤخراً.']
+    ],
+    neg: ['ضيق النفس', 'الكتمة عند الاستلقاء', 'ألم الساق', 'بول بلون الكولا', 'الصفار', 'الطفح', 'ألم المفاصل', 'تقرحات الفم', 'السكري'],
+    ice: 'يظن إنه من الأكل المالح. وخايف يفوته الاختبار النهائي.' },
+  ck: { both: ['يسأل: رجل واحدة أم الاثنتان، وإلى أين يصل، وهل يوجد انتفاخ في مكان آخر', 'الانتفاخ في الجهتين مع انتفاخ الوجه يشير إلى الكلية.'],
+    time: ['يسأل عن التوقيت والتطور وهل يترك الضغط أثراً', 'النمط والشدة.'],
+    froth: ['يسأل عن رغوة البول ولونه وكميته', 'الرغوة = بروتين في البول؛ ولون الكولا = التهاب كبيبات.'],
+    face: ['يسأل عن انتفاخ الوجه صباحاً وزيادة الوزن', 'نمطي للمتلازمة النفروزية.'],
+    heart: ['يتحرّى أعراض فشل القلب', 'سبب بديل مهم.'],
+    clot: ['يسأل عن ألم الساق وألم الصدر وضيق النفس المفاجئ', 'مرضى المتلازمة النفروزية معرضون للجلطات: الساق والرئة والوريد الكلوي.'],
+    liver: ['يتحرّى مرض الكبد', 'سبب آخر لانخفاض الألبومين.'],
+    sle: ['يسأل عن الطفح والتقرحات والمفاصل والسكري', 'الأسباب الثانوية: الذئبة والسكري.'],
+    nsaid: ['يسأل عن الأدوية ومنها المسكنات NSAID', 'قد تسبب المسكنات المتلازمة النفروزية والأذية الكلوية الحادة.'] },
+  model: 'السيد راكان، طالب عمره ٢٤ سنة، يشكو منذ ثلاثة أسابيع من وذمة انطباعية متزايدة في الساقين حتى الركبتين، مع انتفاخ حول العينين صباحاً ورغوة في البول وزيادة ٧ كغ في الوزن، ولديه إكزيما في الطفولة واستخدام شبه يومي للديكلوفيناك منذ شهرين. لا توجد علامات قلبية أو كبدية أو التهاب كبيبات أو ذئبة، ولا أعراض جلطة. **الأرجح المتلازمة النفروزية** — داء التغيّر الأدنى (تأتب، مسكنات)، أو اعتلال الكلية الغشائي، أو التصلب الكبيبي البؤري القطعي. الخطة: تحليل البول ونسبة البروتين إلى الكرياتينين، الألبومين، وظائف الكلى، الدهون، HbA1c، ANA، المتممة، التهاب الكبد B وC وHIV، anti-PLA2R، موجات فوق صوتية للكلى، وتحويل عاجل للكلى لأخذ خزعة. إيقاف الديكلوفيناك؛ تقليل الملح، مدر عروي، وتقييم خطر الجلطات.',
+  teach: 'انتفاخ الرجلين + انتفاخ العينين + رغوة البول: حلّل البول في نفس اليوم.',
+  qs: {
+    ix: ['ما الفحوصات التي تطلبها، وما الذي يؤكد المتلازمة النفروزية؟', A('**تحليل البول بالشريط ثم نسبة البروتين إلى الكرياتينين** (المدى النفروزي أكثر من ٣٠٠–٣٥٠ ملغ/ملمول تقريباً، أو أكثر من ٣٫٥ غ/يوم)، والفحص المجهري.', '**ألبومين الدم** (أقل من ٣٠ غ/لتر)، الدهون، وظائف الكلى/eGFR، تعداد الدم، وظائف الكبد، التخثر.', '**البحث عن السبب:** HbA1c، ANA وanti-dsDNA، المتممة C3/C4، **التهاب الكبد B وC وHIV**، فحص الزهري، **الأجسام المضادة anti-PLA2R** (الاعتلال الغشائي).', 'موجات فوق صوتية للكلى (الحجم، الانسداد، الوريد الكلوي).', '**خزعة الكلى** في معظم البالغين، ترتّبها عيادة الكلى.', 'دوبلر أو أشعة مقطعية لشرايين الرئة عند أي عرض للجلطة.')],
+    mx: ['كيف تعالجه؟', A('**إيقاف الديكلوفيناك.** تحويل عاجل للكلى؛ والتنويم عند وذمة شديدة أو أذية كلوية أو عدوى أو جلطة.', '**الوذمة:** تقليل الملح (أقل من ٢ غ صوديوم يومياً)، **مدر عروي** بالفم، وزن يومي؛ والهدف نزول ٠٫٥–١ كغ يومياً تقريباً.', '**البروتين والضغط:** مثبط ACE أو ARB بعد الاستقرار وعدم وجود نقص سوائل.', '**الجلطات:** تقييم فردي؛ فكّر في مضاد تخثر وقائي عندما يكون الألبومين منخفضاً جداً (أقل من ٢٠–٢٥ غ/لتر تقريباً)، خصوصاً في الاعتلال الغشائي.', '**العلاج النوعي بعد الخزعة:** بريدنيزولون بجرعة عالية لداء التغيّر الأدنى؛ ومثبطات مناعة حسب السبب.', 'ستاتين إذا استمرت الحالة؛ لقاح المكورات الرئوية والإنفلونزا؛ علّمه متابعة البول والوزن، والحضور فوراً عند ألم الساق أو ضيق النفس.')] },
+  viva: [['عرّف المتلازمة النفروزية.', 'بروتين في البول أكثر من ٣٫٥ غ/يوم، انخفاض ألبومين الدم (أقل من ٣٠ غ/لتر)، ووذمة؛ وارتفاع الدهون شائع.'],
+    ['لماذا هؤلاء المرضى معرضون للجلطات؟', 'يفقدون في البول بروتينات مانعة للتخثر مثل مضاد الثرومبين، وينتج الكبد عوامل تخثر أكثر. والخطر أعلى عندما يكون الألبومين منخفضاً جداً، خصوصاً في الاعتلال الغشائي.']]
+});
+
+OSCE.ar('m-rn-ede-2', {
+  title: 'الحالة ٢ · رجل عمره ٤٧ سنة · انتفاخ الرجل',
+  door: { setting: 'قسم الطوارئ', who: 'السيد بندر العنزي، ٤٧ سنة', task: 'يشكو من انتفاخ في الرجل. خذ تاريخاً مرضياً واعرض تشخيصك التفريقي وخطتك.' },
+  dx: 'جلطة وريدية عميقة قريبة بعد عملية الركبة، مع أعراض ترجّح الانصمام الرئوي',
+  act: 'متضايق وماد رجله. يقلل من شأن ضيق النفس، ولا يذكره إلا إذا سُئل عنه مباشرة.',
+  pt: { open: 'رجلي منتفخة وتوجعني يا دكتور.',
+    topics: [
+      ['المكان', 'الرجل اليمين بس، من القدم لين الفخذ.'],
+      ['البداية', 'فجأة قبل يومين، واليوم أكبر.'],
+      ['الألم', 'شد ووجع بالساق، ويزيد لما أمشي.'],
+      ['اللون / الحرارة', 'حمرا شوي ودافية.'],
+      ['حرارة / الجرح', 'ما عندي حرارة. جروح العملية نظيفة وناشفة.'],
+      ['النفس', '**من اليوم الصبح يضيق نفسي مع الدرج.**'],
+      ['ألم الصدر', 'نغزة باليمين لما آخذ نفس عميق.'],
+      ['كحة بدم / إغماء', 'لا.'],
+      ['العملية', 'عملية رباط الركبة اليمنى قبل أسبوعين. ومن بعدها أغلب وقتي بالفراش.'],
+      ['الإبر', 'عطوني إبر مميعة، بس وقفتها بعد ٣ أيام.'],
+      ['جلطات سابقة', 'لا.'],
+      ['العائلة', 'أبوي جته جلطة بالرجل وعمره ٥٠.'],
+      ['البول / الوجه', 'البول طبيعي وما فيه انتفاخ بالوجه.'],
+      ['نقص وزن / ورم', 'لا.'],
+      ['التاريخ المرضي', 'ضغط.'],
+      ['الأدوية', 'أملوديبين ٥ ملغ من سنتين، وباراسيتامول. ما عندي حساسية. ولا عندي نزيف ولا قرحة بالمعدة.'],
+      ['الوضع الاجتماعي', 'مدير مكتب. أدخن ١٠ باليوم من ٢٠ سنة.']
+    ],
+    neg: ['انتفاخ الرجل الثانية', 'حرارة', 'رغوة في البول', 'الكتمة عند الاستلقاء', 'الصفار', 'نقص الوزن', 'كحة بدم', 'إغماء', 'نزيف سابق'],
+    ice: 'يظن إنه طبيعي بعد العملية. يبغى مسكن أقوى ويرجع البيت.' },
+  ck: { one: ['يثبت أن الانتفاخ في رجل واحدة ويحدد امتداده', 'انتفاخ رجل واحدة هو جلطة وريدية عميقة حتى يثبت العكس.'],
+    onset: ['يسأل عن البداية والألم والاحمرار والحرارة', 'الجلطة الوريدية مقابل التهاب النسيج الخلوي.'],
+    pe: ['يسأل عن ضيق النفس وألم الصدر ونفث الدم والإغماء', 'الانصمام الرئوي قاتل، والمريض لن يذكره من نفسه.'],
+    imm: ['يسأل عن الجراحة وقلة الحركة والسفر', 'أهم العوامل المحرّضة.'],
+    hist: ['يسأل عن جلطات سابقة أو عائلية وأعراض الأورام', 'الاستعداد الوراثي للتخثر والورم الخفي.'],
+    proph: ['يسأل إن كان أخذ الوقاية من الجلطات', 'ترك الجرعات يزيد الخطر.'],
+    bleed: ['يسأل عن خطر النزيف قبل مضاد التخثر', 'ضروري قبل بدء العلاج.'],
+    inf: ['يسأل عن الحرارة ومشاكل الجرح', 'التهاب النسيج الخلوي أو عدوى موضع الجراحة.'],
+    sys: ['يتحرّى باختصار الأسباب القلبية والكلوية', 'يحافظ على اكتمال التشخيص التفريقي.'],
+    esc: ['يذكر الحاجة لتقييم في نفس اليوم وعدم خروجه للبيت', 'الاشتباه بجلطة وريدية مع انصمام رئوي حالة طارئة.'] },
+  model: 'السيد بندر، ٤٧ سنة، مدخن، يشكو منذ يومين من انتفاخ مفاجئ مؤلم ودافئ في كامل الساق اليمنى، بعد أسبوعين من عملية رباط الركبة مع ملازمة الفراش وإيقاف الوقاية من الجلطات؛ ووالده أصيب بجلطة في الساق وعمره ٥٠. واليوم لديه ضيق نفس مع المجهود وألم جنبي في الصدر الأيمن. لا توجد حرارة أو عدوى في الجرح أو تاريخ نزيف. **جلطة وريدية عميقة قريبة في الساق اليمنى مع انصمام رئوي محتمل.** التفريقي: التهاب النسيج الخلوي، عدوى موضع الجراحة، تمزق كيس بيكر، تجمع دموي. الخطة: العلامات الحيوية، أكسجين عند نقصه، تخطيط قلب، مقياس Wells، تحاليل دم، بدء مضاد التخثر فوراً إذا تأخر التصوير، أشعة مقطعية لشرايين الرئة، موجات فوق صوتية لأوردة الساق القريبة، والتنويم.',
+  teach: 'إذا كان الانتفاخ في رجل واحدة، فالسؤال التالي دائماً عن الصدر. الأملوديبين هنا مشتِّت: فهو ينفخ الرجلين الاثنتين.',
+  qs: {
+    ix: ['ما الفحوصات التي تطلبها الآن؟', A('**العلامات الحيوية مع تشبّع الأكسجين؛ تخطيط القلب؛ أشعة الصدر.**', '**مقياس Wells للانصمام الرئوي والجلطة الوريدية** — كلاهما مرجّح هنا، لذلك **لا تستخدم D-dimer**.', '**أشعة مقطعية لشرايين الرئة (CTPA) فوراً** (أو V/Q عند قصور كلوي شديد أو حساسية من الصبغة).', '**موجات فوق صوتية لأوردة الساق القريبة** للجلطة الوريدية.', 'تعداد الدم، وظائف الكلى والكبد، والتخثر قبل مضاد التخثر؛ التروبونين وإيكو القلب إذا كان غير مستقر أو كان الانصمام كبيراً.', 'لا تؤخر العلاج بانتظار النتائج.')],
+    mx: ['كيف تعالجه؟', A('**ABCDE**، أكسجين عند نقصه، تسكين الألم (تجنّب مسكنات NSAID مع مضاد التخثر)، والتنويم.', '**ابدأ مضاد التخثر الآن إذا لم يمكن التصوير فوراً**، بعد تقييم خطر النزيف ومناقشة الفريق الجراحي (أسبوعان بعد عملية الركبة).', '**الخط الأول مضاد تخثر فموي مباشر: أبيكسابان أو ريفاروكسابان.** والهيبارين منخفض الوزن الجزيئي إذا لم يكن مناسباً.', '**جلطة لها سبب محرّض: ٣ أشهر** ثم إعادة التقييم.', '**انصمام رئوي مع عدم استقرار الدورة الدموية: حالّ خثرة وريدي** — والجراحة الحديثة مانع نسبي، لذلك أشرك الاستشاريين وفريق الانصمام الرئوي؛ وهناك خيارات القسطرة أو الجراحة.', 'المشي المبكر، إيقاف التدخين، علامات الخطر للنزيف والانصمام، بطاقة مضاد التخثر، وخطة لأي جراحة مستقبلية.')] },
+  viva: [['اذكر عناصر مقياس Wells للجلطة الوريدية العميقة.', 'ورم نشط، تثبيت الساق أو الجبس، ملازمة الفراش أو جراحة كبرى حديثة، ألم على مسار الأوردة، انتفاخ كامل الساق، زيادة محيط الساق أكثر من ٣ سم، وذمة انطباعية، أوردة جانبية، وجلطة سابقة (نقطة لكل منها)؛ وتشخيص آخر بنفس الاحتمال على الأقل (ناقص ٢). نقطتان أو أكثر = الجلطة مرجّحة.'],
+    ['لماذا قد لا يفيد D-dimer هنا؟', 'يرتفع بعد الجراحة الحديثة، ولا يُستخدم لاستبعاد الجلطة عندما تكون نتيجة Wells «مرجّحة». اذهب مباشرة إلى التصوير.']]
+});
+
+OSCE.ar('m-rn-avf-1', {
+  title: 'الحالة ١ · رجل عمره ٥٧ سنة · منفذ الغسيل الدموي',
+  door: { setting: 'وحدة الغسيل الدموي', who: 'السيد عادل الشهراني، ٥٧ سنة', task: 'افحص منفذ الغسيل الدموي عنده واعرض نتائجك.', extra: 'سيعطيك الممتحن النتائج.' },
+  dx: 'ناسور شرياني وريدي كعبري رأسي أيسر يعمل بدون مضاعفات',
+  act: 'جالس براحة وذراعاه على مخدة.',
+  find: [
+    ['عام', 'مرتاح، لا ضيق نفس. لا شحوب ولا انتفاخ. الضغط في الذراع اليمنى ١٣٨/٨٢.'],
+    ['الموضع', 'ندبة ملتئمة ٣ سم عند الرسغ الأيسر؛ وريد متوسع بانتظام يصعد في الساعد.'],
+    ['الجلد', 'آثار إبر حديثة. لا احمرار ولا إفرازات ولا قرحة ولا أم دم.'],
+    ['الذراع والصدر', 'لا انتفاخ في الذراع ولا أوردة متوسعة على جدار الصدر.'],
+    ['اليدان', 'كلتاهما ورديتان، لا ضمور ولا قرح. لا ألم ولا تنميل أثناء الغسيل.'],
+    ['الحرارة / الألم', 'نفس حرارة الذراع الأخرى؛ غير مؤلم.'],
+    ['النبض والهرير', 'وريد لين سهل الانضغاط؛ هرير مستمر، أقوى ما يكون عند الرسغ.'],
+    ['تروية اليد', 'دافئة، امتلاء الشعيرات ١–٢ ثانية، النبض موجود، الإحساس والقبضة طبيعيان.'],
+    ['اللغط', 'منخفض النغمة ومستمر على طول الوريد.'],
+    ['رفع الذراع', 'ينخمص الوريد.'],
+    ['اختبار التعزيز (Augmentation)', 'يصبح النبض أقوى ويختفي الهرير.']
+  ],
+  ck: { nobp: NOBP, site: SITE,
+    skin: ['ينظر للعدوى وأم الدم وانتفاخ الذراع والأوردة المتوسعة', 'أهم المضاعفات المرئية.'],
+    hand: ['يقارن اليدين بحثاً عن نقص التروية', 'كثيراً ما تُنسى متلازمة السرقة.'],
+    temp: ['يسأل عن الألم ثم يتحسس الحرارة والإيلام', 'عدوى أو التهاب وريد خثاري.'],
+    thrill: ['يجسّ بلطف على طول الوريد ويصف الهرير', 'الهرير المستمر يدل على أن الناسور يعمل.'],
+    perf: ['يفحص امتلاء الشعيرات والنبض والإحساس', 'يؤكد تروية اليد.'],
+    bruit: ['يستمع بالجرس ويصف اللغط', 'النغمة والاستمرارية تكشفان التضيّق.'],
+    elev: ['يجري اختبار رفع الذراع', 'يختبر التدفق الخارج.'],
+    aug: ['يجري اختبار التعزيز', 'يختبر التدفق الداخل.'] },
+  model: 'السيد عادل مرتاح ولا توجد علامات زيادة سوائل. لديه ندبة ملتئمة عند الرسغ الأيسر مع وريد رأسي متوسع بانتظام وآثار إبر حديثة. لا احمرار ولا أم دم ولا انتفاخ في الذراع ولا أوردة جانبية على الصدر. الناسور لين غير مؤلم مع هرير مستمر ولغط مستمر منخفض النغمة. ينخمص عند رفع الذراع ويتعزز النبض بشكل طبيعي. اليدان دافئتان مع امتلاء شعيرات ونبض وإحساس طبيعي. **هذا ناسور شرياني وريدي كعبري رأسي أيسر يعمل، بلا دليل على تضيّق أو تخثر أو عدوى أو سرقة.** لاستكمال الفحص سأفحص القلب والضغط الوريدي والرئتين وأراجع سجلات الغسيل.',
+  teach: 'سمِّه، وقل إنه يعمل، ثم عدّد المضاعفات التي استبعدتها.',
+  qs: {
+    ix: ['كيف يُراقب الناسور، ومتى تطلب التصوير؟', A('**الفحص في كل جلسة غسيل**: انظر، تحسس، استمع.', '**بيانات الغسيل:** كفاءة الغسيل (Kt/V أو URR)، الضغط الوريدي والشرياني، مدة النزيف بعد الإبر، صعوبة غرز الإبر.', '**دوبلر بالموجات فوق الصوتية** عند وجود خلل في الفحص أو بيانات الغسيل: معدل التدفق، التضيّق، الخثرة، العمق والقطر.', '**تصوير الناسور بالصبغة** عندما يكون العلاج مخططاً له، لأن التوسيع بالبالون يمكن إجراؤه في نفس الوقت.', 'التحاليل الدورية لمريض الغسيل: الهيموجلوبين، البوتاسيوم، البيكربونات، الكالسيوم، الفوسفات، هرمون الغدة الجار درقية.')],
+    mx: ['ما النصائح والرعاية التي يحتاجها لحماية الناسور؟', A('**تحسس الهرير كل يوم.** إذا توقف أو صار الناسور مؤلماً، احضر للمستشفى **في نفس اليوم**.', '**لا قياس ضغط ولا سحب دم ولا قسطرة وريدية في تلك الذراع.** احمل بطاقة أو سوار تنبيه.', 'تجنّب الأكمام الضيقة والساعة وحمل الأثقال والنوم على الذراع.', 'حافظ على نظافته؛ اغسله قبل الإبر؛ وبلّغ عن الاحمرار أو الإفرازات أو الحرارة.', '**إذا نزف: اضغط بقوة بالإصبع أو بشاش صغير، وارفع الذراع، واتصل بالإسعاف.**', 'رعاية الوحدة: تدوير مواضع الإبر أو طريقة العروة (buttonhole)؛ وتجنّب هبوط الضغط أثناء الغسيل لأنه قد يسبب تخثر الناسور.')] },
+  viva: [['ما «قاعدة الستات» للناسور الناضج؟', 'بعد ٦ أسابيع تقريباً: التدفق أكثر من ٦٠٠ مل/دقيقة، قطر الوريد أكثر من ٦ ملم، العمق أقل من ٦ ملم، مع طول مناسب للإبر نحو ٦ سم.'],
+    ['اذكر ثلاثة مواضع للناسور.', 'كعبري رأسي (الرسغ)، عضدي رأسي (المرفق)، عضدي بازيليكي مع نقل الوريد (أعلى الذراع). ابدأ من الأبعد، وفي الذراع غير المسيطرة إن أمكن.']]
+});
+
+OSCE.ar('m-rn-avf-2', {
+  title: 'الحالة ٢ · امرأة عمرها ٦٦ سنة · منفذ الغسيل الدموي',
+  door: { setting: 'عيادة منافذ الغسيل الوعائية', who: 'السيدة وضحى الهاجري، ٦٦ سنة', task: 'الممرضات يواجهن صعوبة في غسيلها. افحص منفذ الغسيل الدموي عندها واعرض نتائجك.', extra: 'سيعطيك الممتحن النتائج.' },
+  dx: 'ناسور عضدي رأسي أيمن مع تضيّق في التدفق الخارج (الوريدي) ومتلازمة السرقة',
+  act: 'تخبّي يدها اليمنى داخل الكم. إذا سُئلت: اليد باردة وتوجعها أثناء الغسيل، ومكان الإبر ينزف نص ساعة بعده.',
+  find: [
+    ['عام', 'مرتاحة في الراحة. الضغط الوريدي غير مرتفع، لا انتفاخ في الوجه. الضغط في الذراع اليسرى ١٤٦/٧٨.'],
+    ['الموضع', 'ندبة عند ثنية المرفق الأيمن؛ وريد كبير متعرج فوق العضلة ذات الرأسين.'],
+    ['الجلد', 'آثار إبر؛ انتفاخان صغيران والجلد فوقهما سليم. لا احمرار ولا إفرازات.'],
+    ['الذراع والصدر', 'انتفاخ خفيف في أعلى الذراع. لا أوردة على جدار الصدر.'],
+    ['اليدان', 'اليد اليمنى شاحبة، مع قرحة جافة صغيرة في طرف السبابة. اليد اليسرى طبيعية.'],
+    ['الحرارة / الألم', 'الناسور غير دافئ وغير مؤلم. اليد اليمنى أبرد بوضوح من اليسرى.'],
+    ['النبض والهرير', 'وريد صلب شديد النبض. الهرير في الانقباض فقط، وأقوى ما يكون في منتصف أعلى الذراع.'],
+    ['تروية اليد', 'امتلاء الشعيرات في اليمنى ٥ ثوانٍ، النبض الكعبري ضعيف، نقص الإحساس في أطراف الأصابع. **عند الضغط القصير على الناسور: يقوى النبض وتصبح اليد وردية.**'],
+    ['اللغط', 'عالي النغمة، في الانقباض فقط، أعلى ما يكون في منتصف أعلى الذراع.'],
+    ['رفع الذراع', 'يبقى الوريد ممتلئاً حتى منتصف أعلى الذراع وينخمص بعده.'],
+    ['اختبار التعزيز (Augmentation)', 'يصبح النبض أقوى: التدفق الداخل كافٍ.']
+  ],
+  ck: { nobp: NOBP, site: SITE,
+    aneu: ['يلاحظ أمّهات الدم ويفحص الجلد فوقها', 'الجلد الرقيق أو المتقرح يعني خطر التمزق.'],
+    hand: ['يلاحظ شحوب اليد وقرحة طرف الإصبع', 'تلف الأنسجة يعني سرقة شديدة.'],
+    ask: ['يسأل عن ألم اليد أثناء الغسيل وطول مدة النزيف', 'دلائل على السرقة وعلى تضيّق التدفق الخارج.'],
+    puls: ['يتعرف على ناسور نابض مع هرير انقباضي فقط', 'ضغط عالٍ خلف تضيّق التدفق الخارج.'],
+    perf: ['يفحص التروية بما فيها الضغط القصير على الناسور', 'التحسن مع الضغط يدعم السرقة.'],
+    bruit: ['يصف لغطاً انقباضياً عالي النغمة ومكان أعلى شدة له', 'يحدد موضع التضيّق.'],
+    elev: ['رفع الذراع: الوريد لا ينخمص', 'يؤكد تضيّق التدفق الخارج.'],
+    both: ['يعرض المشكلتين معاً: تضيّق التدفق الخارج والسرقة', 'علاج التضيّق وحده قد يزيد السرقة.'] },
+  model: 'السيدة وضحى لديها ناسور عضدي رأسي أيمن مع أمّي دم صغيرتين يغطيهما جلد سليم وانتفاخ خفيف في أعلى الذراع. الناسور صلب ونابض مع هرير انقباضي فقط ولغط انقباضي عالي النغمة، أعلى ما يكون في منتصف أعلى الذراع، ولا ينخمص عند الرفع حتى تلك النقطة. التدفق الداخل كافٍ. يدها اليمنى شاحبة وباردة مع قرحة في طرف الإصبع، وامتلاء الشعيرات ٥ ثوانٍ، ونبض كعبري ضعيف، ونقص إحساس، وكلها تتحسن بالضغط القصير على الناسور. لا توجد عدوى. **هذا ناسور عضدي رأسي أيمن مع تضيّق في التدفق الخارج في منتصف أعلى الذراع، ومتلازمة سرقة مع تلف أنسجة.** تحتاج مراجعة عاجلة لفريق منافذ الغسيل، مع دوبلر وخطة تعالج المشكلتين.',
+  teach: 'تشخيصان في ذراع واحدة. افحص اليد في كل مرة.',
+  qs: {
+    ix: ['ما الفحوصات التي تطلبها؟', A('**دوبلر للناسور:** موضع التضيّق وشدته، حجم التدفق (المرتفع أو المنخفض يغيّر الخطة)، الخثرة، حجم أم الدم.', '**تقييم اليد:** ضغط الأصابع أو قياس النبض الضوئي للأصابع، **مع الضغط على الناسور وبدونه**؛ وقد يُظهر الدوبلر تدفقاً معكوساً في الشريان بعد موضع الوصل.', '**تصوير الناسور والشرايين بالصبغة**، بما فيها الشرايين المغذية من تحت الترقوة نزولاً، قبل العلاج أو أثناءه.', 'سجلات الغسيل: الضغط الوريدي، Kt/V، مدة النزيف.', 'التحاليل: البوتاسيوم، تعداد الدم، التخثر، CRP؛ HbA1c. أشعة سينية للإصبع عند الاشتباه بالتهاب العظم.', 'تخطيط الأعصاب إذا كان محتملاً وجود متلازمة النفق الرسغي أو اعتلال أعصاب.')],
+    mx: ['كيف تعالجها؟', A('**مراجعة عاجلة لفريق منافذ الغسيل** (القرحة = يد مهددة)، بخطة مشتركة بين الكلى والجراحة والأشعة.', '**تضيّق التدفق الخارج:** توسيع بالبالون، مع دعامة مغلفة أو إصلاح جراحي في حالات مختارة.', '**السرقة:** علاج أي تضيّق في الشرايين المغذية؛ ثم تضييق الناسور لتقليل التدفق (banding)، أو نقل التغذية لشريان أبعد (RUDI)، أو إعادة التروية البعيدة مع ربط الفاصل (DRIL). **اربط الناسور إذا كانت اليد مهددة** وفشلت الخيارات الأخرى.', '**عالج المشكلتين معاً** — فتح التدفق الخارج وحده قد يزيد السرقة.', 'في الأثناء: تدفئة اليد وحمايتها، العناية بالجرح، تسكين الألم، علاج العدوى، وتجنّب هبوط الضغط أثناء الغسيل.', 'خطط لمنفذ الغسيل: خط نفقي مؤقت إذا فُقد الناسور.')] },
+  viva: [['لماذا يجب اكتشاف السرقة قبل توسيع التضيّق؟', 'فتح التدفق الخارج يزيد التدفق عبر الناسور، وقد يأخذ دماً أكثر من اليد.'],
+    ['ما الدلائل من وحدة الغسيل على تضيّق التدفق الخارج؟', 'ارتفاع الضغط الوريدي، طول مدة النزيف بعد إزالة الإبر، انخفاض كفاءة الغسيل (Kt/V)، انتفاخ الذراع، وصعوبة غرز الإبر.']]
+});
+
+}
+</script>
+<script>/* k1m-renal223-mocks.js */
+{
+/* Reema 223 update, P02 — Nephrology mock cases: fictional, written for practice. */
+const H = (id, t, step, why, s) => ({ id, t, step, why, s: s ? 1 : 0 });
+OSCE.mock({ id: 'm-rn-vol-1', st: 'rn-hx-volume', n223: 1, title: 'Case 1 · 70-year-old woman · passing little urine', level: 1,
+  door: { setting: 'Emergency Department', who: 'Mrs Munira Al-Subaie, 70', task: 'She is passing very little urine. Take a history and present your differential and plan.' },
+  dx: 'Pre-renal AKI from gastroenteritis, on an NSAID, an ACE inhibitor and a diuretic', act: 'Tired, dry lips, speaks slowly. Keeps asking for water.',
+  pt: { open: 'I’ve hardly passed any urine since yesterday.',
+    topics: [['Amount', 'Twice since yesterday, a small dark amount each time.'], ['Onset', 'Came on over 2 days. Normal before that.'], ['Urge / pain', 'No urge, no tummy fullness. I just don’t need to go.'], ['Vomiting / diarrhoea', 'Watery diarrhoea 8 times a day for 3 days, vomited 5 times. No blood.'], ['Drinking', 'Only sips; it comes back up.'], ['Dizziness', 'Very dizzy when I stand. Nearly fell this morning.'], ['Urine', 'Dark yellow. No blood, no froth.'], ['Burning / loin pain / fever', 'No.'], ['Breathing / swelling', 'No breathlessness, no swelling.'], ['Itch / hiccups / taste', 'No.'], ['Rash / joints / cough blood', 'No rash or cough. Old knee arthritis.'], ['PMH', 'High blood pressure, type 2 diabetes. Told my kidneys are “slightly weak” last year.'], ['Medicines', 'Lisinopril, hydrochlorothiazide, metformin. **Ibuprofen three times a day for my knees this week.** I have kept taking them all.'], ['Allergies', 'None.'], ['Contacts', 'Two grandchildren had the same diarrhoea after a family meal.'], ['Social', 'Widow, lives with her son. Never smoked.']],
+    neg: ['suprapubic pain', 'poor stream', 'haematuria', 'frothy urine', 'breathlessness', 'leg swelling', 'rash', 'haemoptysis', 'fever'],
+    ice: 'Afraid she will end up on dialysis like her sister. Hopes a drip will fix it.' },
+  check: [...OSCE.hxOpen(), H('quant', 'Quantifies urine volume and asks onset', 'define', 'Defines oliguria and dates it.'), H('ret', 'Asks urge, suprapubic pain and stream', 'luts', 'Excludes obstruction, the fastest cause to fix.', 1), H('loss', 'Asks vomiting, diarrhoea, bleeding and intake', 'fluid', 'Volume loss points to a pre-renal cause.', 1), H('post', 'Asks dizziness on standing', 'fluid', 'Suggests hypovolaemia.'), H('app', 'Asks urine colour, blood and froth', 'urine', 'Screens intrinsic renal disease.'), H('urae', 'Asks uraemic and overload symptoms', 'uraemia', 'Identifies complications that need urgent dialysis.', 1), H('sys', 'Asks rash, joints and haemoptysis', 'sys', 'Vasculitis and lupus.'), H('drug', 'Identifies NSAID + ACE inhibitor + diuretic, and metformin', 'drugs', 'They worsen AKI and must be stopped now.', 1), H('ckd', 'Asks previous kidney disease, diabetes and hypertension', 'pmh', 'Chronic kidney disease is the main risk factor for AKI.'), ...OSCE.hxClose()],
+  model: 'Mrs Munira is a 70-year-old woman with type 2 diabetes, hypertension and mild chronic kidney disease, with two days of oliguria after three days of profuse diarrhoea and vomiting, poor intake and postural dizziness. She has continued lisinopril, hydrochlorothiazide and metformin, and has taken ibuprofen three times daily this week. There are no obstructive, nephritic, uraemic or overload symptoms. **Most likely pre-renal acute kidney injury from volume depletion, worsened by an NSAID, ACE inhibitor and diuretic.** Differentials: acute tubular necrosis if prolonged; post-renal obstruction; intrinsic renal disease. Plan: ABCDE and volume assessment, ECG and urgent potassium, U&E, venous gas, urinalysis, bladder scan, IV crystalloid with reassessment, stop the four drugs, monitor urine output.',
+  teach: 'In every AKI history, ask three things: fluid lost, can she pass it, and which tablets is she still taking?',
+  viva: [['What is the “triple whammy”?', 'An NSAID, an ACE inhibitor or ARB, and a diuretic taken together. The diuretic lowers volume, the NSAID constricts the afferent arteriole and the ACE inhibitor dilates the efferent, so filtration pressure falls.'], ['Which results suggest pre-renal rather than tubular injury?', 'Concentrated urine, urinary sodium below 20 mmol/L, fractional sodium excretion below 1% (unreliable on diuretics), bland sediment, and recovery with fluids. Muddy brown casts suggest acute tubular necrosis.']] });
+
+OSCE.mock({ id: 'm-rn-vol-2', st: 'rn-hx-volume', n223: 1, title: 'Case 2 · 38-year-old woman · passing a lot of urine', level: 2,
+  door: { setting: 'Medical clinic', who: 'Ms Dalal Al-Rashidi, 38', task: 'She is passing large amounts of urine. Take a history and present your differential and plan.' },
+  dx: 'Nephrogenic diabetes insipidus (AVP resistance) from long-term lithium', act: 'Friendly, carries a large water bottle and sips through the interview. Mentions lithium only if asked about all medicines or mental health.',
+  pt: { open: 'I’m in the bathroom all the time, day and night.',
+    topics: [['Amount', 'A full bladder every time, about 12 times a day. I measured it once: nearly 6 litres.'], ['Onset', 'Gradual over 8 months, getting worse.'], ['Night', 'Up 4 or 5 times to pass urine, and I drink each time.'], ['Thirst', 'Terrible. I love ice-cold water. If I can’t drink I feel ill.'], ['Urine', 'Very pale, like water. No blood, no froth.'], ['Burning / urgency', 'No.'], ['Weight / appetite', 'Weight is stable.'], ['Sugar', 'Fasting sugar was normal last month.'], ['Constipation / bone pain / stones', 'A little constipated. No stones or bone pain.'], ['Head injury / headache / vision', 'No.'], ['PMH', 'Bipolar disorder for 9 years, well controlled.'], ['Medicines', '**Lithium for 9 years.** Ibuprofen sometimes for period pain. No water tablets. No allergies.'], ['Blood tests', 'Missed my lithium blood tests this year.'], ['Tremor / vomiting / unsteadiness', 'A fine hand tremor only. No vomiting or unsteadiness.'], ['LMP', '2 weeks ago; not pregnant.'], ['Family', 'Mother has thyroid disease.'], ['Social', 'Works in a bank; keeps leaving the counter. Non-smoker.']],
+    neg: ['weight loss', 'high sugar', 'dysuria', 'haematuria', 'head injury', 'headache', 'visual change', 'diuretics'],
+    ice: 'Thinks it is diabetes. Worried that stopping lithium would make her ill again.' },
+  check: [...OSCE.hxOpen(), H('quant', 'Separates polyuria from frequency by asking the volume of each void', 'define', 'Large volumes mean a water problem, not a bladder problem.'), H('noct', 'Asks nocturia and night-time thirst', 'course', 'True polyuria continues overnight; habit drinking usually does not.'), H('dm', 'Screens diabetes mellitus (thirst, weight loss, glucose)', 'poly', 'The commonest cause, and dangerous if missed.', 1), H('ca', 'Screens hypercalcaemia symptoms', 'poly', 'High calcium causes polyuria, and lithium can raise calcium.'), H('head', 'Asks head injury, headache and vision', 'poly', 'Cranial diabetes insipidus.'), H('uti', 'Excludes dysuria and urgency', 'urine', 'UTI and overactive bladder cause frequency.'), H('lith', 'Takes a full drug history and identifies lithium', 'drugs', 'The cause in this patient.', 1), H('tox', 'Asks tremor, vomiting, unsteadiness and NSAID use', 'drugs', 'Dehydration and NSAIDs raise the lithium level: toxicity.', 1), H('water', 'Asks whether she can always get water', 'fluid', 'Without water she can become dangerously hypernatraemic.', 1), H('mh', 'Explores her mental health and fear of stopping lithium', 'ice', 'Stopping suddenly risks relapse; the plan must be shared.'), ...OSCE.hxClose()],
+  model: 'Ms Dalal is a 38-year-old woman with bipolar disorder on lithium for nine years, with eight months of progressive polyuria of about 6 L/day, nocturia and intense thirst day and night, passing pale urine. Her weight and fasting glucose are normal, and there is no infection, head injury, headache or visual symptom. She has mild constipation, missed lithium monitoring and uses ibuprofen occasionally. **Most likely lithium-induced nephrogenic diabetes insipidus.** Differentials: hypercalcaemia (which lithium can cause), diabetes mellitus, primary polydipsia, cranial diabetes insipidus. Plan: glucose, U&E, sodium, calcium, lithium level, thyroid function, paired serum and urine osmolality; free access to water; avoid NSAIDs; joint review with psychiatry — do not stop lithium abruptly.',
+  teach: 'If the glucose is normal, ask about lithium and check the calcium.',
+  viva: [['How do cranial and nephrogenic diabetes insipidus differ after desmopressin?', 'Cranial: urine concentrates (osmolality rises by more than about 50%). Nephrogenic: little or no change.'], ['Why must she always have access to water?', 'Her kidneys cannot conserve water. If she is fasting, vomiting or unconscious she can quickly develop severe hypernatraemia, and the lithium level can rise to toxic levels.']] });
+
+OSCE.mock({ id: 'm-rn-ede-1', st: 'rn-hx-edema', n223: 1, title: 'Case 1 · 24-year-old man · swollen legs', level: 1,
+  door: { setting: 'Nephrology clinic', who: 'Mr Rakan Al-Juhani, 24', task: 'He has leg swelling. Take a history and present your differential and plan.' },
+  dx: 'Nephrotic syndrome (possible minimal change disease, membranous nephropathy or FSGS)', act: 'Puffy eyelids, polite, a little worried.',
+  pt: { open: 'My legs have been swelling up for three weeks.',
+    topics: [['Site', 'Both legs, now up to the knees.'], ['Face', 'My eyes are puffy every morning. My family noticed first.'], ['Timing', 'Face worse in the morning, legs worse in the evening.'], ['Onset', 'Gradual over 3 weeks, getting worse.'], ['Press', 'Yes, my sock and my finger leave a mark.'], ['Urine', 'Very frothy, like soap. Normal colour. A bit less than usual.'], ['Weight', 'Gained 7 kg in 3 weeks.'], ['Breathing / chest pain', 'No, even lying flat.'], ['Leg pain / redness', 'No pain, not red.'], ['Flank pain', 'No.'], ['Liver', 'No jaundice. Tummy feels slightly full.'], ['Rash / ulcers / joints / hair', 'No.'], ['Sore throat / infection', 'A cold a month ago.'], ['PMH', 'Eczema as a child. No diabetes.'], ['Medicines', 'Diclofenac for football injuries, most days for 2 months. No allergies. No gym supplements.'], ['Family', 'No kidney disease. No clots.'], ['Social', 'University student, plays football, non-smoker. No recent travel.']],
+    neg: ['breathlessness', 'orthopnoea', 'calf pain', 'cola urine', 'jaundice', 'rash', 'joint pain', 'mouth ulcers', 'diabetes'],
+    ice: 'Thinks it is from eating salty food. Worried about missing his final exams.' },
+  check: [...OSCE.hxOpen(), H('both', 'Asks one leg or both, how high, and swelling elsewhere', 'site', 'Bilateral swelling with a puffy face points to the kidney.'), H('time', 'Asks timing, progression and pitting', 'course', 'Pattern and severity.'), H('froth', 'Asks frothy urine, colour and amount', 'kidney', 'Froth = proteinuria; cola colour = nephritic.', 1), H('face', 'Asks morning facial puffiness and weight gain', 'kidney', 'Typical of nephrotic syndrome.'), H('heart', 'Screens heart failure symptoms', 'heart', 'A major alternative cause.'), H('clot', 'Asks leg pain, chest pain and sudden breathlessness', 'vasc', 'Nephrotic patients clot easily: DVT, PE, renal vein thrombosis.', 1), H('liver', 'Screens liver disease', 'liver', 'Another cause of low albumin.'), H('sle', 'Asks rash, ulcers, joints and diabetes', 'endo', 'Secondary causes: lupus and diabetes.'), H('nsaid', 'Asks drugs, including NSAIDs', 'drugs', 'NSAIDs can cause nephrotic syndrome and AKI.', 1), ...OSCE.hxClose()],
+  model: 'Mr Rakan is a 24-year-old student with three weeks of progressive bilateral pitting leg swelling to the knees, morning periorbital puffiness, frothy urine and a 7 kg weight gain, with childhood eczema and two months of near-daily diclofenac. He has no cardiac, liver, nephritic or lupus features, and no symptoms of thrombosis. **Most likely nephrotic syndrome** — minimal change disease (atopy, NSAID use), membranous nephropathy or focal segmental glomerulosclerosis. Plan: urine dipstick and protein:creatinine ratio, albumin, U&E, lipids, HbA1c, ANA, complement, hepatitis B, C and HIV, anti-PLA2R, renal ultrasound, and urgent nephrology review for biopsy. Stop diclofenac; salt restriction, loop diuretic, and assess thrombosis risk.',
+  teach: 'Swollen legs + puffy eyes + frothy urine: dip the urine the same day.',
+  viva: [['Define nephrotic syndrome.', 'Proteinuria > 3.5 g/day, low serum albumin (< 30 g/L) and oedema; hyperlipidaemia is common.'], ['Why are these patients at risk of clots?', 'They lose anticoagulant proteins such as antithrombin in the urine, and the liver makes more clotting factors. The risk is highest when albumin is very low, especially in membranous nephropathy.']] });
+
+OSCE.mock({ id: 'm-rn-ede-2', st: 'rn-hx-edema', n223: 1, title: 'Case 2 · 47-year-old man · swollen leg', level: 2,
+  door: { setting: 'Emergency Department', who: 'Mr Bandar Al-Enezi, 47', task: 'He has leg swelling. Take a history and present your differential and plan.' },
+  dx: 'Proximal deep vein thrombosis after knee surgery, with symptoms suggesting pulmonary embolism', act: 'Uncomfortable, leg stretched out. Plays down the breathlessness; mentions it only if asked directly.',
+  pt: { open: 'My leg is swollen and sore, doctor.',
+    topics: [['Site', 'Only the right leg, from the foot up to the thigh.'], ['Onset', 'Started suddenly 2 days ago; bigger today.'], ['Pain', 'Tight, aching calf; worse when I walk.'], ['Colour / heat', 'A bit red and warm.'], ['Fever / wound', 'No fever. The surgical wounds are clean and dry.'], ['Breathing', '**Since this morning I get short of breath on the stairs.**'], ['Chest pain', 'A sharp pain on the right when I breathe in deeply.'], ['Coughing blood / fainting', 'No.'], ['Surgery', 'Right knee ligament reconstruction 2 weeks ago. Mostly in bed since.'], ['Injections', 'They gave me blood-thinner injections, but I stopped after 3 days.'], ['Previous clots', 'None.'], ['Family', 'My father had a leg clot at 50.'], ['Urine / face', 'Normal urine, no puffiness.'], ['Weight loss / cancer', 'No.'], ['PMH', 'High blood pressure.'], ['Medicines', 'Amlodipine 5 mg for 2 years; paracetamol. No allergies. No bleeding problems or stomach ulcers.'], ['Social', 'Office manager. Smokes 10 a day for 20 years.']],
+    neg: ['swelling of the other leg', 'fever', 'frothy urine', 'orthopnoea', 'jaundice', 'weight loss', 'haemoptysis', 'syncope', 'previous bleeding'],
+    ice: 'Thinks it is normal after the operation. Wants stronger painkillers and to go home.' },
+  check: [...OSCE.hxOpen(), H('one', 'Establishes swelling of one leg, and its extent', 'site', 'Unilateral swelling is DVT until excluded.', 1), H('onset', 'Asks onset, pain, redness and warmth', 'vasc', 'DVT versus cellulitis.'), H('pe', 'Asks breathlessness, chest pain, haemoptysis and syncope', 'vasc', 'Pulmonary embolism kills and he will not volunteer it.', 1), H('imm', 'Asks surgery, immobility and travel', 'vasc', 'The main provoking factors.'), H('hist', 'Asks previous and family clots, and cancer symptoms', 'vasc', 'Thrombophilia and occult malignancy.'), H('proph', 'Asks whether he took thromboprophylaxis', 'drugs', 'Missed doses raise the risk.'), H('bleed', 'Asks bleeding risk before anticoagulation', 'pmh', 'Needed before starting treatment.', 1), H('inf', 'Asks fever and wound problems', 'pmh', 'Cellulitis or surgical-site infection.'), H('sys', 'Briefly screens cardiac and renal causes', 'kidney', 'Keeps the differential complete.'), ...OSCE.hxClose([H('esc', 'States same-day assessment and that he should not go home', 'close', 'Suspected DVT with PE is an emergency.', 1)])],
+  model: 'Mr Bandar is a 47-year-old smoker with two days of sudden, painful, warm swelling of the whole right leg, two weeks after knee ligament reconstruction with bed rest and stopped thromboprophylaxis; his father had a DVT at 50. Today he has exertional breathlessness and right-sided pleuritic chest pain. There is no fever, wound infection or bleeding history. **Proximal right DVT with probable pulmonary embolism.** Differentials: cellulitis, surgical-site infection, ruptured Baker’s cyst, haematoma. Plan: observations, oxygen if hypoxic, ECG, Wells scores, bloods, start anticoagulation straight away if imaging is delayed, CT pulmonary angiogram, proximal leg ultrasound, and admit.',
+  teach: 'In a one-legged swelling, the next question is always about the chest. Amlodipine is a distractor here: it swells both legs.',
+  viva: [['Name features scored in the Wells DVT score.', 'Active cancer, immobilisation or plaster, bed rest or recent major surgery, tenderness along the veins, whole leg swollen, calf > 3 cm larger, pitting oedema, collateral veins and previous DVT (1 point each); another diagnosis at least as likely (−2). Two or more = DVT likely.'], ['Why might D-dimer not help here?', 'It is raised after recent surgery, and it should not be used to exclude DVT when the Wells score is already “likely”. Go straight to imaging.']] });
+
+OSCE.mock({ id: 'm-rn-avf-1', st: 'rn-ex-avf', n223: 1, title: 'Case 1 · 57-year-old man · dialysis access', level: 1,
+  door: { setting: 'Haemodialysis unit', who: 'Mr Adel Al-Shahrani, 57', task: 'Examine his dialysis access and present your findings.', extra: 'The examiner will provide findings.' },
+  dx: 'Functioning left radiocephalic arteriovenous fistula with no complications', act: 'Sitting comfortably with both arms on a pillow.',
+  find: [['General', 'Comfortable, not breathless. No pallor or swelling. BP on the right arm 138/82.'], ['Site', 'Healed 3 cm scar at the left wrist; uniformly dilated vein running up the forearm.'], ['Skin', 'Recent needle marks. No redness, discharge, ulcer or aneurysm.'], ['Arm and chest', 'No arm swelling, no dilated chest wall veins.'], ['Hands', 'Both pink, no wasting or ulcers. No pain or numbness on dialysis.'], ['Temperature / tenderness', 'Same temperature as the other arm; not tender.'], ['Pulse and thrill', 'Soft, easily compressed vein; continuous thrill, strongest at the wrist.'], ['Hand perfusion', 'Warm, capillary refill 1–2 seconds, pulses present, sensation and grip normal.'], ['Bruit', 'Low-pitched and continuous along the vein.'], ['Arm elevation', 'The vein collapses.'], ['Augmentation', 'Pulse becomes stronger and the thrill disappears.']],
+  check: [...OSCE.exOpen(), H('nobp', 'States no BP, blood tests or cannulas in the fistula arm', 'gen', 'Protects the patient’s lifeline.', 1), H('site', 'Identifies the site and type of fistula', 'insp', 'Scar and vein course name the fistula.'), H('skin', 'Inspects for infection, aneurysm, arm swelling and dilated veins', 'insp', 'The main visible complications.'), H('hand', 'Compares both hands for ischaemia', 'hand', 'Steal syndrome is often missed.', 1), H('temp', 'Asks about pain, then feels temperature and tenderness', 'palp', 'Infection or thrombophlebitis.'), H('thrill', 'Palpates lightly along the vein and describes the thrill', 'palp', 'A continuous thrill shows that it works.', 1), H('perf', 'Checks capillary refill, pulses and sensation', 'perf', 'Confirms perfusion of the hand.'), H('bruit', 'Auscultates with the bell and describes the bruit', 'ausc', 'Pitch and continuity detect stenosis.'), H('elev', 'Performs the arm elevation test', 'elev', 'Tests the outflow.'), H('aug', 'Performs the augmentation test', 'aug', 'Tests the inflow.'), ...OSCE.exClose()],
+  model: 'Mr Adel is comfortable with no signs of fluid overload. He has a healed scar at the left wrist with a uniformly dilated cephalic vein and recent needle marks. There is no redness, aneurysm, arm swelling or chest wall collaterals. The fistula is soft and non-tender with a continuous thrill and a low-pitched continuous bruit. It collapses on arm elevation and augments normally. Both hands are warm with normal refill, pulses and sensation. **This is a functioning left radiocephalic arteriovenous fistula with no evidence of stenosis, thrombosis, infection or steal.** To complete, I would examine the heart, JVP and lungs, and review his dialysis records.',
+  teach: 'Name it, say it is working, then list the complications you have excluded.',
+  viva: [['What is the “rule of 6s” for a mature fistula?', 'By about 6 weeks: flow > 600 mL/min, vein diameter > 6 mm, depth < 6 mm, with a needling length of about 6 cm.'], ['Name three sites for a fistula.', 'Radiocephalic (wrist), brachiocephalic (elbow), brachiobasilic with transposition (upper arm). Start distal, in the non-dominant arm where possible.']] });
+
+OSCE.mock({ id: 'm-rn-avf-2', st: 'rn-ex-avf', n223: 1, title: 'Case 2 · 66-year-old woman · dialysis access', level: 2,
+  door: { setting: 'Vascular access clinic', who: 'Mrs Wadha Al-Hajri, 66', task: 'The nurses are having trouble with her dialysis. Examine her dialysis access and present your findings.', extra: 'The examiner will provide findings.' },
+  dx: 'Right brachiocephalic fistula with outflow (venous) stenosis and steal syndrome', act: 'Holds her right hand inside her sleeve. If asked: the hand is cold and painful during dialysis, and the needle sites bleed for half an hour afterwards.',
+  find: [['General', 'Comfortable at rest. No raised JVP, no facial swelling. BP on the left arm 146/78.'], ['Site', 'Scar at the right elbow crease; large tortuous vein over the biceps.'], ['Skin', 'Needle marks; two small bulges with healthy skin over them. No redness or discharge.'], ['Arm and chest', 'Mild swelling of the upper arm. No chest wall veins.'], ['Hands', 'Right hand pale, with a small dry ulcer on the index fingertip. Left hand normal.'], ['Temperature / tenderness', 'Fistula not warm or tender. Right hand clearly colder than the left.'], ['Pulse and thrill', 'Firm, strongly pulsatile vein. Thrill felt in systole only, strongest in the mid upper arm.'], ['Hand perfusion', 'Right capillary refill 5 seconds, radial pulse weak, reduced fingertip sensation. **Brief compression of the fistula: the pulse strengthens and the hand turns pink.**'], ['Bruit', 'High-pitched, systolic only, loudest in the mid upper arm.'], ['Arm elevation', 'The vein stays distended up to the mid upper arm and collapses beyond it.'], ['Augmentation', 'Pulse becomes stronger: inflow is adequate.']],
+  check: [...OSCE.exOpen(), H('nobp', 'States no BP, blood tests or cannulas in the fistula arm', 'gen', 'Protects the patient’s lifeline.', 1), H('site', 'Identifies the site and type of fistula', 'insp', 'Scar and vein course name the fistula.'), H('aneu', 'Notes the aneurysms and checks the skin over them', 'insp', 'Thin or ulcerated skin means a risk of rupture.', 1), H('hand', 'Notes the pale hand and fingertip ulcer', 'hand', 'Tissue loss means severe steal.', 1), H('ask', 'Asks about hand pain on dialysis and prolonged bleeding', 'hand', 'Clues to steal and to outflow stenosis.'), H('puls', 'Recognises a pulsatile fistula with a systolic-only thrill', 'palp', 'High pressure behind an outflow stenosis.'), H('perf', 'Tests perfusion, including brief compression of the fistula', 'perf', 'Improvement on compression supports steal.'), H('bruit', 'Describes a high-pitched systolic bruit and where it is loudest', 'ausc', 'Localises the stenosis.'), H('elev', 'Arm elevation: the vein fails to collapse', 'elev', 'Confirms outflow stenosis.'), H('both', 'Presents both problems: outflow stenosis and steal', 'end', 'Treating the stenosis alone may worsen the steal.', 1), ...OSCE.exClose()],
+  model: 'Mrs Wadha has a right brachiocephalic fistula with two small aneurysms covered by healthy skin and mild upper-arm swelling. The fistula is firm and pulsatile with a systolic-only thrill and a high-pitched systolic bruit, loudest in the mid upper arm, and it fails to collapse on elevation up to that point. The inflow is adequate. Her right hand is pale and cold with a fingertip ulcer, capillary refill of 5 seconds, a weak radial pulse and reduced sensation, all improving on brief compression of the fistula. There is no infection. **This is a right brachiocephalic fistula with an outflow stenosis in the mid upper arm, and steal syndrome with tissue loss.** She needs urgent vascular access review, with duplex ultrasound and a plan that deals with both problems.',
+  teach: 'Two diagnoses in one arm. Examine the hand every time.',
+  viva: [['Why must steal be recognised before the stenosis is dilated?', 'Opening the outflow increases flow through the fistula, which can take even more blood away from the hand.'], ['Which dialysis-unit clues suggest an outflow stenosis?', 'High venous pressures, prolonged bleeding after needles are removed, falling clearance (Kt/V), arm swelling and difficult needling.']] });
+
+}
+</script>
+<script>/* k1q-renal223-qs.js */
+{
+/* Reema 223 update, P02 — mandatory investigation (ix) and management (mx) questions. */
+const L = (...x) => x.map(t => '• ' + t).join('\n');
+OSCE.qs('m-rn-vol-1', {
+  ix: { q: 'What investigations would you request for her AKI, and what do you expect?', a: L('**Today, urgently:** ECG and **potassium** (venous gas gives potassium, pH and lactate within minutes).', '**U&E and creatinine, compared with her old results** — stage the AKI (KDIGO); FBC, CRP, glucose, bicarbonate.', '**Urinalysis** before a catheter: bland in pre-renal AKI; blood and protein would suggest glomerulonephritis.', '**Bladder scan**; renal ultrasound within 24 hours if there is no clear cause, or sooner (within 6 hours) if an infected obstructed kidney is suspected.', 'Stool culture if severe, bloody or persistent; blood cultures if septic.', 'Expect: raised urea and creatinine, concentrated urine, low urinary sodium (unreliable on a diuretic).'), ref: 'KDIGO Clinical Practice Guideline for Acute Kidney Injury (2012); NICE NG148 Acute kidney injury' },
+  mx: { q: 'How would you manage her?', a: L('**ABCDE**; assess volume: pulse, lying and standing BP, capillary refill, mucosa, JVP, lung bases.', '**Stop** ibuprofen, lisinopril, hydrochlorothiazide and **metformin** (risk of lactic acidosis). Review every other drug dose.', '**IV balanced crystalloid or saline 500 mL over less than 15 minutes, then reassess** and repeat according to response; careful in heart failure.', 'Monitor urine output, observations and daily U&E; catheter only if needed for accurate monitoring or retention.', '**Hyperkalaemia with ECG changes:** IV calcium, insulin with glucose, salbutamol nebuliser.', 'Call nephrology/ICU for refractory hyperkalaemia, acidosis, pulmonary oedema or uraemic complications.', 'On recovery: **“sick-day” advice**, avoid NSAIDs, recheck kidney function before restarting tablets.'), ref: 'NICE NG148 Acute kidney injury; NICE CG174 Intravenous fluid therapy in adults; UK Kidney Association hyperkalaemia guideline' }
+});
+OSCE.qs('m-rn-vol-2', {
+  ix: { q: 'How would you investigate her polyuria?', a: L('**Confirm it:** 24-hour urine volume (> 3 L) or a bladder diary.', '**Exclude common causes:** glucose/HbA1c, U&E, **sodium, calcium**, potassium.', '**Lithium level** (12 hours after the dose), thyroid function, eGFR.', '**Paired serum and urine osmolality:** high or high-normal serum sodium with dilute urine (< 300 mOsm/kg) supports diabetes insipidus.', '**Copeptin or a supervised water deprivation test with desmopressin**, arranged by endocrinology. Nephrogenic: urine stays dilute after desmopressin.', 'MRI pituitary only if it is cranial. Never ask her to restrict water at home.'), ref: 'Society for Endocrinology guidance on diabetes insipidus (AVP deficiency/resistance); NICE CG185 Bipolar disorder (lithium monitoring)' },
+  mx: { q: 'How would you manage her?', a: L('**Free access to water at all times**; written plan for illness, fasting and hospital admission (including Ramadan advice).', '**Do not stop lithium suddenly.** Contact her psychiatrist: lowest effective dose, once-daily dosing, or a planned switch to another mood stabiliser.', '**Stop NSAIDs** — they raise the lithium level. Teach the toxicity signs: coarse tremor, vomiting, diarrhoea, unsteadiness, confusion.', 'Low-salt diet; **amiloride** under specialist guidance. Thiazides reduce urine volume but **raise lithium levels**, so only with close monitoring.', 'If hypernatraemic: hospital, careful water replacement (oral or IV 5% glucose), frequent sodium checks.', 'Restart regular monitoring: lithium level, U&E, calcium and thyroid function at least every 6 months.'), ref: 'NICE CG185 Bipolar disorder; Society for Endocrinology guidance on diabetes insipidus; British National Formulary (lithium)' }
+});
+OSCE.qs('m-rn-ede-1', {
+  ix: { q: 'What investigations would you request, and what confirms nephrotic syndrome?', a: L('**Urine dipstick, then protein:creatinine ratio** (nephrotic range about > 300–350 mg/mmol, or > 3.5 g/day), and microscopy.', '**Serum albumin** (< 30 g/L), lipids, U&E/eGFR, FBC, LFT, clotting.', '**Find the cause:** HbA1c, ANA and anti-dsDNA, complement C3/C4, **hepatitis B, hepatitis C, HIV**, syphilis serology, **anti-PLA2R antibody** (membranous).', 'Renal ultrasound (size, obstruction, renal vein).', '**Renal biopsy** in most adults, arranged by nephrology.', 'Doppler or CTPA if there is any symptom of thrombosis.'), ref: 'KDIGO Guideline for the Management of Glomerular Diseases (2021)' },
+  mx: { q: 'How would you manage him?', a: L('**Stop diclofenac.** Urgent nephrology referral; admit if severe oedema, AKI, infection or thrombosis.', '**Oedema:** salt restriction (< 2 g sodium/day), oral **loop diuretic**, daily weights; aim for about 0.5–1 kg loss per day.', '**Proteinuria and BP:** ACE inhibitor or ARB once stable and not volume-depleted.', '**Thrombosis:** individual risk assessment; consider prophylactic anticoagulation when albumin is very low (about < 20–25 g/L), especially in membranous nephropathy.', '**Specific treatment after biopsy:** high-dose prednisolone for minimal change disease; immunosuppression according to the cause.', 'Statin if persistent; pneumococcal and influenza vaccination; teach him to check his urine and weight, and to come back urgently with leg pain or breathlessness.'), ref: 'KDIGO Guideline for the Management of Glomerular Diseases (2021)' }
+});
+OSCE.qs('m-rn-ede-2', {
+  ix: { q: 'What investigations would you request now?', a: L('**Observations with oxygen saturation; ECG; chest X-ray.**', '**Wells score for PE and DVT** — both are likely here, so **do not use D-dimer**.', '**CT pulmonary angiogram immediately** (V/Q scan if severe renal impairment or contrast allergy).', '**Proximal leg vein ultrasound** for the DVT.', 'FBC, U&E, LFT, clotting before anticoagulation; troponin and echocardiogram if unstable or a large PE.', 'Do not delay treatment while waiting for results.'), ref: 'NICE NG158 Venous thromboembolic diseases; ESC Guidelines on acute pulmonary embolism (2019)' },
+  mx: { q: 'How would you manage him?', a: L('**ABCDE**, oxygen if hypoxic, analgesia (avoid NSAIDs with an anticoagulant), admit.', '**Start anticoagulation now if imaging cannot be done immediately**, after checking bleeding risk and discussing with the surgical team (2 weeks after knee surgery).', '**DOAC first-line: apixaban or rivaroxaban.** Use low-molecular-weight heparin if a DOAC is unsuitable.', '**Provoked clot: 3 months**, then review.', '**Haemodynamically unstable PE: systemic thrombolysis** — recent surgery is a relative contraindication, so involve seniors and the PE team; catheter or surgical options.', 'Early walking, stop smoking, warning signs of bleeding and PE, anticoagulant alert card, plan for future surgery.'), ref: 'NICE NG158 Venous thromboembolic diseases; ESC Guidelines on acute pulmonary embolism (2019)' }
+});
+OSCE.qs('m-rn-avf-1', {
+  ix: { q: 'How is a fistula monitored, and when would you request imaging?', a: L('**Examination at every dialysis session**: look, feel, listen.', '**Dialysis data:** clearance (Kt/V or URR), venous and arterial pressures, bleeding time after needling, difficult cannulation.', '**Duplex ultrasound** when examination or dialysis data are abnormal: flow rate, stenosis, thrombus, depth and diameter.', '**Fistulography** when treatment is planned, because angioplasty can be done at the same time.', 'Routine bloods for dialysis patients: haemoglobin, potassium, bicarbonate, calcium, phosphate, PTH.'), ref: 'KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update' },
+  mx: { q: 'What advice and care does he need to protect his fistula?', a: L('**Feel the thrill every day.** If it stops, or the fistula becomes painful, come to hospital **the same day**.', '**No BP, blood tests, or cannulas in that arm.** Carry an alert card or bracelet.', 'Avoid tight sleeves, watches, heavy lifting and sleeping on the arm.', 'Keep it clean; wash before needling; report redness, discharge or fever.', '**If it bleeds: press firmly with a finger or small pad, raise the arm, call for emergency help.**', 'Unit care: rotate needle sites or use the buttonhole technique; avoid low blood pressure on dialysis, which can clot the fistula.'), ref: 'KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update; UK Kidney Association vascular access guideline' }
+});
+OSCE.qs('m-rn-avf-2', {
+  ix: { q: 'What investigations would you request?', a: L('**Duplex ultrasound of the fistula:** site and severity of the stenosis, flow volume (high or low flow changes the plan), thrombus, aneurysm size.', '**Assess the hand:** digital pressures or finger photoplethysmography, **with and without compression of the fistula**; duplex may show reversed flow in the artery beyond the join.', '**Fistulography and arteriography**, including the inflow arteries from the subclavian down, before or during treatment.', 'Dialysis records: venous pressures, Kt/V, bleeding time.', 'Bloods: potassium, FBC, clotting, CRP; HbA1c. X-ray the finger if osteomyelitis is suspected.', 'Nerve conduction studies if carpal tunnel syndrome or neuropathy is possible.'), ref: 'KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update' },
+  mx: { q: 'How would you manage her?', a: L('**Urgent vascular access review** (ulcer = threatened hand), with a joint nephrology, surgery and radiology plan.', '**Outflow stenosis:** balloon angioplasty, with a stent graft or surgical revision in selected cases.', '**Steal:** treat any inflow arterial narrowing; then flow-limiting banding, revision using distal inflow (RUDI), or distal revascularisation with interval ligation (DRIL). **Ligate the fistula if the hand is threatened** and other options fail.', '**Treat both together** — opening the outflow alone can worsen the steal.', 'Meanwhile: keep the hand warm and protected, wound care, pain relief, treat infection, avoid low BP on dialysis.', 'Plan dialysis access: a temporary tunnelled line if the fistula is lost.'), ref: 'KDOQI Clinical Practice Guideline for Vascular Access: 2019 Update; European Society for Vascular Surgery vascular access guidelines (2018)' }
+});
+
+}
+</script>
+<script>/* k1w-renal223-walk.js */
+{
+/* Reema 223 update, P02 — inspection by area and verified technique videos for the AV fistula examination. Videos checked 20 Dec 2026. */
+const REF = 'Reema 223 Block 1+2 pp. 45–46; Talley & O’Connor’s Clinical Examination (9th ed.); Niyyar et al. 2022, review of AV access physical examination';
+const YC = 'YaleCourses', YV = 'OTHXK37scEM', WF = 'Atrium Health Wake Forest Baptist', WV = 'm1-C61AOY3Q', CK = '20 Dec 2026';
+OSCE.insp('rn-ex-avf', 'gen', { areas: [
+  { a: 'Surroundings', look: ['Dialysis machine, lines, oxygen, catheter', 'Fluid-restriction sign; walking aids or wheelchair'], say: 'There is no dialysis machine, oxygen or line at the bedside.' },
+  { a: 'Patient overall', look: ['Pain, breathlessness, drowsiness, hiccups', 'Pallor, bruising, scratch marks, bronze skin (iron overload)', 'Face and neck swelling (central vein stenosis)'], say: 'The patient is comfortable and alert, with no pallor, bruising or facial swelling.' },
+  { a: 'Other access', look: ['Tunnelled line or scars in the neck and chest', 'Failed fistula scars in **either** arm'], say: 'There are no lines, and no scars of previous access.' }
+], sum: 'The patient is comfortable and alert, not breathless or pale, with no facial swelling, dialysis line or scars of previous access.', ref: REF });
+OSCE.insp('rn-ex-avf', 'insp', { areas: [
+  { a: 'Scar and site', look: ['**Wrist** → radiocephalic', '**Elbow crease** → brachiocephalic', '**Long scar on the inner upper arm** → brachiobasilic (transposed)'], say: 'There is a healed scar at the left wrist, consistent with a radiocephalic fistula.' },
+  { a: 'The vein', look: ['Uniformly dilated, or focal bulges (**aneurysm**)', 'Collapsed or cord-like (**failed**)', 'Recent needle marks: it is being used'], say: 'The vein is uniformly dilated with recent needle marks, and no aneurysm.' },
+  { a: 'The skin', look: ['Redness, ulcer, discharge (**infection**)', '**Thin, shiny skin or a scab** over a bulge (risk of rupture)', 'Dark discolouration'], say: 'The skin is healthy, with no redness, ulcer or discharge.' },
+  { a: 'Arm, shoulder and chest', look: ['Arm swelling (**venous hypertension**)', 'Dilated veins over the shoulder and chest (**central vein stenosis**)'], say: 'There is no arm swelling, and there are no chest wall collaterals.' }
+], sum: 'There is a healed scar at the left wrist with a uniformly dilated, recently needled vein and healthy skin, with no aneurysm, signs of infection, arm swelling or chest wall collaterals.', ref: REF });
+OSCE.insp('rn-ex-avf', 'hand', { areas: [
+  { a: 'Colour', look: ['Pale or blue compared with the other hand'], say: 'Both hands are pink and equal in colour.' },
+  { a: 'Skin and nails', look: ['Fingertip ulcers, gangrene, dry skin'], say: 'There are no ulcers or gangrene.' },
+  { a: 'Muscles', look: ['Wasting of the thenar eminence or small muscles (ischaemia, carpal tunnel syndrome)'], say: 'There is no muscle wasting.' }
+], sum: 'Both hands are pink, with no ulcers, gangrene or muscle wasting, so there is no visible sign of steal.', ref: REF });
+OSCE.vids('rn-ex-avf', 'insp', [
+  { y: 'ySc65YwOPAo', l: 'Renal examination OSCE with a dialysis fistula — filmed by IAU medical students, batch 209', ch: 'احمد محمد', chk: CK, pt: 'Could you rest both arms on this pillow with your palms facing up?', ex: 'I’m comparing both arms, then looking at the scar, the vein and the skin, and following the vein up to the shoulder.', norm: 'A healed scar with a uniformly dilated vein and healthy skin; no aneurysm, redness or arm swelling.', ref: 'KFHU Renal Examination OSCE (Dialysis fistula), student video; ' + REF }
+]);
+OSCE.vids('rn-ex-avf', 'palp', [
+  { y: YV, l: 'Physical exam of an AV fistula (6½ minutes) — watch this one first', ch: YC, chk: CK, pt: 'I’m going to rest my fingers gently on the fistula. Is it sore anywhere?', ex: 'I’m feeling the pulse and the thrill at the join, then along the vein, using light pressure.', norm: 'The fistula is soft and compressible with a continuous thrill, strongest at the join.', meas: 'Describe the **pulse** (soft / firm / pulsatile) and the **thrill** (continuous / systolic only / absent), and **where** it changes.', ref: 'Yale Hemodialysis Access 101, video 3: Physical Exam of AVF' }
+]);
+OSCE.vids('rn-ex-avf', 'ausc', [
+  { y: WV, l: 'Physical examination of an AV fistula — demonstration by Dr Tushar Vachharajani', ch: WF, chk: CK, pt: 'I’m going to listen to the fistula now. It won’t hurt.', ex: 'I’m using the bell lightly over the join, then along the vein, listening for pitch and whether the bruit is continuous.', norm: 'There is a low-pitched bruit throughout systole and diastole.', ref: 'Physical Examination of Arteriovenous Fistula, Wake Forest School of Medicine' }
+]);
+OSCE.vids('rn-ex-avf', 'elev', [
+  { y: YV, l: 'Arm elevation, shown within the full fistula exam', ch: YC, chk: CK, pt: 'Please lift this arm up straight and hold it there for a moment.', ex: 'I’m watching whether the vein empties once the arm is above the heart.', norm: 'The fistula collapses on arm elevation, so there is no sign of outflow stenosis.', meas: 'If it stays full, say **how far up**: “distended to the mid upper arm, then collapses”.', ref: 'Yale Hemodialysis Access 101, video 3: Physical Exam of AVF' }
+]);
+OSCE.vids('rn-ex-avf', 'aug', [
+  { y: YV, l: 'Pulse augmentation, shown within the full fistula exam', ch: YC, chk: CK, pt: 'I’m going to press on the vein for a moment, then let go.', ex: 'I’m closing the outflow with one hand and feeling whether the pulse gets stronger under the other.', norm: 'The pulse augments and the thrill disappears, so the inflow is adequate.', ref: 'Yale Hemodialysis Access 101, video 3: Physical Exam of AVF' }
+]);
+
+}
+</script>
 <script>/* zz-finalize.js */
 {
 /* Runs last: attaches mandatory investigation/management questions to mocks. */
@@ -9741,7 +10349,7 @@ function addedHtml(st) {
   }
   for (const v of (st.vids || [])) {
     h += `<div class="addbox vbox"><div class="addlab">Added · verified video</div>
-    <div class="vt">${I.play} <b>${esc(v.l)}</b>${v.t ? ` <span class="chip">from ${mmss(v.t)}</span>` : ''}<div class="small muted">${esc(v.ch)} · YouTube · link checked 9 Dec 2026</div></div>
+    <div class="vt">${I.play} <b>${esc(v.l)}</b>${v.t ? ` <span class="chip">from ${mmss(v.t)}</span>` : ''}<div class="small muted">${esc(v.ch)} · YouTube · link checked ${esc(v.chk || '9 Dec 2026')}</div></div>
     <div class="vplayer"><button class="btn" data-act="vplay" data-y="${esc(v.y)}" data-t="${v.t || 0}">${I.play} Play here</button></div>
     <a class="vid" href="${esc(ytUrl(v))}" target="_blank" rel="noopener">Open video ↗</a>
     <div class="vsay">${v.pt ? `<div class="sayx"><span class="lab">To the patient</span><div>${fmt(v.pt)}</div></div>` : ''}${v.ex ? `<div class="sayx exr"><span class="lab">To the examiner</span><div>${fmt(v.ex)}</div></div>` : ''}${v.norm ? `<div class="sayx nrm"><span class="lab">Report if normal</span><div>${fmt(v.norm)}</div></div>` : ''}${v.meas ? `<div class="sayx msr"><span class="lab">How to report the measurement</span><div>${fmt(v.meas)}</div></div>` : ''}</div>

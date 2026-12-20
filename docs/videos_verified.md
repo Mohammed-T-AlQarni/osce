@@ -25,3 +25,8 @@ Hkqr3mg6IWQ GM Hip (no chapters fetched)
 sypBEG9F6uU GM Hand & wrist: insp 0:30, temp 0:54, pulses 1:09, bulk 1:22, sensation 1:31, MCP squeeze 1:56, hand joints 2:09, wrist 2:57, elbows 3:10, active 3:25, passive 3:45, motor 3:57, function 4:24, Tinel 4:50, Phalen 5:00
 5_txE56X2-8 GM Spine: gait 0:35, insp 0:56, palp 1:13, active 2:05, Schober 3:14, SLR 3:46, femoral stretch 4:12
 GTVnlhyUWxk GM Schober clip; JXQrhIaEN4E GM Rectal exam; xCVKkf17jXE GM Trendelenburg clip; MUcQ344kWRM GM axillary nodes clip; SOACjGGAeTY GM head&neck nodes clip; TL5dnlefRnc GM neck lump; NZocTa8RqR8 GM ankle & foot
+
+# Added 2026-12-20 (P02, oEmbed: title | channel | embeddable=yes). Use `chk: '20 Dec 2026'` on new videos so the site shows the right check date.
+OTHXK37scEM YaleCourses "Hemodialysis Access 101 03 - Physical Exam of AVF" (6:38, no chapters; Yale page lists thrill, bruit, pulsatility, augmentation, arm elevation, sequential occlusion)
+m1-C61AOY3Q Atrium Health Wake Forest Baptist "Physical Examination of Arteriovenous Fistula" (Dr Tushar Vachharajani; no chapters)
+ySc65YwOPAo احمد محمد "KFHU Renal Examination OSCE ( Dialysis fistula )" (student video by IAU batch 209; no chapters)

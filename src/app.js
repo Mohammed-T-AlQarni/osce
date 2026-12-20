@@ -312,7 +312,7 @@ function addedHtml(st) {
   }
   for (const v of (st.vids || [])) {
     h += `<div class="addbox vbox"><div class="addlab">Added · verified video</div>
-    <div class="vt">${I.play} <b>${esc(v.l)}</b>${v.t ? ` <span class="chip">from ${mmss(v.t)}</span>` : ''}<div class="small muted">${esc(v.ch)} · YouTube · link checked 9 Dec 2026</div></div>
+    <div class="vt">${I.play} <b>${esc(v.l)}</b>${v.t ? ` <span class="chip">from ${mmss(v.t)}</span>` : ''}<div class="small muted">${esc(v.ch)} · YouTube · link checked ${esc(v.chk || '9 Dec 2026')}</div></div>
     <div class="vplayer"><button class="btn" data-act="vplay" data-y="${esc(v.y)}" data-t="${v.t || 0}">${I.play} Play here</button></div>
     <a class="vid" href="${esc(ytUrl(v))}" target="_blank" rel="noopener">Open video ↗</a>
     <div class="vsay">${v.pt ? `<div class="sayx"><span class="lab">To the patient</span><div>${fmt(v.pt)}</div></div>` : ''}${v.ex ? `<div class="sayx exr"><span class="lab">To the examiner</span><div>${fmt(v.ex)}</div></div>` : ''}${v.norm ? `<div class="sayx nrm"><span class="lab">Report if normal</span><div>${fmt(v.norm)}</div></div>` : ''}${v.meas ? `<div class="sayx msr"><span class="lab">How to report the measurement</span><div>${fmt(v.meas)}</div></div>` : ''}</div>
