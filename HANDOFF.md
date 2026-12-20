@@ -313,7 +313,7 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 | P08 | IN PROGRESS (20 Dec, Claude #1, agent) | |
 | P09 | IN PROGRESS (20 Dec, Claude #1, agent) | |
 | P10 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P11 | IN PROGRESS (20 Dec, Claude #1, agent) | part A = all but GI (60-git.js) and ENT; part B (GI abdo special signs + GI history headings) still to do after P03 |
+| P11 | PARTIAL (20 Dec, Claude #1) | **Part A DONE**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. **Left (part B):** gi-ex-abdo surgical special signs (B12 p. 30, B34 pp. 35–39) and GI/ENT history headings in 60-git.js / a0-ent.js; full HPI wording comparison beyond cardio/resp/neuro. |
 
 > If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
 | P12 | TODO | |
