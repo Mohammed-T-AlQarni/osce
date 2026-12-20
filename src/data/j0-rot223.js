@@ -58,3 +58,23 @@ OSCE.arc({
   'Examiners mark the description first.': ['الممتحن يقيّم الوصف أولاً.'],
   'Safe prescribing.': ['وصف آمن للدواء.']
 });
+
+/* Openly licensed images (Wikimedia Commons), each viewed and checked on 20 Dec 2026 — see docs/images.md.
+   Keep alt text neutral: it is shown to the candidate before the diagnosis. */
+{ const W = 'https://commons.wikimedia.org/wiki/File:', T = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
+  const i = (src, alt, credit, license, file) => ({ src, alt, credit, license, link: W + file });
+  OSCE.img223 = {
+    psor: i(T + 'c/c8/An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg/960px-An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg', 'Photo of the forearm', 'MediaJet', 'CC BY-SA 3.0', 'An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg'),
+    ecz: i(T + '1/1a/Atopy2010.JPG/960px-Atopy2010.JPG', 'Photo of the elbow crease', 'James Heilman, MD', 'CC BY-SA 3.0', 'Atopy2010.JPG'),
+    mel: i(U + 'a/af/Melanoma%2C_red_and_brown_lesion_2.jpg', 'Close-up photo of the skin', 'Larry Meyer, National Cancer Institute', 'Public domain', 'Melanoma,_red_and_brown_lesion_2.jpg'),
+    cell: i(T + '6/64/Cellulitis_left_leg_%2844699141152%29.jpg/960px-Cellulitis_left_leg_%2844699141152%29.jpg', 'Photo of both lower legs', 'John Campbell', 'CC0', 'Cellulitis_left_leg_(44699141152).jpg'),
+    scald: i(U + 'e/e3/Soup_burn.jpg', 'Photo of the thigh (illustrates this injury; not the patient described)', 'Cjr80', 'CC BY-SA 3.0', 'Soup_burn.jpg'),
+    blister: i(T + '7/7d/Brandwond-graad2.JPG/960px-Brandwond-graad2.JPG', 'Photo of the forearm', 'ErikHmn', 'CC BY-SA 3.0', 'Brandwond-graad2.JPG'),
+    hv: i(U + 'a/a2/Verbrennung_Grad_2b.jpg', 'Photo of the feet', 'Stefan Reitzner (Xy01)', 'CC BY-SA 2.0 de', 'Verbrennung_Grad_2b.jpg'),
+    full: i(U + 'b/b7/Yakedo1.jpg', 'Full-thickness burn: dark leathery centre, red margin', 'Tokino', 'Public domain', 'Yakedo1.jpg'),
+    nines: i(U + '4/40/Rule_of_nines_burn_assessment.png', 'Adult rule of nines', 'Mfeily3913', 'CC0', 'Rule_of_nines_burn_assessment.png'),
+    lund: i(U + '1/1c/Lund-Browder_chart-burn_injury_area.PNG', 'Lund–Browder chart for children', 'U.S. Department of Health and Human Services', 'Public domain', 'Lund-Browder_chart-burn_injury_area.PNG'),
+    depth: i(U + 'b/b9/513_Degree_of_burns.jpg', 'Burn depth and the layers of the skin', 'OpenStax College', 'CC BY 3.0', '513_Degree_of_burns.jpg'),
+    aom: i(T + '3/39/Otitis_media_incipient.jpg/960px-Otitis_media_incipient.jpg', 'Otoscopy photo of the eardrum', 'B. Welleschik', 'CC BY-SA 3.0', 'Otitis_media_incipient.jpg'),
+    tons: i(T + '9/95/Tonsillitis.jpg/960px-Tonsillitis.jpg', 'Photo of the throat', 'Michaelbladon', 'Public domain', 'Tonsillitis.jpg')
+  }; }
