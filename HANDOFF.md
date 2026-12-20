@@ -1,0 +1,399 @@
+# HANDOFF — IAU 4th-year OSCE site: "Reema 223" big update
+
+**For any Claude picking this up:** the user will say **“run next prompt”**. Do this:
+
+1. `git pull --rebase` in this repo (clone `Mohammed-T-AlQarni/osce` if needed).
+2. Open **§7 Progress**, take the **first row whose status is `TODO`**.
+3. Change it to `IN PROGRESS (<date>, <your session>)`, commit and push **before** working, so two sessions never take the same prompt.
+4. Do the prompt exactly as written in **§6**, following the rules in §3–§5.
+5. Test (§4), build, then commit and push. Mark the row `DONE`, with one line of notes on what changed, anything skipped, and the commit hash.
+6. Tell the user in 2–3 lines what you did and what the next prompt is. Do only **one** prompt per “run next prompt”, unless the user asks for more.
+
+If you hit the usage limit mid-prompt: commit whatever builds and passes tests, set the row to `PARTIAL — <what is left>`, and push. The next session finishes that row first.
+
+The user’s standing rules:
+- Never expose or change the user’s accounts.
+- Stop when the usage limit is reached; don’t continue on paid extra usage.
+- The site has no AI and no backend. Progress stays on each device.
+
+---
+
+## 1. What this project is
+
+A static, iPad-first OSCE study site for IAU 4th-year medical students (MED224/225).
+- Live at <https://mohammed-t-alqarni.github.io/osce/>, served by GitHub Pages from `main` at the root.
+- The built `index.html` is one self-contained file. It is generated, so never edit it by hand.
+
+**Features:**
+- Rotations → stations, each a history (`hx`) or examination/skill (`ex`) station.
+- Each station has three modes:
+  - **Learn**: Walkthrough and Rapid checklist.
+  - **Rehearse**: cue cards.
+  - **Mock OSCE**: Study with Partner, or Solo.
+- Mock cases are fictional patients with:
+  - a door instruction;
+  - patient lines (`pt`) or examiner findings (`find`);
+  - a scoring checklist;
+  - a model presentation;
+  - a viva;
+  - 2 **mandatory examiner questions** (`ix` investigations and `mx` management), each with a referenced answer.
+- **English / العربية toggle** in Study with Partner, covering the whole tab in right-to-left layout:
+  - Saudi dialect for the patient's lines;
+  - medical Arabic for the examiner's material;
+  - all 98 existing cases are translated.
+- Walkthrough extras, labelled **“Added · with reference”** / **“Added · verified video”**:
+  - inspection-by-area blocks;
+  - technique videos with “▶ Play here” (youtube-nocookie iframe) and “Open video ↗”;
+  - say-lines under each video.
+- Profiles, backup/restore, and an update prompt when a new build is published.
+
+**Original sources:**
+- *4th year OSCE summary – MED 220* (the large PDF; `src` fields say “PDF pp. …”).
+- Nicholas’s Drive folder.
+
+**New source, the reason for this update:** Reema Marzouq Altaleb’s checklists, in two files:
+- `OSCE_BLOCK_12_Checklists_By_Reema.pdf` (94 pp.)
+- `OSCE_BLOCK_34_Checklists_By_Reema.pdf` (82 pp.)
+
+The user calls these **“223”**. They are not in this repo because the repo is public and they are someone else’s notes. If you need them and they are not in `/mnt/user-data/uploads/`, **ask the user to attach both files**. Extract them with `pdftotext -layout`.
+
+## 2. The update (decided with the user, 20 Dec 2026)
+
+The 223 files cover **68 checklist topics**: **49 already on the site (72%)**, **3 partly covered (4%)**, **16 new (24%)**. The page map is in §8.
+
+Do the following:
+- **Add every new topic** as a full station, mark the 3 partial ones as upgraded, and merge the small additions into existing checklists.
+- **Everything that comes from 223 is marked in cyan:**
+  - a cyan chip “NEW · Reema 223”;
+  - a cyan left border on new steps and checklist items;
+  - a short cyan legend saying “Cyan = new from Reema’s 223 checklists”.
+- **Keep the 17 stations that are not in 223** (ophthalmology, MMSE, chest tube, NGT, GU imaging, speech, venous exam, diarrhoea, constipation, dysphagia, polyuria, fatigue, neck lump, diabetic foot, pulse, JVP, breath sounds). They came from the older 220 summary; leave them as they are.
+- **Same quality as before.** Each new station needs:
+  - the full Learn content;
+  - mock cases (≈2 per history station, 1–2 per exam/skill station);
+  - mandatory `ix`/`mx` questions with real public guideline references;
+  - Arabic for every new mock;
+  - for exam/skill stations: inspection-by-area blocks and **verified** videos with say-lines;
+  - photos where useful (burns, skin lesions, ENT images).
+
+  Photos must be openly licensed: Wikimedia Commons, with author, licence and link shown under the image. Never use copyrighted textbook or atlas images. Videos must pass the YouTube oEmbed check (§5).
+
+## 3. Repo layout and how the build works
+
+```
+index.html            ← BUILT site (served). Do not edit by hand.
+src/index.template.html, src/app.css, src/app.js   ← engine (vanilla JS, no framework)
+src/data/*.js         ← all content; loaded in ALPHABETICAL order, each wrapped in { } (own scope)
+src/data/00-registry.js  ← window.OSCE registry + helpers (station, mock, qs, insp, vids, ar, arc, finalize…)
+src/data/zz-finalize.js  ← must stay LAST (merges qs/insp/vids into stations & mocks)
+tools/build.py        ← python3 tools/build.py  → writes ./index.html
+tools/validate.js     ← schema/consistency check (node tools/validate.js)
+tools/archeck.js      ← Arabic completeness per mock (node tools/archeck.js)
+tools/ardump.js       ← dump a rotation’s translatable text: node tools/ardump.js m-rn-
+tools/e2e.py, smoke.py, artest.py, arsweep.py, vidtest.py, darkshot.py, walk.py ← Playwright tests (screenshots → .shots/)
+HANDOFF.md            ← this file
+```
+
+**Load order:** content files must sort **before** `zz-finalize.js`. Use the prefixes in §6; each prompt names its files.
+
+**IDs are permanent.** Saved progress refers to station, step, mock and checklist ids. Never rename or delete an id; add new ones instead. When you change an existing item, keep its id.
+
+**Engine helpers (in `00-registry.js`):**
+- `OSCE.rot({id,name,blurb,focus?})`
+- `OSCE.station({...})`, `OSCE.mock({...})`, `OSCE.source([...])`
+- `OSCE.prep(sys,pos,expose,extra)` — the WIPPPPER opening step for exams.
+- `OSCE.exOpen()/exClose()` and `OSCE.hxOpen()/hxClose(extra)` — the standard checklist items.
+- `OSCE.qs(mockId,{ix:{q,a,ref}, mx:{q,a,ref}})` — mandatory questions. `{from:n}` promotes viva item n.
+- `OSCE.insp(stationId, stepId, {areas:[{a, look:[…], say}], sum, ref})` — inspection by area.
+- `OSCE.vids(stationId, stepId, [{y, t?, l, ch, pt, ex, norm, meas?, ref}])`:
+  - `y` = YouTube id; `t` = start second; `l` = label; `ch` = channel;
+  - `pt` = what to say to the patient; `ex` = what to tell the examiner; `norm` = how to report a normal finding; `meas` = how to report a measurement.
+- `OSCE.ar(mockId,{title,door,dx,act,pt:{open,vol,topics,neg,ice},find,ck:{id:[t,why]},model,teach,qs:{ix:[q,a],mx:[q,a]},viva})` — the Arabic overlay:
+  - arrays line up with the English by index;
+  - `ck` text is optional when the English text is in `OSCE.arc` (shared strings, `g0-ar-common.js`).
+
+**Copy these files as format examples:**
+- **History station:** `src/data/40-renal.js` (`rn-hx-incont`):
+  - fields `id rot kind:'hx' title sub keys src time door intro terms sim steps ddx short worked present viva omit`;
+  - each step is `{id,t,k,cue?,q:[{en,ar,why,p:1?}]}`;
+  - the first step id is `open`; it must contain `ice` and `close` steps.
+- **Exam station:** `40-renal.js` (`rn-ex-renal`):
+  - fields `equip position steps present:{normal,...}`;
+  - each step is `{id,ph,t,k,do,say,look,normal,abn,err,stop,vid}`;
+  - the first step is `OSCE.prep(...)`; the last step id is `end`.
+- **Mocks:** `src/data/49-renal-mocks.js`:
+  - the `H(id,t,step,why,safety)` checklist helper;
+  - history mocks use `pt`; exam mocks use `find: [[label, finding]]`;
+  - `level` is 1 or 2.
+- **Mandatory questions:** `src/data/e1-qs-resp-renal.js`.
+- **Walkthrough extras:** `src/data/f1-walk-resp-renal-gi.js`.
+- **Arabic:** `src/data/h3-ar-rn-a.js`.
+
+**References style:**
+- Name real public guidelines or texts, e.g. NICE CKS / NG ids that you are sure of, ESC 2023/2024, KDIGO, BTS, ATLS, ACS, Talley & O’Connor, Macleod, Geeky Medics guides, WHO, Saudi MOH where real.
+- If unsure an id exists, cite the guideline by name, not number.
+- Never invent a DOI or document number.
+
+## 4. Testing and deploying (every prompt)
+
+```
+python3 tools/build.py
+node tools/validate.js          # last line must say: mandatory Qs: missing 0 | unknown ids none
+node tools/archeck.js           # translated N / N issues 0
+python3 tools/e2e.py | grep -c ^PASS     # 31 (or more), no FAIL
+python3 tools/artest.py | grep -c PASS   # 15
+python3 tools/smoke.py | tail -3          # page errors [] (“short” notes are fine)
+python3 tools/arsweep.py                  # bad [] 0, errors []
+git add -A && git commit -m "<prompt id>: <summary>" && git push
+```
+
+- **Playwright:** `pip install playwright` if missing. The tools use `/usr/bin/google-chrome` when present (env `CHROME` overrides), otherwise Playwright’s own Chromium (`python3 -m playwright install chromium`).
+- **Dark mode:** the iPad runs dark mode. **Never hard-code light colours.** Use the theme variables in `app.css` (`--paper --soft --ink --muted --line --pink --blue --okbg --warnbg --badbg --navy --rose`, plus `--cyan`/`--cyanbg`, added in P01). Check dark mode with `python3 tools/darkshot.py` and look at the screenshots in `.shots/`.
+- **Commits:** end each commit message with the attribution lines your harness requires.
+- **Deploy:** pushing to `main` is the deploy. Pages takes about a minute. Users get an “update available” prompt.
+
+## 5. Content rules
+
+- **Patients are fictional**, with Saudi names and settings. Clinically correct and exam-focused.
+- **New stations carry `n223: 1`**; new steps or checklist items added to existing stations carry `n223: 1` on that step or item. That is all the cyan marker needs. Put `src: ['Reema 223 Block 1+2 p. N (…)']` on new stations.
+- **Mandatory questions:** every new mock gets `OSCE.qs` with an `ix` and an `mx`, each with a `ref`.
+- **Arabic:** every new mock gets `OSCE.ar` with the full overlay. Patient lines in natural Saudi dialect; examiner and checklist text in clear medical Arabic; drug and test names may stay in English inside the Arabic.
+- **History stations:** `q.ar` is Saudi-dialect Arabic for each question (it shows in Learn with the عربي toggle).
+- **Videos:** before using a YouTube id, WebFetch `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json` and check that the title and channel match and the response has an `<iframe>`. Take start times from the video’s chapter list (WebFetch the watch page). Record every id you checked in `docs/videos_verified.md`.
+- **Photos:** Wikimedia Commons only, with licence CC0, CC-BY or CC-BY-SA.
+  - Check the file page and record it in `docs/images.md` (file URL, author, licence).
+  - Images use the `img` field added in P01, which renders the credit line under the image.
+  - No identifiable faces; no graphic images beyond what a medical exam shows.
+
+## 6. Prompts (do one per “run next prompt”)
+
+### P00 — Repo setup and this handoff (DONE by Claude #1)
+Moved `src/` and `tools/` into the repo; `tools/*` use repo-relative paths; wrote HANDOFF.md and docs/.
+
+### P01 — Engine: cyan “Reema 223” marker, image support, new rotations
+Files: `src/app.js`, `src/app.css`, `src/data/00-registry.js`, new `src/data/j0-rot223.js`.
+- **CSS:** add `--cyan: light-dark(#0b7f93,#5fd8ec); --cyanbg: light-dark(#dff7fb,#0f3940)` to `:root`. Add `.chip.cyan`, plus `.n223` (a cyan left border on steps and checklist rows).
+- **Rendering:**
+  - Wherever a station or mock is listed or opened (rotation lists, the station header, the mock picker, the mock setup screen) and it has `n223`, show the chip **“NEW · Reema 223”**.
+  - Steps, history questions and checklist items with `n223` get the `n223` class.
+  - The home screen gets one cyan legend line: “Cyan = new from Reema’s 223 checklists (Dec 2026)”.
+  - In Arabic mode the chip reads «جديد · ملخص ريما 223».
+- **Images:** support `img: [{src, alt, credit, license, link}]` on station steps, on mocks and on `find` rows (a third element in the row). Render a figure with lazy loading, `max-width:100%`, and the credit line “Image: <credit> · <license> · Wikimedia Commons”. In mocks:
+  - show the images to the candidate at the **door** and **solo** phases (image-description stations);
+  - show them in the partner brief.
+- **New rotations** in `j0-rot223.js`:
+  - `derm` Dermatology; `anaes` Anaesthesia; `plastic` Plastic Surgery; `breast` Breast Surgery;
+  - each with `n223: 1`, a blurb citing the Reema 223 pages, and source-inventory entries (`OSCE.source`) for all 19 new and partial topics with their planned station ids from P02–P10. Pending ones then show as “Pending” in the curriculum view automatically.
+- **Test:** e2e, artest, darkshot (check the chip and borders in **dark** mode). Build, commit, push.
+
+### P02 — Nephrology: urine-volume history, lower-limb oedema history, AV fistula exam
+Files: `src/data/k1-renal223.js` (stations), `k1m-renal223-mocks.js`, `k1q-renal223-qs.js`, `k1w-renal223-walk.js`, `k1a-renal223-ar.js`.
+- `rn-hx-volume` **Change in urine volume** (oliguria/anuria/polyuria). Reema B12 pp. 34–35, including the risk-factor table.
+  - Mocks: (1) AKI, prerenal from gastroenteritis + NSAID + ACE inhibitor; (2) polyuria from hypercalcaemia or diabetes insipidus (lithium).
+- `rn-hx-edema` **Lower-limb oedema**. pp. 41–42.
+  - Mocks: (1) nephrotic syndrome in a young adult; (2) amlodipine or heart-failure oedema, or unilateral DVT.
+- `rn-ex-avf` **Arteriovenous fistula examination**. pp. 45–46: look/feel/listen, thrill, bruit, arm elevation test, augmentation, steal signs, indications.
+  - Mocks: (1) working radiocephalic fistula; (2) thrombosed or stenosed fistula with steal.
+- Each mock gets `qs`, Arabic, and verified videos/insp for the AVF steps. Mark all with `n223: 1`. Run the §4 tests; build; commit; push.
+
+### P03 — Urology: pain history, urology exam, male genitalia exam
+Files: `k2-uro223*.js` (same pattern as P02).
+- `rn-hx-uropain` **Urological pain history** (renal, ureteric, bladder, testicular). B12 pp. 51–52.
+  - Mocks: (1) ureteric colic; (2) testicular torsion vs epididymo-orchitis.
+- `rn-ex-uro` **Urology examination**. pp. 53–54.
+- `rn-ex-genital` **Male genitalia examination**. p. 55: chaperone, inspect, palpate testes/epididymis/cord, transillumination, hernia orifices.
+  - Mocks: hydrocele; varicocele or testicular tumour.
+- DRE already exists as `gi-ex-dre`. Compare it with Reema p. 56 and add anything missing as `n223` steps; keep its ids.
+
+### P04 — Dermatology: history and skin examination
+Files: `k3-derm223*.js`. Rotation `derm`.
+- `dm-hx-skin` **Dermatology history**. B12 p. 87: onset and evolution, itch, triggers, systemic symptoms, drugs, atopy, family, occupation, sun exposure.
+- `dm-ex-skin` **Dermatology examination**. pp. 88–89:
+  - general and systemic inspection (nails, hair, mucosa);
+  - local description: site, distribution, type of primary lesion, colour, shape, border, arrangement, secondary changes, surface;
+  - palpation;
+  - completion.
+- Mocks with **Wikimedia Commons photos**, 4 total: psoriasis; atopic eczema; melanoma (ABCDE); cellulitis or impetigo.
+
+### P05 — Anaesthesia: airway management (skill)
+Files: `k4-anaes223*.js`. Rotation `anaes`. Use `kind: 'ex'` with `sub` “Skill station”.
+- `an-sk-airway`. B12 pp. 91–94: assessment (LEMON/Mallampati), head tilt–chin lift and jaw thrust, OPA and NPA sizing/insertion/contraindications, bag-mask ventilation (C-E grip, two-person), supraglottic airway (i-gel/LMA), when to intubate.
+- Verified videos for the manoeuvres.
+- Mocks: (1) unconscious patient after a seizure, airway opening + OPA; (2) bag-mask ventilation then SGA.
+- References: Resuscitation Council UK / ERC, ATLS, Difficult Airway Society.
+
+### P06 — ENT history
+Files: `k5-ent223*.js`. Rotation `ent`. Update the `ent` blurb: 223 adds an ENT history, and the exam format is “describe the image → history → examination → diagnosis → management” from the tutorial cases (B34 p. 22).
+- `et-hx-ent` **ENT history** (ear, nose, throat symptoms). B34 p. 23.
+- Mocks, 3, image-based where an open image exists: acute otitis media / otitis media with effusion; epistaxis; chronic rhinosinusitis or a neck mass.
+
+### P07 — Plastic surgery: burns, plastic history, hand exam (plastics)
+Files: `k6-plastic223*.js`. Rotation `plastic`.
+- `pl-sk-burns` **Burns** (image station). B34 pp. 40–41. Burns are **very important**. Cover the 11 practice questions:
+  1. describe;
+  2. degree/depth;
+  3. evidence for the depth;
+  4. %TBSA (rule of nines, palm 1%, Lund–Browder for children);
+  5. admit?;
+  6. IV fluids?;
+  7. when (Parkland 4 mL × kg × %TBSA, half in 8 h from the time of the burn; ≥15% adult / ≥10% child);
+  8. circumferential?;
+  9. escharotomy?;
+  10. dressing;
+  11. 2nd vs 3rd degree.
+
+  Add 3 image mocks: a scald in a child; a flame burn with inhalation; a circumferential full-thickness limb burn.
+- `pl-hx-general` **Plastic surgery history**. pp. 42–43.
+- `pl-ex-hand` **Plastic hand examination**. pp. 44–45: tendons (FDP/FDS isolation tests), nerve injuries (median/ulnar/radial), Allen’s test.
+  - Mocks: flexor tendon injury; median nerve laceration.
+- References: ATLS, British Burn Association / NICE CKS burns and scalds, ABA.
+
+### P08 — Breast: lump history and breast examination
+Files: `k7-breast223*.js`. Rotation `breast`.
+- `br-hx-lump`. B34 pp. 47–48.
+  - Mocks: (1) fibroadenoma, young woman; (2) breast cancer, older woman with risk factors.
+- `br-ex-breast`. pp. 50–51: inspection in 4 positions, systematic palpation, nipple, axillary 5 groups, supraclavicular.
+  - Mocks: (1) carcinoma signs; (2) benign lump.
+- Triple assessment in the `ix` answers. References: NICE NG101, NICE referral (NG12).
+
+### P09 — Haematology: sickle cell disease presenting with pain
+Files: `k8-scd223*.js`. Rotation `hemonc`.
+- `ho-hx-scd`. B34 pp. 69–70: analyse the pain, then the SCD-focused history (crises, transfusions, hydroxyurea, priapism, ACS, stroke, splenic sequestration, infections, vaccines, HbF).
+- Mocks: (1) vaso-occlusive crisis; (2) acute chest syndrome red flags.
+- Saudi context: SCD is common in the Eastern Province.
+- References: NICE CG143, BSH guidelines.
+
+### P10 — Upgrades of partly covered topics
+Files: `k9-partial223*.js`.
+- `mk-hx-ortho` **Orthopaedic pain history**. B12 p. 58: hand dominance, ADL, trauma mechanism, red flags.
+  - Mocks: (1) scaphoid injury after a fall; (2) knee locking (meniscus).
+- `mk-hx-backinf` **Back pain — rheumatology (inflammatory)**. B12 pp. 81–82.
+  - Mock: ankylosing spondylitis (alternating buttock pain, morning stiffness > 30 min, uveitis).
+- `nr-ex-gait` **Gait examination**. B34 pp. 20–21: hemiplegic, parkinsonian, ataxic, sensory, steppage, waddling, antalgic, Trendelenburg.
+  - Mock 1. Verified videos.
+
+### P11 — Small additions to existing stations (cyan)
+Compare each of the 49 covered topics against Reema’s wording (§8 lists the pages). Add missing steps or checklist items **with `n223: 1`**, keeping existing ids. At minimum:
+- `nr-ex-cn`: Ishihara colour vision (B34 p. 12) and the Bell’s palsy (LMN) notes (p. 13).
+- `nr-ex-ul`/`nr-ex-ll`: Spurling test and other special tests (B34 p. 19).
+- `gi-ex-abdo`: the “other special signs for surgery” (B12 p. 30, B34 pp. 35–39), e.g. Murphy’s sign, Rovsing, psoas/obturator, Murphy kidney punch, cough test, hernia orifices.
+- `vs-ex-arterial`: ABI method (B12 p. 32).
+- `cv-ex-cvs`: B12 pp. 9–12 (percussion of the cardiac border, JVP note).
+- `en-ex-dm`: monofilament placement and oedema grade (B34 p. 61).
+- `en-ex-thyroid`: B34 pp. 55–57.
+- `ho-ex-lump`: the 8S + B / 8S + 2T + 2C + 2F lump description (B34 pp. 66–67).
+- Each history station’s past, family, drug, social and ROS headings as Reema lists them.
+
+Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`, or `OSCE.arc` if it is shared).
+
+### P12 — Gap pass: videos, inspection blocks, Arabic, mandatory questions
+- Every new exam/skill station should have insp blocks and verified videos on its key steps.
+- Every new mock should have `qs` and full Arabic (`node tools/archeck.js` → issues 0).
+- Run `arsweep.py` and fix anything flagged.
+
+### P13 — Final QA and release notes
+- Run all of §4, plus `darkshot.py` and a manual look at 3 new stations in dark mode.
+- Update `src/README.md` and the home-page “What’s new” line (if any).
+- Update the counts in §7, push, and tell the user the totals.
+
+## 7. Progress
+
+| Prompt | Status | Notes |
+|---|---|---|
+| P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
+| P01 | TODO | |
+| P02 | TODO | |
+| P03 | TODO | |
+| P04 | TODO | |
+| P05 | TODO | |
+| P06 | TODO | |
+| P07 | TODO | |
+| P08 | TODO | |
+| P09 | TODO | |
+| P10 | TODO | |
+| P11 | TODO | |
+| P12 | TODO | |
+| P13 | TODO | |
+
+Counts before the update: 66 stations, 98 mocks, all 98 in Arabic.
+
+## 8. Reema 223 page map (what is new vs already covered)
+
+**Block 1+2** (94 pp.):
+
+| Topic | Pages | Status |
+|---|---|---|
+| Chest pain | 3–4 | have |
+| Palpitation | 5–6 | have |
+| Syncope | 7–8 | have |
+| Cardiology exam | 9–12 | have (+details) |
+| Cough & sputum | 14–15 | have |
+| Haemoptysis | 16–17 | have |
+| Dyspnoea | 18–19 | have |
+| Pulmonology exam | 20–22 | have |
+| IM/GS abdominal pain | 25–26 | have |
+| Abdominal exam | 27–30 | have (+surgical signs) |
+| Lower-limb (vascular) exam | 31–32 | have (+ABI) |
+| Change in urine volume | 34–35 | **NEW → P02** |
+| Haematuria | 36–38 | have |
+| Dysuria | 39–40 | have |
+| Lower-limb oedema | 41–42 | **NEW → P02** |
+| Renal exam | 43–44 | have |
+| AV fistula exam | 45–46 | **NEW → P02** |
+| Urinary incontinence | 48–50 | have |
+| Urology pain | 51–52 | **NEW → P03** |
+| Urology exam | 53–54 | **NEW → P03** |
+| Male genitalia exam | 55 | **NEW → P03** |
+| Digital anorectal exam | 56 | have |
+| Orthopaedic pain history | 58 | partial → P10 |
+| Shoulder | 59–61 | have |
+| Elbow | 62–63 | have |
+| Wrist | 64–65 | have |
+| Spine | 66–67 | have |
+| Hip | 68–69 | have |
+| Knee | 70–72 | have |
+| Foot & ankle | 73–74 | have |
+| Monoarthritis | 76–77 | have |
+| Polyarthritis | 78–80 | have |
+| Back pain (rheum) | 81–82 | partial → P10 |
+| Hand exam | 83–85 | have |
+| Derm history | 87 | **NEW → P04** |
+| Derm exam | 88–89 | **NEW → P04** |
+| Airway management | 91–94 | **NEW → P05** |
+
+**Block 3+4** (82 pp.):
+
+| Topic | Pages | Status |
+|---|---|---|
+| Weakness | 3–4 | have |
+| Headache | 5–6 | have |
+| Seizure | 7–8 | have |
+| Neurosurgery back pain | 9 | have |
+| Cranial nerves | 11–13 | have (+Ishihara, Bell’s) |
+| Upper-limb neuro | 14–16 | have |
+| Lower-limb neuro | 17–19 | have (+Spurling) |
+| Gait exam | 20–21 | partial → P10 |
+| ENT note | 22 | → P06 |
+| ENT history | 23 | **NEW → P06** |
+| ENT exam | 24–26 | have |
+| ID fever | 28–29 | have |
+| GIT abdominal pain | 31–32 | have |
+| GI bleeding | 33–34 | have |
+| GIT exam | 35–39 | have |
+| Burns | 40–41 | **NEW → P07** |
+| Plastic history | 42–43 | **NEW → P07** |
+| Plastic hand exam | 44–45 | **NEW → P07** |
+| Breast lump history | 47–48 | **NEW → P08** |
+| Breast exam | 50–51 | **NEW → P08** |
+| Thyroid swelling history | 53–54 | have |
+| Thyroid exam | 55–57 | have |
+| DM follow-up history | 58–59 | have |
+| DM exam | 60–61 | have |
+| Oncology lump history | 63–64 | have |
+| Oncology exam | 65–67 | have |
+| SCD pain | 69–70 | **NEW → P09** |
+| Easy bruising | 71–72 | have |
+| Haematology exam | 73–75 | have |
+| Vascular ulcer history | 77–78 | have |
+| Vascular pain history | 79–80 | have |
+| Vascular exam | 81–82 | have |

@@ -1,5 +1,6 @@
 # IAU OSCE study site
+Live: https://mohammed-t-alqarni.github.io/osce/
 
-Open the site: https://mohammed-t-alqarni.github.io/osce/
-
-Static study site (single index.html). Progress is stored only in each visitor's own browser.
+- `index.html` — the built site (do not edit by hand; run `python3 tools/build.py`)
+- `src/` — engine and content; `tools/` — build and tests
+- **Continuing the work?** Read [HANDOFF.md](HANDOFF.md) — say “run next prompt”.
