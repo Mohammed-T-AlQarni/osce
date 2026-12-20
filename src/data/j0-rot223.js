@@ -28,3 +28,33 @@ OSCE.source([
   { rot: 'breast', topic: 'Breast examination', where: R34 + ' pp. 50–51', st: 'br-ex-breast', n223: 1 },
   { rot: 'hemonc', topic: 'Sickle cell disease presenting with pain', where: R34 + ' pp. 69–70', st: 'ho-hx-scd', n223: 1 }
 ]);
+
+/* Shared helpers and standard questions for the Reema 223 stations (files k2… onwards). */
+OSCE.h223 = {
+  Q: (en, ar, why, p) => Object.assign({ en, ar }, why ? { why } : {}, p ? { p: 1 } : {}),
+  C: (id, t, step, why, s) => ({ id, t, step, why, s: s ? 1 : 0 }),
+  L: (...x) => x.map(t => '• ' + t).join('\n'),
+  CK: '20 Dec 2026',
+  TO: 'Talley & O’Connor’s Clinical Examination (9th ed.); Macleod’s Clinical Examination (15th ed.)',
+  pmh: [
+    { en: 'Have you had anything like this before? Do you have any long-term illnesses?', ar: 'صار لك نفس الشي قبل؟ عندك أمراض مزمنة؟', why: 'Previous episodes and chronic disease.', p: 1 },
+    { en: 'Have you ever been in hospital, had an operation or a blood transfusion? Are your vaccinations up to date?', ar: 'قد تنوّمت أو سويت عملية أو نقلوا لك دم؟ تطعيماتك كاملة؟', why: 'Reema’s standard past-history headings: admissions, operations, transfusion, immunisation.' }
+  ],
+  drugs: { en: 'Which medicines do you take, including from the pharmacy without a prescription, hormones and herbal remedies? Any allergies?', ar: 'وش الأدوية اللي تاخذها؟ حتى اللي من الصيدلية بدون وصفة، والهرمونات والأعشاب؟ عندك حساسية من شي؟', why: 'Prescribed, over-the-counter, hormonal, herbal and non-prescribed drugs, and allergies.', p: 1 },
+  soc: [
+    { en: 'Do you smoke or drink alcohol? How much, and for how long?', ar: 'تدخن؟ أو تشرب كحول؟ كم، ومن متى؟', why: 'Quantify: type, packs per day, duration.', p: 1 },
+    { en: 'What is your job? Who is at home with you? Any stress, money worries or recent travel?', ar: 'وش شغلك؟ مين ساكن معك؟ عندك ضغوط أو هم مادي؟ سافرت مؤخراً؟', why: 'Occupation, support, stress, finances and travel — Reema’s social history headings.' }
+  ],
+  ice: (en, ar) => ({ id: 'ice', t: 'ICE and impact', k: 'Ideas, concerns, expectations; effect on daily life.', q: [{ en: en || 'What do you think is causing this? What worries you most? What were you hoping we could do?', ar: ar || 'وش تتوقع السبب؟ وش أكثر شي مقلقك؟ ووش تتمنى نسوي لك؟', p: 1 }] }),
+  gyn: { id: 'gyn', t: 'Menstrual and obstetric history (women)', k: 'LMP, regular or heavy, pregnancy; complications in pregnancy.', q: [{ en: 'When was your last period? Are they regular or heavy? Could you be pregnant?', ar: 'متى آخر دورة؟ منتظمة أو غزيرة؟ ممكن تكونين حامل؟', why: 'Pregnancy changes the differential, the imaging and the drugs.', p: 1 }] }
+};
+/* Arabic for checklist lines shared by the new 223 cases. */
+OSCE.arc({
+  'Offers a chaperone and explains why': ['يعرض وجود مرافق أثناء الفحص ويشرح السبب'],
+  'Protects patient and student in an intimate examination.': ['يحمي المريض والطالب في الفحص الحساس.'],
+  'Asks drugs and allergies': ['يسأل عن الأدوية والحساسية'],
+  'Asks past medical and surgical history': ['يسأل عن التاريخ المرضي والجراحي'],
+  'Describes the image before giving a diagnosis': ['يصف الصورة قبل إعطاء التشخيص'],
+  'Examiners mark the description first.': ['الممتحن يقيّم الوصف أولاً.'],
+  'Safe prescribing.': ['وصف آمن للدواء.']
+});
