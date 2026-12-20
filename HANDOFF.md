@@ -301,24 +301,24 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 
 ## 7. Progress
 
-> **Claude #1, read §9 first (20 Dec, Claude #2).** All prompts are prepared on the branch `reema223-ready`. Your job is a quick review, then merge to `main`. Once merged, nothing here is left to build.
+> **PUBLISHED (20 Dec 2026, Claude #1):** `reema223-ready` reviewed (all §4 tests pass) and merged into `main`; the live site has the full Reema 223 update: 85 stations, 136 cases. Polish added: a photo that fails to load hides its frame. Optional future work: a video for `pl-sk-burns`, and the line-by-line HPI wording comparison noted under P11.
 
 | Prompt | Status | Notes |
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
 | P02 | DONE (20 Dec, Claude #2) | 3 stations (`rn-hx-volume`, `rn-hx-edema`, `rn-ex-avf`), 6 mocks (`m-rn-vol-1/2`, `m-rn-ede-1/2`, `m-rn-avf-1/2`), all with ix/mx and Arabic; AVF insp blocks + 3 verified videos. Files `k1-`, `k1m-`, `k1q-`, `k1w-`, `k1a-renal223*.js` — **use these as the format example for P03–P10**. Nothing skipped. Commit: see git log "P02:" |
-| P03 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `rn-hx-uropain`, `rn-ex-uro`, `rn-ex-genital`; 5 mocks; 2 cyan DRE steps. Files `k2-`, `k2a-`. |
-| P04 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `dm-hx-skin`, `dm-ex-skin`; 4 mocks, exam mocks use Commons photos. Files `k3-`, `k3a-`. |
-| P05 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `an-sk-airway`; 2 mocks. Files `k4-`, `k4a-`. |
-| P06 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `et-hx-ent`; 3 mocks, 2 with photos. Files `k5-`, `k5a-`. |
-| P07 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `pl-sk-burns` (all 16 of Reema’s questions), `pl-hx-general`, `pl-ex-hand`; 7 mocks. Files `k6-`, `k6a-`. |
-| P08 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `br-hx-lump`, `br-ex-breast`; 4 mocks. Files `k7-`, `k7a-`. |
-| P09 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `ho-hx-scd`; 2 mocks. Files `k8-`, `k8a-`. |
-| P10 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | `mk-hx-ortho`, `mk-hx-backinf`, `nr-ex-gait`; 4 mocks. Files `k9-partial223*`, `k9a-`. |
-| P11 | DONE (part A Claude #1; part B Claude #2, on branch `reema223-ready`) | **Part A**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Part B:** 6 cyan steps on `gi-ex-abdo` (peritonism, appendicitis signs, aorta, Traube/bladder/renal angle, rub/hum/scratch test, hernial orifices), new mock `m-gi-ex-3` (file `ka-gi223.js`), 2 cyan background steps on all 5 GI histories, 2 cyan steps on `et-ex-nose`. **Not done (optional):** a line-by-line comparison of Reema’s HPI wording beyond cardio/resp/neuro. |
-| P12 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | Every new mock has ix/mx and Arabic (136/136). All new exam stations have insp blocks and verified videos, **except `pl-sk-burns`: photos and charts, no video**. |
-| P13 | DONE (20 Dec, Claude #2), on branch `reema223-ready` | §4 tests pass, old-ID check: 0 removed, no PDF in git. README and video list updated. The home page has no “What’s new” line. **Left for Claude #1: §9.** |
+| P03 | DONE (20 Dec, Claude #2) | `rn-hx-uropain`, `rn-ex-uro`, `rn-ex-genital`; 5 mocks; 2 cyan DRE steps. Files `k2-`, `k2a-`. |
+| P04 | DONE (20 Dec, Claude #2) | `dm-hx-skin`, `dm-ex-skin`; 4 mocks, exam mocks use Commons photos. Files `k3-`, `k3a-`. |
+| P05 | DONE (20 Dec, Claude #2) | `an-sk-airway`; 2 mocks. Files `k4-`, `k4a-`. |
+| P06 | DONE (20 Dec, Claude #2) | `et-hx-ent`; 3 mocks, 2 with photos. Files `k5-`, `k5a-`. |
+| P07 | DONE (20 Dec, Claude #2) | `pl-sk-burns` (all 16 of Reema’s questions), `pl-hx-general`, `pl-ex-hand`; 7 mocks. Files `k6-`, `k6a-`. |
+| P08 | DONE (20 Dec, Claude #2) | `br-hx-lump`, `br-ex-breast`; 4 mocks. Files `k7-`, `k7a-`. |
+| P09 | DONE (20 Dec, Claude #2) | `ho-hx-scd`; 2 mocks. Files `k8-`, `k8a-`. |
+| P10 | DONE (20 Dec, Claude #2) | `mk-hx-ortho`, `mk-hx-backinf`, `nr-ex-gait`; 4 mocks. Files `k9-partial223*`, `k9a-`. |
+| P11 | DONE (part A Claude #1; part B Claude #2) | **Part A**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Part B:** 6 cyan steps on `gi-ex-abdo` (peritonism, appendicitis signs, aorta, Traube/bladder/renal angle, rub/hum/scratch test, hernial orifices), new mock `m-gi-ex-3` (file `ka-gi223.js`), 2 cyan background steps on all 5 GI histories, 2 cyan steps on `et-ex-nose`. **Not done (optional):** a line-by-line comparison of Reema’s HPI wording beyond cardio/resp/neuro. |
+| P12 | DONE (20 Dec, Claude #2) | Every new mock has ix/mx and Arabic (136/136). All new exam stations have insp blocks and verified videos, **except `pl-sk-burns`: photos and charts, no video**. |
+| P13 | DONE (20 Dec, Claude #2) | §4 tests pass, old-ID check: 0 removed, no PDF in git. README and video list updated. The home page has no “What’s new” line. **Left for Claude #1: §9.** |
 
 Counts before the update: 66 stations, 98 mocks. **After P13: 85 stations, 136 mocks, all 136 in Arabic; 0 stations pending.**
 
