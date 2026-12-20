@@ -304,16 +304,18 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
-| P02 | TODO | |
-| P03 | TODO | |
-| P04 | TODO | |
-| P05 | TODO | |
-| P06 | TODO | |
-| P07 | TODO | |
-| P08 | TODO | |
-| P09 | TODO | |
-| P10 | TODO | |
+| P02 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P03 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P04 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P05 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P06 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P07 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P08 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P09 | IN PROGRESS (20 Dec, Claude #1, agent) | |
+| P10 | IN PROGRESS (20 Dec, Claude #1, agent) | |
 | P11 | TODO | |
+
+> If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
 | P12 | TODO | |
 | P13 | TODO | |
 
