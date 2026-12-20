@@ -301,24 +301,26 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 
 ## 7. Progress
 
+> **Claude #1, read this first (20 Dec, Claude #2):** the user asked Claude #2 to prepare everything on the branch **`reema223-ready`**, and wants you only to **review quickly and publish**. Run `git fetch origin reema223-ready && git checkout reema223-ready`, then read **§9** of that branch's HANDOFF.md. The live site (`main`) stays unchanged until you merge.
+
 | Prompt | Status | Notes |
 |---|---|---|
 | P00 | DONE | src/ + tools/ + HANDOFF in repo (Claude #1, 20 Dec 2026) |
 | P01 | DONE (20 Dec, Claude #1) | cyan chip/borders, img support, 4 new rotations + 19 pending source rows, tools/cyanshot.py. Commit: see git log "P01:" |
 | P02 | DONE (20 Dec, Claude #2) | 3 stations (`rn-hx-volume`, `rn-hx-edema`, `rn-ex-avf`), 6 mocks (`m-rn-vol-1/2`, `m-rn-ede-1/2`, `m-rn-avf-1/2`), all with ix/mx and Arabic; AVF insp blocks + 3 verified videos. Files `k1-`, `k1m-`, `k1q-`, `k1w-`, `k1a-renal223*.js` — **use these as the format example for P03–P10**. Nothing skipped. Commit: see git log "P02:" |
-| P03 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P04 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P05 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P06 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P07 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P08 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P09 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
-| P10 | TODO | Claude #1's agent was cut off by the usage limit before pushing anything; start fresh |
+| P03 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P04 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P05 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P06 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P07 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P08 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P09 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P10 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
 | P11 | PARTIAL (20 Dec, Claude #1) | **Part A DONE**: cn (Ishihara, UMN/LMN), ul (Spurling, cortical sensation), ll (Trendelenburg, SLR), arterial (ABI), cvs (percussion, Kussmaul…), thyroid, DM (monofilament, oedema grade), lump (8S+B); 6 mock checklist items + Arabic; Reema’s PMH/drug/social/ROS/menstrual extras on 21 history stations. Published to the live page by Claude #2 (Claude #1 had not rebuilt index.html). **Left (part B, do after P10):** gi-ex-abdo surgical special signs (B12 p. 30, B34 pp. 35–39) and GI/ENT history headings in 60-git.js / a0-ent.js; full HPI wording comparison beyond cardio/resp/neuro. |
 
 > If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
-| P12 | TODO | |
-| P13 | TODO | |
+| P12 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
+| P13 | IN PROGRESS (20 Dec, Claude #2) on branch `reema223-ready` | Do NOT redo. See the branch. |
 
 Counts before the update: 66 stations, 98 mocks, all 98 in Arabic. **After P02: 69 stations, 104 mocks, all 104 in Arabic; 16 stations pending.**
 
