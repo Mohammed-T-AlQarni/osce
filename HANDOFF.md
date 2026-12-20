@@ -313,7 +313,7 @@ Where you add a checklist item to existing mocks, add its Arabic (`OSCE.ar` `ck`
 | P08 | IN PROGRESS (20 Dec, Claude #1, agent) | |
 | P09 | IN PROGRESS (20 Dec, Claude #1, agent) | |
 | P10 | IN PROGRESS (20 Dec, Claude #1, agent) | |
-| P11 | TODO | |
+| P11 | IN PROGRESS (20 Dec, Claude #1, agent) | part A = all but GI (60-git.js) and ENT; part B (GI abdo special signs + GI history headings) still to do after P03 |
 
 > If a row says “IN PROGRESS (… agent)” and git log has no matching “Pxx:” commit, the agent was cut off by the usage limit: check which `src/data/k*` files exist for that prompt, finish what is missing, then commit.
 | P12 | TODO | |
