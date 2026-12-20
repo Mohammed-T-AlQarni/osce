@@ -62,7 +62,9 @@ OSCE.arc({
 /* Openly licensed images (Wikimedia Commons), each viewed and checked on 20 Dec 2026 — see docs/images.md.
    Keep alt text neutral: it is shown to the candidate before the diagnosis. */
 { const W = 'https://commons.wikimedia.org/wiki/File:', T = 'https://upload.wikimedia.org/wikipedia/commons/thumb/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
-  const i = (src, alt, credit, license, file) => ({ src, alt, credit, license, link: W + file });
+  /* Primary: Special:FilePath (Wikimedia picks a valid size, never upscales). Fallback: the original file. */
+  const i = (src, alt, credit, license, file) => { const orig = src.indexOf('/thumb/') > 0 ? src.replace('/thumb/', '/').replace(/\/[^/]+$/, '') : src;
+    return { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=960', alt2: orig, alt, credit, license, link: W + file }; };
   OSCE.img223 = {
     psor: i(T + 'c/c8/An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg/960px-An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg', 'Photo of the forearm', 'MediaJet', 'CC BY-SA 3.0', 'An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg'),
     ecz: i(T + '1/1a/Atopy2010.JPG/960px-Atopy2010.JPG', 'Photo of the elbow crease', 'James Heilman, MD', 'CC BY-SA 3.0', 'Atopy2010.JPG'),

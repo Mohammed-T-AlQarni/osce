@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-12-20T14:47:28">
-<script>window.OSCE_BUILD="2026-12-20T14:47:28";</script>
+<meta name="osce-build" content="2026-12-20T14:55:37">
+<script>window.OSCE_BUILD="2026-12-20T14:55:37";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9473,7 +9473,9 @@ OSCE.arc({
 /* Openly licensed images (Wikimedia Commons), each viewed and checked on 20 Dec 2026 — see docs/images.md.
    Keep alt text neutral: it is shown to the candidate before the diagnosis. */
 { const W = 'https://commons.wikimedia.org/wiki/File:', T = 'https://upload.wikimedia.org/wikipedia/commons/thumb/', U = 'https://upload.wikimedia.org/wikipedia/commons/';
-  const i = (src, alt, credit, license, file) => ({ src, alt, credit, license, link: W + file });
+  /* Primary: Special:FilePath (Wikimedia picks a valid size, never upscales). Fallback: the original file. */
+  const i = (src, alt, credit, license, file) => { const orig = src.indexOf('/thumb/') > 0 ? src.replace('/thumb/', '/').replace(/\/[^/]+$/, '') : src;
+    return { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=960', alt2: orig, alt, credit, license, link: W + file }; };
   OSCE.img223 = {
     psor: i(T + 'c/c8/An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg/960px-An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg', 'Photo of the forearm', 'MediaJet', 'CC BY-SA 3.0', 'An_Arm_Covered_With_Plaque_Type_Psoriasis.jpg'),
     ecz: i(T + '1/1a/Atopy2010.JPG/960px-Atopy2010.JPG', 'Photo of the elbow crease', 'James Heilman, MD', 'CC BY-SA 3.0', 'Atopy2010.JPG'),
@@ -12100,7 +12102,7 @@ const ST = id => D.st[id];
 const ROT = id => D.rots.find(r => r.id === id);
 const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
 const NC = (o) => o && o.n223 ? ' n223' : '';
-const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').style.display='none'"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}Image: ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''} · Wikimedia Commons</figcaption></figure>`).join('');
+const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}Image: ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''} · Wikimedia Commons</figcaption></figure>`).join('');
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
