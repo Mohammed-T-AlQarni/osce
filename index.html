@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-12-20T14:55:37">
-<script>window.OSCE_BUILD="2026-12-20T14:55:37";</script>
+<meta name="osce-build" content="2026-12-21T16:47:08">
+<script>window.OSCE_BUILD="2026-12-21T16:47:08";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,7 +24,7 @@ LAYOUT: one column ≤940px, sticky app bar + station bar, big touch targets, tw
 --pink:light-dark(#fde3ee,#3a2230);--pink2:light-dark(#f8c9dc,#5a2b42);--rose:light-dark(#b8326d,#ff8fbd);
 --blue:light-dark(#e2effd,#1f2f45);--blue2:light-dark(#bcd8f7,#2c4a70);--navy:light-dark(#215a9c,#9ccbff);
 --ok:light-dark(#1f7a4d,#7ee0ab);--okbg:light-dark(#e3f5ea,#183a29);--warn:light-dark(#9a5b00,#ffcf7a);--warnbg:light-dark(#fff3dc,#3d2f12);
---cyan:light-dark(#0b7f93,#5fd8ec);--cyanbg:light-dark(#dff7fb,#0f3940);--bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
+--cyan:light-dark(#0b7f93,#5fd8ec);--vio:light-dark(#6a4bd1,#b7a5ff);--viobg:light-dark(#efeafd,#2a2448);--cyanbg:light-dark(#dff7fb,#0f3940);--bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
 --grad:linear-gradient(115deg,var(--pink) 0%,var(--blue) 100%);
 --grad2:linear-gradient(115deg,var(--pink2) 0%,var(--blue2) 100%);
 --r:16px;--sh:0 1px 2px rgb(20 30 60/.06),0 6px 20px rgb(20 30 60/.06)}
@@ -210,6 +210,20 @@ main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--c
 .fig{margin:10px 0}.fig img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
 .fig figcaption{margin-top:4px}
 
+/* Past papers marker (violet) */
+.chip.vio{background:var(--viobg);color:var(--vio);border-color:transparent;font-weight:800}
+.big.vioc{border-color:var(--vio)}.big .chip.vio{margin-top:6px;align-self:flex-start}
+.addvio{border:2px dashed var(--vio);background:var(--viobg);border-radius:12px;padding:10px 12px;margin:12px 0}
+.addvio .addlab{font-weight:800;color:var(--vio);font-size:13px;margin-bottom:4px}
+.ppq{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+.ppq .t{font-weight:700}.ppq .ans{margin-top:6px;flex-basis:100%}
+.instr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.icard .fig img{max-height:220px}
+.linkbtn{background:none;border:0;color:var(--vio);font-weight:800;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.btn.warnb{background:var(--badbg);color:var(--bad)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.card.door{font-size:17px}
+
 </style>
 </head>
 <body>
@@ -227,6 +241,9 @@ window.OSCE = {
   station(o) { if (this.st[o.id]) console.warn('dup station', o.id); this.st[o.id] = o; this.order.push(o.id); },
   mock(o) { if (this.mocks[o.id]) console.warn('dup mock', o.id); this.mocks[o.id] = o; this.mockOrder.push(o.id); },
   source(arr) { this.inv.push(...arr); },
+  /* Past-papers update (Dec 2026): data interpretation (kind 'dx') and skill lab (kind 'sk') items. See HANDOFF §10.3. */
+  ppd: {}, ppOrder: [],
+  pp(o) { if (this.ppd[o.id]) console.warn('dup pp', o.id); o.pp = 1; this.ppd[o.id] = o; this.ppOrder.push(o.id); },
   /* Mandatory examiner questions: one on investigations (ix) and one on management (mx) per mock.
      {from: n} promotes the mock's existing viva question n instead of adding a new one. */
   _insp: [], _vids: [],
@@ -12017,6 +12034,943 @@ OSCE.ar('m-gi-ex-3', {
 
 }
 </script>
+<script>/* l1-pp-resp.js */
+{
+/* Past papers · Respiratory and thoracic surgery (Q03). Source pictures: assets/pp (see docs/pastpapers/images.md). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const F218 = 'MED221 Drive · 218 1st semester OSCE stations', F215 = 'MED221 Drive · 215 OSCE stations', M5 = 'Thoracic Surgery M5 summary, MED221';
+
+OSCE.pp({
+  id: 'dx-cxr', kind: 'dx', rot: 'resp', title: 'Chest X-ray: TB, pneumonia, pleural effusion', sub: 'Read the film, then diagnosis, tests and treatment',
+  asked: ['214', '215', '215–219', '218', '221'], from: ['MED221 · 218 1st semester OSCE stations', 'MED221 · 215 OSCE stations (written effusion)', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'Three past versions: **(1)** haemoptysis and fever with an upper-zone cavity (TB); **(2)** fever and productive cough with lobar consolidation (pneumonia); **(3)** a written station with a large pleural effusion. Read the film, then answer.',
+  img: [P('cxr-tb', 'Chest X-ray 1 (PA, arrows added)', F218, '**Right upper zone cavity with surrounding consolidation**: in a patient with haemoptysis and fever, **pulmonary TB** until proven otherwise.'),
+    P('cxr-pneumonia', 'Chest X-ray 2 (PA, arrow added)', F218, '**Right upper lobe consolidation** (air-space opacity): **lobar pneumonia**.'),
+    P('cxr-effusion', 'Chest X-ray 3', F215, '**Large left pleural effusion**: dense opacity of the left lower zone with a meniscus, loss of the costophrenic angle and the hemidiaphragm.')],
+  describe: ['**Check first:** name, date, PA or AP, erect or supine, adequate inspiration (5–6 anterior ribs), rotation.', '**Then ABCDE:** Airway (trachea central?), Breathing (lungs zone by zone, both sides), Cardiac (size, borders), Diaphragm (costophrenic angles, free air), Everything else (bones, soft tissue, lines, tubes).', '**Describe the abnormality:** side, zone, shape and density. For example: “a cavity with a thick wall in the right upper zone”.', '**Consolidation:** fluffy air-space opacity, air bronchograms, borders lost (silhouette sign). **Effusion:** dense, homogeneous, with a curved upper edge (meniscus), costophrenic angle lost. **Cavity:** ring of opacity with a lucent centre, sometimes a fluid level.'],
+  qs: [
+    { past: 1, q: 'TB film: what does it show, and what is your differential?', a: L('**Right upper zone cavitating consolidation** (the arrows): with haemoptysis and fever, **post-primary pulmonary TB**.', 'Differential: lung abscess, cavitating lung cancer (squamous), necrotising pneumonia (Staphylococcus, Klebsiella), granulomatosis with polyangiitis, fungal infection.'), ref: 'WHO consolidated guidelines on tuberculosis, Module 3: diagnosis; NICE NG33 Tuberculosis' },
+    { past: 1, q: 'TB: which specific test, and which test is the gold standard?', a: L('**Sputum × 3 (one early morning)**: smear for acid-fast bacilli and **rapid molecular test (Xpert MTB/RIF Ultra)**, which also detects rifampicin resistance.', '**Gold standard: mycobacterial culture** (liquid culture, weeks), with drug susceptibility testing.', 'PPD (Mantoux) or IGRA show **infection, not disease**: they do not diagnose active TB.', 'Also: HIV test, LFT and renal function before treatment, visual acuity before ethambutol.'), ref: 'WHO consolidated guidelines on tuberculosis, Module 3; NICE NG33' },
+    { past: 1, q: 'TB: what is the treatment and for how long?', a: L('**Drug-susceptible TB: 6 months.** **2 months HRZE** (isoniazid, rifampicin, pyrazinamide, ethambutol), then **4 months HR**.', 'Add **pyridoxine** with isoniazid. Directly observed therapy where adherence is a concern. Notify public health; trace contacts; isolate while smear-positive.', 'Side effects: hepatitis (H, R, Z), orange urine and drug interactions (R), neuropathy (H), optic neuritis (E), gout (Z).'), ref: 'WHO consolidated guidelines on tuberculosis, Module 4: treatment; NICE NG33' },
+    { past: 1, q: 'Pneumonia film: diagnosis, commonest organism, tests and treatment?', a: L('**Right upper lobe consolidation: community-acquired pneumonia.**', '**Commonest organism: Streptococcus pneumoniae.** Others: Haemophilus influenzae, Mycoplasma, Staphylococcus aureus (after influenza), Legionella.', '**Tests:** CBC, CRP, U&E (urea for CURB-65), blood and sputum cultures if moderate or severe, urine pneumococcal and Legionella antigens if severe, pulse oximetry or ABG.', '**Treatment by CURB-65:** 0–1 → oral **amoxicillin** for 5 days at home; 2 → consider admission, amoxicillin ± clarithromycin; 3–5 → admit, IV co-amoxiclav + clarithromycin. Oxygen to 94–98%, fluids, analgesia, repeat CXR at 6 weeks if symptoms persist or high risk.'), ref: 'NICE NG138 Pneumonia (community-acquired): antimicrobial prescribing; NICE CG191 Pneumonia in adults; BTS CAP guideline' },
+    { past: 1, q: 'Effusion (written): give 3 differentials, the next step, and other tests.', a: L('**Differential:** transudate (heart failure, cirrhosis, nephrotic syndrome) or exudate (parapneumonic effusion or empyema, malignancy, TB, pulmonary embolism).', '**Next step: ultrasound-guided diagnostic aspiration (pleural tap)**: protein, LDH, pH, glucose, Gram stain and culture, cytology, adenosine deaminase for TB.', '**Other tests:** thoracic ultrasound, CT chest with contrast, bronchoscopy (if a mass or collapse), **thoracoscopy** with pleural biopsy if still unexplained.', 'Exudate by **Light’s criteria:** fluid/serum protein > 0.5, fluid/serum LDH > 0.6, or fluid LDH > ⅔ upper limit of normal.'), ref: 'BTS Guideline for pleural disease (2023)' },
+    { q: 'Pneumonia: how do you score severity?', a: L('**CURB-65:** Confusion, Urea > 7 mmol/L, Respiratory rate ≥ 30, low Blood pressure (systolic < 90 or diastolic ≤ 60), age ≥ 65. One point each.'), ref: 'NICE CG191 Pneumonia in adults' }
+  ],
+  added: [{ t: 'Shorter TB regimens', body: 'WHO now also recommends a **4-month regimen** (rifapentine, isoniazid, pyrazinamide, moxifloxacin) for people aged 12 and over, and 4 months for children with non-severe TB. In the OSCE, give the standard **6-month** answer first.', ref: 'WHO consolidated guidelines on tuberculosis, Module 4: treatment (2022)' }],
+  traps: ['Do not call an effusion “consolidation”: an effusion has a meniscus and no air bronchograms.', 'A **PPD/IGRA** does not prove active TB.', 'The 215 answer listed CBC and serum IgA for asthma; those are not routine tests.'],
+  link: 'rs-ex-resp', keys: 'chest x-ray CXR TB tuberculosis pneumonia consolidation pleural effusion cavity'
+});
+
+OSCE.pp({
+  id: 'dx-cxr-thoracic', kind: 'dx', rot: 'resp', title: 'Thoracic surgery X-rays: pneumothorax and surgical emphysema', sub: 'Thoracic surgery quiz pictures',
+  asked: ['218 (history)', '220 (exam with drain)', '221 (quiz)'], from: ['Thoracic Surgery M5 summary, MED221 (quiz pictures)', 'MED221 · 218 1st semester OSCE stations', 'MED221 · 220 End of Year OSCE stations'],
+  scenario: '**A:** a 35-year-old man after a fall from a height. **B:** a 25-year-old tall, thin smoker (180 cm, 65 kg) with 2 days of left chest pain and breathlessness. What does each film show?',
+  img: [P('cxr-surg-emphysema', 'Chest X-ray A', M5, '**Subcutaneous (surgical) emphysema**: streaky lucencies of air in the soft tissues of the chest wall and neck, here after trauma. Look for an underlying pneumothorax and rib fractures.'),
+    P('cxr-psp', 'Chest X-ray B', M5, '**Left primary spontaneous pneumothorax**: visible pleural edge, no lung markings beyond it.')],
+  describe: ['**Pneumothorax:** a thin white **visceral pleural line** with **no lung markings** outside it. Measure the rim at the level of the hilum (≥ 2 cm = large).', '**Tension:** mediastinum and trachea pushed to the opposite side, flat hemidiaphragm. This is a **clinical** diagnosis: do not wait for an X-ray.', '**Surgical emphysema:** dark streaks of air along the muscle planes of the chest wall and neck.', '**Hydropneumothorax:** a straight horizontal air–fluid level.'],
+  qs: [
+    { past: 1, q: 'Film A after a fall from height: what does it show?', a: 'The quiz answer: **subcutaneous emphysema**. Air has leaked from the lung or airways into the soft tissues, so look for a **pneumothorax**, rib fractures and airway injury. A pneumothorax with surgical emphysema after trauma needs a chest drain.', ref: 'Thoracic Surgery M5 summary (MED221); ATLS 10th ed. — Thoracic trauma' },
+    { past: 1, q: 'Film B in a tall young smoker: diagnosis?', a: '**Primary spontaneous pneumothorax** (no known lung disease). Secondary = with lung disease (COPD, CF, TB); traumatic and iatrogenic are other types.', ref: 'BTS Guideline for pleural disease (2023)' },
+    { past: 1, q: 'A 19-year-old with a left primary spontaneous pneumothorax and saturation of 96%: prognosis?', a: 'The quiz answer: **it may resolve**. Small or minimally symptomatic ones can be watched (conservative management), but about **1 in 3 recur**, most within the first year. Advise **stopping smoking** (smoking raises the risk of recurrence).', ref: 'BTS Guideline for pleural disease (2023)' },
+    { past: 1, q: 'A febrile alcoholic man with fever and breathlessness: is a right chest drain the next step?', a: 'The quiz answer was **False**. In an alcoholic with fever, think **aspiration pneumonia or lung abscess**: antibiotics (covering anaerobes) and CT chest first. A drain is for pneumothorax, empyema or a large effusion.', ref: 'Thoracic Surgery M5 summary (MED221); BTS Guideline for pleural disease (2023)' },
+    { q: 'How do you manage a primary spontaneous pneumothorax?', a: L('**Minimal symptoms:** conservative management with follow-up, regardless of size.', '**Symptomatic:** needle aspiration or an ambulatory device; **chest drain** if that fails.', '**Tension:** immediate decompression (needle or finger thoracostomy), then a drain.', '**Surgery (VATS pleurectomy or pleurodesis):** second episode, persistent air leak, bilateral, or high-risk jobs (pilots, divers).', 'No flying until the X-ray is clear; **never scuba dive** unless surgically treated.'), ref: 'BTS Guideline for pleural disease (2023)' },
+    { q: 'Empyema in the fibrinopurulent stage: what is the best management?', a: 'The quiz answer: **video-assisted thoracoscopic surgery (VATS)** to break down the loculations, with antibiotics. A simple drain often fails once the fluid is loculated.', ref: 'Thoracic Surgery M5 summary (MED221); BTS Guideline for pleural disease (2023)' }
+  ],
+  traps: ['A skin fold can look like a pleural line, but lung markings continue beyond it.', 'Do not order an X-ray for a tension pneumothorax: decompress first.'],
+  link: 'rs-ex-chesttube', keys: 'pneumothorax surgical emphysema subcutaneous hydropneumothorax thoracic surgery empyema VATS'
+});
+
+OSCE.pp({
+  id: 'dx-pft', kind: 'dx', rot: 'resp', title: 'Lung function tests and flow-volume loops', sub: 'Read the numbers and the loop, then diagnosis and management',
+  asked: ['218', '215–219'], from: ['MED221 · 218 1st semester OSCE stations (Fig. 8)', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'You are given spirometry values and a flow-volume loop. In the past station the answer was **asthma**: read the data, give the diagnosis and the management.',
+  img: [P('pft-loops', 'Flow-volume loops (three curves)', F218, 'Three flow-volume loops: **normal** (dotted), **obstructive** (scooped, concave expiratory limb, larger volume) and **restrictive** (narrow, tall loop, small volume).')],
+  describe: ['**Look at FEV₁/FVC first:** < 0.7 (or below the lower limit of normal) = **obstructive**. Normal or high ratio with a low FVC = **restrictive**.', '**Then the severity:** FEV₁ as % predicted.', '**Then reversibility:** FEV₁ rises **≥ 12% and ≥ 200 mL** after a bronchodilator → asthma.', '**Loop shape:** obstruction = scooped (concave) expiratory limb; restriction = small, narrow loop with a near-normal shape; fixed upper-airway obstruction = flat top and bottom.', 'If given: **TLCO/DLCO** is low in emphysema and interstitial lung disease, normal or high in asthma.'],
+  qs: [
+    { past: 1, q: 'Read the data: what is the pattern and the diagnosis?', a: 'FEV₁/FVC reduced (< 0.7), FEV₁ reduced, FVC near normal, with a **scooped expiratory limb** = **obstructive**. With **significant reversibility after salbutamol (≥ 12% and ≥ 200 mL)** in a young patient with wheeze = **asthma**. (COPD: older smoker, little reversibility.)', ref: 'GINA 2024 report; ATS/ERS interpretive strategies for lung function tests (2022)' },
+    { past: 1, q: 'How do you manage asthma?', a: L('**Education**, inhaler technique, written action plan, avoid triggers, stop smoking.', '**Reliever and preventer together:** low-dose **ICS–formoterol** as needed (anti-inflammatory reliever), stepping up to **maintenance and reliever therapy (MART)**.', 'Older approach still accepted in exams: SABA as needed + regular low-dose ICS, then add LABA, then increase the dose, then add LAMA or LTRA.', 'Severe asthma: specialist review, biologics (anti-IgE, anti-IL-5).', '**Acute attack:** oxygen to 94–98%, nebulised salbutamol (+ ipratropium), oral prednisolone 40–50 mg for 5 days, IV magnesium if severe.'), ref: 'BTS/NICE/SIGN Asthma guideline (2024); GINA 2024 report' },
+    { q: 'Give causes of a restrictive pattern.', a: L('**Lung:** interstitial lung disease (fibrosis, sarcoidosis), pneumonectomy.', '**Pleura:** large effusion, pleural thickening.', '**Chest wall:** kyphoscoliosis, obesity.', '**Neuromuscular:** motor neurone disease, myasthenia, Guillain–Barré, diaphragm palsy.'), ref: 'ATS/ERS interpretive strategies for lung function tests (2022)' }
+  ],
+  traps: ['A normal spirometry between attacks does not exclude asthma.', 'Restriction is confirmed by a low **total lung capacity**, not by FVC alone.'],
+  link: 'rs-hx-dyspnea', keys: 'PFT spirometry flow volume loop FEV1 FVC obstructive restrictive asthma reversibility'
+});
+
+OSCE.pp({
+  id: 'sk-uws', kind: 'sk', rot: 'resp', title: 'Chest drain and underwater seal', sub: 'Name the device, its chambers, insertion site and follow-up',
+  asked: ['217', '218', '219', '220', '221'], from: ['MED221 · 218 1st semester OSCE stations (Fig. 5, 6)', 'MED221 · 219 1st semester OSCE stations', 'MED221 · 220 End of Year OSCE stations', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'A mannequin is connected to a chest drain and underwater seal device. **218:** a stab wound (traumatic haemothorax). **220:** a 25-year-old smoker with a drain in the right 5th intercostal space (primary spontaneous pneumothorax). Examine the chest, then answer questions on the device.',
+  img: [P('uws-chambers', 'Chest drainage unit with three chambers (labelled A, B, D)', F218, 'Three-chamber drainage unit: **A = suction control chamber, B = water seal chamber, D = collection chamber.**'),
+    P('uws-triangle', 'Diagram of the lateral chest wall', F218, '**Triangle of safety:** lateral border of pectoralis major, lateral border of latissimus dorsi, a line at the level of the **5th intercostal space**, with the apex below the axilla.')],
+  describe: ['**Name it:** intercostal chest drain connected to an **underwater seal (chest drainage) unit**.', '**Three chambers:** **collection chamber** (fluid and blood: measure the volume), **water seal chamber** (a one-way valve: air leaves, cannot return), **suction control chamber** (sets the suction, usually −20 cm H₂O).', '**Swinging** (the water level rises and falls with breathing) = the tube is patent and in the pleural space. **Bubbling** = air is still leaking (pneumothorax not sealed).', '**Keep the bottle below the chest** (the 218 answer: about 1 m below the patient), upright, and never lift it above the chest.'],
+  steps: [{ t: 'Explain, consent, analgesia', k: 'Patient sitting up at 45°, arm behind the head.' }, { t: 'Find the site', k: '**Triangle of safety, 5th intercostal space, mid-axillary line.** Confirm with ultrasound for fluid.' }, { t: 'Aseptic technique and local anaesthetic', k: 'Infiltrate down to the pleura. Aspirate air or fluid to confirm.' }, { t: 'Insert', k: '**Just above the upper border of the rib below** (the neurovascular bundle runs under each rib). Blunt dissection for large-bore trauma drains; Seldinger for small drains.' }, { t: 'Connect and secure', k: 'Connect to the underwater seal, check swinging, suture and dress.' }, { t: 'Check', k: 'Chest X-ray for position; record drainage.' }],
+  qs: [
+    { past: 1, q: 'Name the device and give its indications.', a: L('**Intercostal chest drain with an underwater seal.**', 'Indications: **pneumothorax** (tension after decompression, large or symptomatic, ventilated patients, traumatic), **haemothorax**, **empyema** or complicated parapneumonic effusion, malignant effusion (and pleurodesis), after thoracic surgery.'), ref: 'BTS Guideline for pleural disease (2023); ATLS 10th ed.' },
+    { past: 1, q: 'How does it work?', a: 'The tube end sits about **2 cm under water** in the water seal chamber. On expiration, raised pleural pressure pushes air or fluid out through the water; on inspiration, the water stops air going back: a **one-way valve**. Gravity drains fluid into the collection chamber, so the unit must stay below the chest.', ref: 'BTS Guideline for pleural disease (2023)' },
+    { past: 1, q: 'Name each chamber.', a: '**A: suction control chamber. B: water seal chamber. D: collection chamber.**', ref: '218 1st semester OSCE stations (MED221) Fig. 5' },
+    { past: 1, q: 'Where do you insert it?', a: 'In the **triangle of safety**: lateral border of pectoralis major, lateral border of latissimus dorsi, and a line at the **5th intercostal space**; usually the **5th intercostal space, mid-axillary line**, just above the rib below.', ref: 'BTS Guideline for pleural disease (2023)' },
+    { past: 1, q: 'Stab wound with a drain: what is the diagnosis and how do you follow the patient up?', a: L('**Traumatic haemothorax** (blood in the collection chamber).', 'Follow-up: vital signs, **drain output** (amount, colour, hourly), swinging and bubbling, chest examination, **chest X-ray** after insertion and as needed, haemoglobin, pain.', '**Thoracotomy** if **> 1500 mL** immediately, or **> 200 mL/h for 2–4 hours**, or ongoing transfusion needs.'), ref: 'ATLS 10th ed. — Thoracic trauma' },
+    { past: 1, q: 'What will you find on examining the side with the drain (220)?', a: 'In a primary spontaneous pneumothorax: reduced expansion, **hyper-resonant** percussion and **reduced breath sounds** on the affected side, with the drain in the 5th intercostal space. The diagnosis they wanted: **acute primary spontaneous right pneumothorax**.', ref: '220 End of Year OSCE stations (MED221)' },
+    { q: 'When do you remove the drain?', a: 'Pneumothorax: lung re-expanded on X-ray and **no bubbling** for about 24 hours. Fluid: drainage below about 200 mL/day. Remove on expiration or Valsalva; chest X-ray afterwards.', ref: 'BTS Guideline for pleural disease (2023)' },
+    { q: 'Should you clamp a drain?', a: '**Never clamp a bubbling drain**: it can cause a tension pneumothorax.', ref: 'BTS Guideline for pleural disease (2023)' }
+  ],
+  traps: ['Not swinging = tube blocked, kinked, displaced or the lung fully expanded.', 'Insert **above** the rib, not below it.'],
+  link: 'rs-ex-chesttube', keys: 'chest tube underwater seal drain triangle of safety haemothorax pneumothorax bubbling swinging'
+});
+
+}
+</script>
+<script>/* l2-pp-cardio-signs.js */
+{
+/* Past papers · Cardiology and clinical signs (Q04). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const F214 = 'MED221 Drive · 214 2nd semester OSCE stations', F218 = 'MED221 Drive · 218 1st semester OSCE stations';
+
+OSCE.pp({
+  id: 'dx-arcus', kind: 'dx', rot: 'cardio', title: 'Corneal arcus', sub: 'Picture station: name the sign and its causes',
+  asked: ['214', '215–219'], from: ['MED221 · 214 2nd semester OSCE stations', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'Name the sign shown in the picture and list its causes.',
+  img: [P('arcus', 'Close-up photo of the eye', F214, '**Corneal arcus**: grey-white ring at the edge of the cornea. In a younger patient: check lipids (familial hypercholesterolaemia).')],
+  describe: ['Say where it is: a grey-white ring at the **edge of the cornea**, with a clear zone between it and the limbus.', 'Say if it is complete or partial (usually starts above and below).', 'Look at the age: under 50 it suggests hyperlipidaemia.'],
+  qs: [
+    { past: 1, q: 'Name the sign.', a: '**Corneal arcus** (arcus senilis / arcus lipoides): lipid deposit in the peripheral cornea.', ref: 'Macleod’s Clinical Examination, 14th ed. — Cardiovascular system' },
+    { past: 1, q: 'What are its causes?', a: 'Age (arcus senilis, common after 60, usually harmless). In a younger patient: **hypercholesterolaemia**, especially familial hypercholesterolaemia. Check a fasting lipid profile.', ref: 'Macleod’s Clinical Examination, 14th ed.' },
+    { q: 'What other signs of hyperlipidaemia would you look for?', a: '**Xanthelasma** (yellow plaques on the eyelids) and **tendon xanthomata** (Achilles, extensor tendons of the hand: familial hypercholesterolaemia).', ref: 'Macleod’s Clinical Examination, 14th ed.' }
+  ],
+  traps: ['Do not confuse it with a **Kayser–Fleischer ring** (copper, brown-green, Wilson disease, at the limbus with no clear zone).'],
+  keys: 'arcus senilis lipid cholesterol eye xanthelasma'
+});
+
+OSCE.pp({
+  id: 'dx-ie', kind: 'dx', rot: 'cardio', title: 'Infective endocarditis: skin and nail signs', sub: 'Osler nodes, Janeway lesions, splinter haemorrhages',
+  asked: ['218', '215–219'], from: ['MED221 · 218 1st semester OSCE stations (Fig. 1–3)', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'Three pictures. What do they indicate? Tell the lesions apart and give three risk factors.',
+  img: [P('ie-osler', 'Finger pulp and sole of the foot', F218, '**Osler nodes**: tender red-purple nodules on the finger and toe pulps (immune complexes). Infective endocarditis.'),
+    P('ie-splinter', 'Nail of a finger', F218, '**Splinter haemorrhages**: thin dark-red lines in the nail bed, along the nail. Non-specific; in endocarditis, often several.'),
+    P('ie-janeway', 'Palm of the hand', F218, '**Janeway lesion**: painless flat red macule on the palm or sole (septic microemboli). Infective endocarditis.')],
+  describe: ['**Osler nodes:** small, raised, **painful**, red-purple nodules on the **pulps** of fingers and toes. Cause: immune complex vasculitis.', '**Janeway lesions:** flat, **painless**, red macules on the **palms and soles** (thenar and hypothenar eminences). Cause: septic emboli.', '**Splinter haemorrhages:** linear dark-red streaks in the nail bed, parallel to the nail. Also from trauma (manual workers), so they are not specific.', 'Mnemonic: **O**sler = **O**uch (painful). Janeway = painless.'],
+  qs: [
+    { past: 1, q: 'What do these pictures indicate?', a: 'Peripheral (vascular and immunological) signs of **infective endocarditis**: Osler nodes, splinter haemorrhages and a Janeway lesion. Others: **Roth spots** (retina), clubbing (late), splenomegaly, microscopic haematuria.', ref: 'ESC Guidelines for the management of endocarditis (2023)' },
+    { past: 1, q: 'How do you tell them apart?', a: 'By **pain and site**: **Osler nodes are painful, raised, on the finger or toe pulps** (immune). **Janeway lesions are painless, flat, on the palms and soles** (emboli). **Splinter haemorrhages are in the nail bed**.', ref: 'Macleod’s Clinical Examination, 14th ed.' },
+    { past: 1, q: 'Give three risk factors for infective endocarditis.', a: L('**Prosthetic heart valve** or previous endocarditis.', '**Rheumatic or congenital heart disease** (and valve disease in older people).', '**Injecting drug use** (right-sided, tricuspid valve).', 'Poor dental hygiene and dental procedures; **intravascular devices** (pacemakers, lines); **haemodialysis**; diabetes and immunosuppression.'), ref: 'ESC Guidelines for the management of endocarditis (2023)' },
+    { q: 'How do you confirm the diagnosis?', a: L('**Three sets of blood cultures** from separate sites **before antibiotics**.', '**Echocardiography:** transthoracic first, then **transoesophageal** (better for prosthetic valves, abscess).', 'Use the **Duke criteria** (2023 Duke–ISCVID or ESC 2023 version): major = positive cultures with typical organisms + evidence on imaging.'), ref: 'ESC Guidelines for the management of endocarditis (2023)' }
+  ],
+  traps: ['Splinter haemorrhages alone do not prove endocarditis.', 'Never start antibiotics before the blood cultures unless the patient is septic.'],
+  link: 'cv-ex-cvs', keys: 'infective endocarditis Osler nodes Janeway lesions splinter haemorrhages Roth spots Duke criteria'
+});
+
+OSCE.pp({
+  id: 'dx-signs-hands', kind: 'dx', rot: 'cardio', title: 'Hand signs: clubbing, palmar erythema, rheumatoid hand', sub: 'Name the sign and list 4 causes',
+  asked: ['214', '215–219'], from: ['MED221 · 214 2nd semester OSCE stations', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: '“Name the sign in the picture and list four causes.” The three past pictures were finger clubbing, palmar erythema and rheumatoid hands.',
+  img: [P('sign-clubbing', 'Photo of the fingers', F214, '**Finger clubbing**: loss of the angle between nail and nail fold, increased curvature, bulbous fingertips.'),
+    P('sign-palmar-erythema', 'Photo of the palm', F214, '**Palmar erythema**: redness of the thenar and hypothenar eminences.'),
+    P('sign-ra-hand', 'Photo of both hands', F214, '**Rheumatoid hands**: ulnar deviation at the MCP joints, swan-neck and boutonnière deformities, swollen MCP and PIP joints, muscle wasting.')],
+  describe: ['**Clubbing:** look from the side: loss of the nail-fold angle; **Schamroth’s window** is lost when the two index nails are placed back to back; fluctuant nail bed; bulbous fingertip.', '**Palmar erythema:** redness of the thenar and hypothenar eminences, sparing the centre of the palm.', '**Rheumatoid hand:** symmetrical swelling of MCP and PIP joints (DIP joints spared), ulnar deviation, swan-neck, boutonnière, Z-thumb, wasting of small muscles, rheumatoid nodules at the elbow.'],
+  qs: [
+    { past: 1, q: 'Picture 1: name the sign and list 4 causes.', a: L('**Finger clubbing.**', '**Lung:** lung cancer, bronchiectasis, cystic fibrosis, lung abscess or empyema, idiopathic pulmonary fibrosis.', '**Heart:** infective endocarditis, cyanotic congenital heart disease.', '**Gut and liver:** inflammatory bowel disease, cirrhosis, coeliac disease.', '**Others:** Graves disease (thyroid acropachy), familial.'), ref: 'Macleod’s Clinical Examination, 14th ed.; Talley & O’Connor’s Clinical Examination, 9th ed.' },
+    { past: 1, q: 'Picture 2: name the sign and list 4 causes.', a: L('**Palmar erythema.**', '**Liver cirrhosis** (chronic liver disease), **pregnancy**, **thyrotoxicosis**, **rheumatoid arthritis**, **polycythaemia**, oestrogen therapy (oral contraceptive pill).'), ref: 'Macleod’s Clinical Examination, 14th ed.' },
+    { past: 1, q: 'Picture 3: name the deformities.', a: L('**Rheumatoid arthritis hand:**', '**Ulnar deviation of the fingers** at the MCP joints.', '**Swan-neck deformity** (PIP hyperextension, DIP flexion).', '**Boutonnière deformity** (PIP flexion, DIP hyperextension).', '**Z-shaped thumb.**', '**Radial deviation of the wrist**, volar subluxation at the MCP joints, wasting of the small hand muscles.'), ref: 'Talley & O’Connor’s Clinical Examination, 9th ed. — The rheumatological examination' },
+    { q: 'Which lung diseases do not cause clubbing?', a: '**COPD and asthma** do not cause clubbing. Clubbing in a COPD patient suggests a new problem such as **lung cancer** or bronchiectasis.', ref: 'Macleod’s Clinical Examination, 14th ed.' }
+  ],
+  traps: ['Rheumatoid arthritis spares the **DIP** joints; DIP involvement suggests osteoarthritis (Heberden’s nodes) or psoriatic arthritis.'],
+  link: 'mk-ex-hand', keys: 'clubbing palmar erythema rheumatoid hand swan neck boutonniere ulnar deviation Z thumb signs'
+});
+
+OSCE.pp({
+  id: 'dx-mr-valve', kind: 'dx', rot: 'cardio', title: 'Severe mitral regurgitation in a young man: valve surgery', sub: 'Mechanical or biological valve?',
+  asked: ['218'], from: ['MED221 · 218 1st semester OSCE stations (cardiac surgery data station)', 'Cardiac Surgery OSCE checklist, MED222'],
+  scenario: 'A **35-year-old man** has **severe mitral regurgitation**. How will you treat him? What types of valve are there, with their advantages and disadvantages? What causes MR? Which valve is best for him?',
+  img: [],
+  describe: ['Find the cause of MR first (it decides whether the valve can be repaired).', 'Compare valve types on three points: **durability, anticoagulation, and the patient’s age and plans** (pregnancy, bleeding risk, wish to avoid warfarin).'],
+  qs: [
+    { past: 1, q: 'How will you treat him?', a: 'Symptomatic severe MR, or LV dysfunction or dilatation, needs **surgery**. The 218 answer was **valve replacement**. Current guidelines prefer **mitral valve repair** when a durable repair is possible (especially degenerative MR); **replacement** when it is not (often in rheumatic valves). Medical treatment (diuretics, ACE inhibitor, beta-blocker) treats symptoms but does not fix the valve.', ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' },
+    { past: 1, q: 'What types of prosthetic valve are there?', a: '**Mechanical** (bileaflet, tilting disc) and **biological (bioprosthetic: porcine or bovine tissue)**.', ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' },
+    { past: 1, q: 'Advantages and disadvantages of each?', a: L('**Mechanical: lasts for life** (very durable), but needs **lifelong warfarin** (INR monitoring, bleeding risk), warfarin is harmful in pregnancy, and the valve clicks.', '**Biological: no lifelong anticoagulation** (about 3 months), but it **degenerates** (10–15 years, faster in the young), so a **reoperation** is likely.'), ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' },
+    { past: 1, q: 'What are the causes of MR?', a: L('**Primary (the valve itself):** **rheumatic heart disease** (commonest in our region), **mitral valve prolapse** (degenerative, myxomatous), **infective endocarditis**, congenital cleft, connective tissue disease (Marfan).', '**Secondary (the ventricle):** ischaemic heart disease, dilated cardiomyopathy.', '**Acute:** papillary muscle rupture after MI, chordal rupture, endocarditis.'), ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' },
+    { past: 1, q: 'Which valve is best for this patient?', a: 'The 218 answer: **mechanical**, because he is young and it is **more durable**, avoiding a second operation. ESC 2021 favours a mechanical valve in the mitral position under about **65 years** if there is no contraindication to anticoagulation and the patient agrees. A woman planning pregnancy might choose a biological valve.', ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' }
+  ],
+  added: [{ t: 'Repair before replacement', body: 'For degenerative MR (prolapse), **repair** beats replacement: better survival and no prosthesis. Rheumatic valves are harder to repair, which is why replacement is common in Saudi patients.', ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' }],
+  traps: ['DOACs are **not** used for mechanical valves: warfarin only.'],
+  link: 'cv-ex-cvs', keys: 'mitral regurgitation valve replacement repair mechanical bioprosthetic warfarin rheumatic'
+});
+
+}
+</script>
+<script>/* l3-pp-git.js */
+{
+/* Past papers · GI and general surgery (Q05). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const SUT = 'B1 Suturing skills lab, MED221';
+
+OSCE.pp({
+  id: 'dx-pancreas', kind: 'dx', rot: 'git', title: 'Raised pancreatic enzymes and acute pancreatitis', sub: 'Causes, complications, tests, initial and definitive treatment',
+  asked: ['218', '215–219'], from: ['MED221 · 218 2nd semester OSCE stations', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'You are given a lab sheet with **raised amylase and lipase**. Mention causes of raised pancreatic enzymes, the differential, complications of acute pancreatitis, the initial and definitive treatment, and investigations.',
+  img: [],
+  describe: ['Say which values are abnormal and by how much: **> 3 times the upper limit** supports acute pancreatitis.', '**Lipase** is more specific and stays raised longer than amylase.', 'Look at the rest of the sheet for the cause and severity: **ALT and bilirubin** (gallstones), **triglycerides**, **calcium**, glucose, urea, haematocrit, CRP.'],
+  qs: [
+    { past: 1, q: 'Give 5 causes of raised pancreatic enzymes.', a: L('**Acute pancreatitis**', '**Perforated peptic ulcer**', '**Bowel obstruction or mesenteric ischaemia**', '**Ruptured ectopic pregnancy**', '**Diabetic ketoacidosis**, **renal failure** (reduced clearance), salivary gland disease (amylase only), macroamylasaemia.'), ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — The pancreas' },
+    { past: 1, q: 'What causes acute pancreatitis?', a: L('**Gallstones** and **alcohol** (most cases).', 'Others: **hypertriglyceridaemia**, **hypercalcaemia**, **post-ERCP**, drugs (azathioprine, valproate, thiazides), trauma, infection (mumps), autoimmune, scorpion venom. Mnemonic: **I GET SMASHED**.'), ref: 'ACG Guideline: Management of acute pancreatitis (2024)' },
+    { past: 1, q: 'What are the complications of acute pancreatitis?', a: L('**Local:** acute peripancreatic fluid collection, **pseudocyst** (after 4 weeks), **necrosis** (walled-off after 4 weeks), **infected necrosis**, splenic or portal vein thrombosis, pseudoaneurysm.', '**Systemic:** **SIRS and shock, ARDS, acute kidney injury**, hypocalcaemia, hyperglycaemia, DIC.'), ref: 'Revised Atlanta classification of acute pancreatitis (2012)' },
+    { past: 1, q: 'What investigations would you request?', a: L('**Lipase/amylase**, CBC, U&E, LFT, **calcium, triglycerides**, glucose, CRP (at 48 h), ABG/lactate.', '**Ultrasound** of the abdomen for gallstones (every patient).', '**CT with contrast** only if the diagnosis is unclear, or after 72 hours if not improving (necrosis).', 'MRCP or EUS for a common bile duct stone.', 'Severity: revised Atlanta, **Glasgow–Imrie**, BISAP or APACHE II.'), ref: 'ACG Guideline: Management of acute pancreatitis (2024)' },
+    { past: 1, q: 'What is the initial and the definitive treatment?', a: L('**Initial (supportive):** **IV fluids** (moderate, goal-directed, Ringer’s lactate), **analgesia** (opioids are fine), oxygen, monitoring of urine output; **early oral feeding** as tolerated (enteral if not). No prophylactic antibiotics.', '**ERCP within 24 h** only if there is **cholangitis** (or persistent obstruction).', '**Definitive (treat the cause):** gallstones → **cholecystectomy in the same admission** for mild disease; alcohol → stop drinking; hypertriglyceridaemia → lower lipids.', 'Infected necrosis → antibiotics, then a **step-up** approach (drainage, then necrosectomy).'), ref: 'ACG Guideline: Management of acute pancreatitis (2024); IAP/APA evidence-based guidelines' }
+  ],
+  traps: ['A normal amylase does not exclude pancreatitis if the patient presents late; ask for lipase.', 'The degree of enzyme rise does **not** tell severity.'],
+  link: 'gi-hx-abdpain', keys: 'amylase lipase pancreatitis gallstones alcohol pseudocyst necrosis'
+});
+
+OSCE.pp({
+  id: 'dx-jaundice-labs', kind: 'dx', rot: 'git', title: 'Obstructive jaundice: liver function tests', sub: 'Read the LFTs, then differential and management',
+  asked: ['215'], from: ['MED221 · 215 OSCE stations (GI lab investigations, oral)'],
+  scenario: 'An oral lab station. **Total and direct bilirubin are raised.** The answer was **cancer of the head of the pancreas causing obstructive jaundice**. Give the differential and how to manage it.',
+  img: [],
+  describe: ['**Which bilirubin?** Mostly direct (conjugated) = cholestatic (obstructive). Mostly indirect = haemolysis or Gilbert syndrome.', '**Pattern:** ALP and GGT high compared with ALT/AST = **cholestatic**. ALT/AST in the thousands = hepatitic.', '**Clues:** dark urine, pale stools, itching; painless + weight loss + palpable gallbladder (Courvoisier) = malignancy; pain + fever = stones or cholangitis.'],
+  qs: [
+    { past: 1, q: 'What is abnormal, and what is the likely diagnosis?', a: '**Raised total and direct (conjugated) bilirubin**, usually with high ALP and GGT: **obstructive (post-hepatic) jaundice**. In an older patient with painless jaundice and weight loss: **carcinoma of the head of the pancreas**.', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' },
+    { past: 1, q: 'Give the differential diagnosis.', a: L('**Common bile duct stones** (painful, fluctuating).', '**Carcinoma of the head of the pancreas**, **cholangiocarcinoma**, **ampullary carcinoma**.', 'Benign biliary stricture (after surgery), **primary sclerosing cholangitis**, Mirizzi syndrome, chronic pancreatitis, enlarged nodes at the porta hepatis.'), ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' },
+    { past: 1, q: 'How would you manage it?', a: L('**Ultrasound** first: dilated bile ducts confirm obstruction.', '**CT pancreas protocol** (staging), **MRCP**, **EUS with biopsy**, **CA 19-9**.', '**Correct clotting with vitamin K** before procedures; fluids (risk of renal failure).', '**Cholangitis or itching:** **ERCP with stent** to drain the bile.', '**Resectable pancreatic head cancer:** pancreaticoduodenectomy (**Whipple**), then adjuvant chemotherapy. **Unresectable:** stent, chemotherapy, palliative care.', 'Multidisciplinary team.'), ref: 'NICE NG85 Pancreatic cancer in adults' }
+  ],
+  traps: ['Stones usually give a **painful**, small gallbladder; a **painless palpable gallbladder** with jaundice suggests cancer (Courvoisier’s law).'],
+  link: 'gi-ex-abdo', keys: 'obstructive jaundice bilirubin direct conjugated ALP pancreatic cancer Courvoisier Whipple'
+});
+
+OSCE.pp({
+  id: 'dx-axr', kind: 'dx', rot: 'git', title: 'Abdominal X-ray: small bowel obstruction', sub: 'Describe, diagnose, small vs large bowel',
+  asked: ['220'], from: ['MED221 · 220 1st trimester OSCE stations (radiology)'],
+  scenario: 'A **3-year-old child** with abdominal pain. Describe the X-ray, give the diagnosis, and give 4 differences between small and large bowel on X-ray.',
+  img: [P('axr-child-sbo', 'Abdominal X-ray of a child', 'MED221 Drive · 220 1st trimester OSCE stations', '**Multiple dilated, central small bowel loops: small bowel obstruction** (here from an inguinal hernia).')],
+  describe: ['Name, date, **supine AP abdominal X-ray**, child.', 'Gas pattern: **multiple dilated loops, central**, with **valvulae conniventes** (lines crossing the full width of the bowel). Little or no gas in the colon and rectum.', 'On an erect film: **multiple air–fluid levels** (step-ladder).', 'Look for the cause: gas in the groin or scrotum (hernia), and for free gas (perforation).'],
+  qs: [
+    { past: 1, q: 'Describe what you see.', a: 'A supine abdominal X-ray of a child showing **multiple dilated small bowel loops in the centre of the abdomen**, with **valvulae conniventes** crossing the whole width, and **little gas in the large bowel**.', ref: '220 1st trimester OSCE stations (MED221)' },
+    { past: 1, q: 'What is the diagnosis?', a: 'The 220 answer: **small bowel obstruction secondary to an inguinal hernia** (an incarcerated inguinal hernia). In children, also intussusception, malrotation with volvulus, adhesions after surgery.', ref: '220 1st trimester OSCE stations (MED221)' },
+    { past: 1, q: 'Give 4 differences between small and large bowel on X-ray.', a: L('**Position:** small bowel is **central**; large bowel is **peripheral** (frames the abdomen).', '**Folds:** small bowel has **valvulae conniventes** that cross the **whole width**; large bowel has **haustra** that cross only **part** of the width.', '**Diameter:** small bowel dilated if > **3 cm**; large bowel > **6 cm** (caecum > **9 cm**). Rule of 3-6-9.', '**Number:** small bowel shows **many** loops; large bowel **few**.', '**Contents:** faeces (mottled) only in the large bowel.'), ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — Intestinal obstruction' },
+    { q: 'How do you manage it?', a: L('**“Drip and suck”**: nil by mouth, IV fluids, **nasogastric tube**, analgesia, correct electrolytes.', '**Incarcerated hernia in a child:** gentle **reduction** under analgesia if not strangulated, then **herniotomy** within 24–48 hours. **Strangulation** (tender, red, toxic) → **emergency surgery**.'), ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' }
+  ],
+  traps: ['Always look at the hernial orifices on the film and in the patient.'],
+  keys: 'abdominal x-ray AXR small bowel obstruction valvulae conniventes haustra inguinal hernia child'
+});
+
+OSCE.pp({
+  id: 'dx-rlq', kind: 'dx', rot: 'git', title: 'Right lower quadrant pain: labs and differential', sub: 'Oral station: 6 differentials, labs, tests, appendicitis',
+  asked: ['215', '214 (history)'], from: ['MED221 · 215 OSCE stations (GIT surgery, oral)', 'MED221 · 214 2nd semester OSCE stations'],
+  scenario: 'A case of **right lower abdominal pain**. Name 6 differentials, 3 laboratory findings, 3 other tests to narrow the differential, and the management of acute appendicitis.',
+  img: [],
+  describe: ['Think **by organ** under the RLQ: appendix, terminal ileum, caecum, right ovary and tube, ureter and kidney, and in a woman always pregnancy.'],
+  qs: [
+    { past: 1, q: 'Name 6 differential diagnoses.', a: L('**Acute appendicitis**', '**Ectopic pregnancy** (any woman of childbearing age)', '**Ovarian torsion** or ruptured ovarian cyst, **pelvic inflammatory disease**', "**Crohn’s disease** (terminal ileitis), mesenteric adenitis", '**Right ureteric colic**, pyelonephritis', 'Meckel’s diverticulitis, caecal cancer or diverticulitis (older patient), inguinal hernia.'), ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — The vermiform appendix' },
+    { past: 1, q: 'Give 3 laboratory findings.', a: '**Raised white cells with neutrophilia**, **raised CRP**, and a urinalysis with a few white cells (inflamed appendix next to the ureter). (The 215 file wrote “monocytes”; the expected finding is **neutrophilia**.)', ref: 'WSES Jerusalem guidelines: acute appendicitis (2020)' },
+    { past: 1, q: 'Give 3 tests to narrow the differential.', a: '**Pregnancy test (β-hCG)**, **urinalysis**, and imaging: **ultrasound** first in young women and children, **CT** if unclear.', ref: 'WSES Jerusalem guidelines: acute appendicitis (2020)' },
+    { past: 1, q: 'How do you manage acute appendicitis?', a: L('Nil by mouth, IV fluids, analgesia, **IV antibiotics**.', '**Laparoscopic appendicectomy** (open if needed).', 'Selected uncomplicated cases: antibiotics alone (some recur).', 'Abscess: antibiotics and drainage.'), ref: 'WSES Jerusalem guidelines: acute appendicitis (2020)' }
+  ],
+  link: 'gi-ex-abdo', keys: 'right iliac fossa RLQ appendicitis ectopic pregnancy ovarian torsion Crohn neutrophilia'
+});
+
+OSCE.pp({
+  id: 'sk-la', kind: 'sk', rot: 'git', title: 'Local anaesthetic infiltration of a wound', sub: 'Steps, drugs, doses and toxicity',
+  asked: ['221 skill lab'], from: ['B1 Local anaesthesia skills lab, MED221'],
+  scenario: 'Infiltrate local anaesthetic around a laceration before suturing, and answer questions on the drugs.',
+  img: [],
+  steps: [{ t: 'Prepare', k: 'Consent, allergy check, weigh the patient (dose), clean the wound.' }, { t: 'Hold the syringe at a shallow angle', k: 'Small needle (25–27 G).' }, { t: 'Insert through the wound edge', k: 'Into the exposed **subdermal layer of the wound edge**, not through intact skin: less painful.' }, { t: 'Aspirate, then inject while withdrawing', k: 'Advance to the hub, **aspirate** (not in a vessel), then inject slowly as you pull back.' }, { t: 'Go around the wound', k: 'Re-enter through skin **already anaesthetised**.' }, { t: 'Wait and test', k: 'Lidocaine works in 2–5 minutes. Test with the needle tip before suturing.' }],
+  qs: [
+    { past: 1, q: 'Which drugs are used?', a: L('**Lidocaine 1% (10 mg/mL)**: fast onset, about 1–2 hours.', '**Lidocaine with adrenaline**: adrenaline narrows vessels, so less bleeding, longer action, and a **higher maximum dose**.', '**Bupivacaine (Marcaine)**: slower onset, **long action** (several hours).'), ref: 'B1 Local anaesthesia skills lab (MED221); BNF' },
+    { q: 'What are the maximum doses?', a: L('**Lidocaine plain: 3 mg/kg** (max 200 mg).', '**Lidocaine with adrenaline: 7 mg/kg** (max 500 mg).', '**Bupivacaine: 2 mg/kg** (max 150 mg).', 'Example: 70 kg, plain lidocaine 1% → 200 mg = **20 mL**.'), ref: 'BNF' },
+    { q: 'What are the signs of local anaesthetic toxicity, and the treatment?', a: L('**Early:** tingling around the mouth, metallic taste, tinnitus, light-headedness. **Later:** seizures, coma, arrhythmia, cardiac arrest.', '**Treatment:** stop injecting, call for help, ABC, oxygen, treat seizures (benzodiazepine), and give **20% lipid emulsion** IV; prolonged CPR if arrest.'), ref: 'AAGBI Safety Guideline: Management of severe local anaesthetic toxicity' }
+  ],
+  added: [{ t: 'Correction to the skill lab notes', body: 'The notes say lidocaine “only blocks pain, not sensation”. Local anaesthetics block **all** sensory nerve conduction (pain fibres first); patients may still feel **pressure or touch**. The traditional teaching to avoid adrenaline in fingers and toes is outdated: low-dose adrenaline is considered safe in healthy digits, but follow local policy.', ref: 'BNF; Lalonde D. et al., wide-awake hand surgery literature' }],
+  traps: ['Always **aspirate** before injecting.', 'Calculate the maximum dose in mL before you start.'],
+  keys: 'local anaesthetic lidocaine bupivacaine Marcaine adrenaline infiltration toxicity lipid emulsion'
+});
+
+OSCE.pp({
+  id: 'sk-suture', kind: 'sk', rot: 'git', title: 'Suturing: types, instruments, needles, wound healing', sub: 'Name the suture, the instrument and the needle',
+  asked: ['221 skill lab'], from: ['B1 Suturing skills lab, MED221'],
+  scenario: 'Name the suture technique or instrument shown, then answer questions on needles, suture material and wound healing.',
+  img: [P('suture-03', 'Diagram of a suturing sequence', SUT, '**Simple interrupted suture**: the standard skin suture.'), P('suture-02', 'Diagram of a suture line', SUT, '**Continuous (running) suture.**'), P('suture-01', 'Diagram of a suture technique', SUT, '**Vertical mattress suture**: everts the edges in loose or deep wounds.'), P('suture-00', 'Diagram of a suture technique', SUT, '**Horizontal mattress suture**: spreads tension, helps haemostasis.'), P('suture-07', 'Diagram of wound healing', SUT, '**Healing by primary, secondary and tertiary (delayed primary) intention.**'), P('suture-08', 'Diagram of needle points', SUT, '**Needle types:** taper, reverse cutting, conventional cutting, blunt, triangular.')],
+  instr: [{ img: 'assets/pp/suture-04.jpg', credit: 'From ' + SUT, name: 'Needle holder', uses: 'Holds the curved needle, about two-thirds back from the point; ratchet locks it.', note: 'Distinguish from artery forceps: needle holders have short, strong jaws with criss-cross grooves.' },
+    { img: 'assets/pp/suture-05.jpg', credit: 'From ' + SUT, name: 'Toothed (dissecting) forceps', uses: 'Hold **dense tissue such as skin** during closure: the teeth grip with less crushing.' },
+    { img: 'assets/pp/suture-06.jpg', credit: 'From ' + SUT, name: 'Non-toothed (atraumatic) forceps', uses: 'Delicate tissue (bowel, vessels) and dissection.' }],
+  steps: [{ t: 'Simple interrupted', k: 'Enter at 90° about 5 mm from the edge, follow the curve of the needle, exit at the same distance on the other side, instrument tie (surgeon’s knot), knot to one side, cut leaving 5 mm.' }, { t: 'Spacing', k: 'Sutures about 5 mm apart; edges slightly **everted**, not tight (swelling follows).' }],
+  qs: [
+    { past: 1, q: 'Name the suture types and when to use them.', a: L('**Simple interrupted:** most skin wounds; one can be removed if infected.', '**Continuous (running):** fast, even tension; long straight wounds, subcuticular for a good scar.', '**Vertical mattress:** **everts** the edges; deep or loose skin (back of the hand, elbow).', '**Horizontal mattress:** spreads tension; fragile skin, helps stop bleeding.'), ref: 'B1 Suturing skills lab (MED221); Bailey & Love’s Short Practice of Surgery, 28th ed.' },
+    { past: 1, q: 'Name the needle types and their uses.', a: L('**Taper (round-bodied):** soft tissue (bowel, vessels): smallest hole.', '**Conventional cutting:** tough tissue such as **skin**.', '**Reverse cutting:** cutting edge on the outer curve; less tissue tear-out (skin, tendon).', '**Blunt:** friable tissue (liver), fewer needle-stick injuries.'), ref: 'B1 Suturing skills lab (MED221)' },
+    { past: 1, q: 'Monofilament or braided: which for skin?', a: '**Monofilament** (e.g. nylon, polypropylene): smooth, less infection, so used on **skin**. **Braided** (e.g. silk, polyglactin/Vicryl) handles and knots well but harbours bacteria. Size: **more zeros = finer** (3-0 common for skin, 5-0 or 6-0 for the face, 9-0 or finer in eye surgery).', ref: 'B1 Suturing skills lab (MED221)' },
+    { past: 1, q: 'What are primary, secondary and tertiary intention?', a: L('**Primary:** clean wound closed at once; thin scar.', '**Secondary:** left open to heal from the base by granulation (infected wounds, abscess cavities); slower, wider scar.', '**Tertiary (delayed primary):** left open a few days (contaminated), then closed.'), ref: 'B1 Suturing skills lab (MED221)' },
+    { q: 'When are skin sutures removed?', a: '**Face 3–5 days, scalp 7–10, trunk and arms 7–10, legs and feet 10–14, over joints about 14 days.** Longer if healing is poor (diabetes, steroids).', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' }
+  ],
+  added: [{ t: 'Bad wound healing', body: 'Factors: **infection**, poor blood supply, diabetes, steroids, smoking, malnutrition, tension, foreign body, radiotherapy. Abnormal scars: **hypertrophic** (stays within the wound, may settle) vs **keloid** (extends beyond the wound, recurs after excision; more common in darker skin).', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — Wounds, healing and tissue repair' }],
+  keys: 'suture interrupted continuous mattress needle holder forceps taper cutting monofilament braided intention healing'
+});
+
+OSCE.pp({
+  id: 'sk-ng', kind: 'sk', rot: 'git', title: 'Nasogastric tube (Block 3 skill lab)', sub: 'Measure, insert, confirm, indications, contraindications',
+  asked: ['221 skill lab'], from: ['B3 Nasogastric tube skills lab (docx), MED221'],
+  scenario: 'Insert a nasogastric tube in a mannequin and answer questions. (Block 3 GIT skill lab.)',
+  img: [],
+  steps: [{ t: 'Prepare', k: 'Consent, agree a stop signal, check the nostrils; sit the patient up at about **45°**, head neutral.' }, { t: 'Measure (NEX)', k: '**Nose tip → ear lobe → xiphisternum**; mark the tube.' }, { t: 'Lubricate and insert', k: 'Along the floor of the nose, straight back (not up). At the throat, ask the patient to **swallow sips of water** to open the upper oesophageal sphincter.' }, { t: 'Advance to the mark', k: 'Stop if coughing, cyanosis or distress: it may be in the airway.' }, { t: 'Confirm position', k: '**Aspirate and test pH: 1–5.5 = stomach.** If no aspirate or pH > 5.5: **chest X-ray** (tube follows the oesophagus, crosses the diaphragm, tip below it on the left).' }, { t: 'Secure and document', k: 'Tape to the nose, remove the guidewire if present, record the external length.' }],
+  qs: [
+    { past: 1, q: 'How do you check the tube is in the stomach?', a: L('**pH of aspirate 1–5.5** (first-line).', '**Chest X-ray** if no aspirate or pH > 5.5 (gold standard).', 'The **“whoosh” test** (air and stethoscope) in the skill lab notes is **no longer acceptable**: it cannot tell the lung from the stomach.'), ref: 'NHS Improvement Patient Safety Alert: nasogastric tube misplacement (2016); NPSA 2011' },
+    { past: 1, q: 'Give indications.', a: 'Decompress the stomach (**bowel obstruction**, ileus), **feeding and drugs** (unsafe swallow), empty the stomach before surgery or to prevent aspiration, sample gastric contents, remove toxins.', ref: 'B3 Nasogastric tube skills lab (MED221)' },
+    { past: 1, q: 'Give contraindications.', a: '**Basal skull fracture** or severe facial trauma (risk of entering the brain), nasopharyngeal or oesophageal obstruction, recent oesophageal or nasal surgery. Caution: oesophageal varices, clotting problems.', ref: 'B3 Nasogastric tube skills lab (MED221)' },
+    { past: 1, q: 'Give complications.', a: 'Nasal trauma and bleeding, **misplacement in the airway** (aspiration, pneumothorax), oesophageal perforation, sinusitis, sore throat, erosions, intracranial placement in skull fracture.', ref: 'B3 Nasogastric tube skills lab (MED221)' }
+  ],
+  traps: ['**Never** feed through a tube whose position has not been confirmed.'],
+  link: 'gi-ex-ngt', keys: 'nasogastric tube NG NEX pH aspirate whoosh skull fracture feeding'
+});
+
+}
+</script>
+<script>/* l4-pp-anaes.js */
+{
+/* Past papers · Anaesthesia skill lab (Q06). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const AN = 'B1 Anaesthesia skills lab, MED221', I = f => ({ img: 'assets/pp/' + f + '.jpg', credit: 'From ' + AN });
+
+OSCE.pp({
+  id: 'sk-airway', kind: 'sk', rot: 'anaes', title: 'Airway: ETT, oral and nasal airways, C-E grip', sub: 'Identify, indications, confirmation, contraindications',
+  asked: ['219', '220'], from: ['MED221 · 219 1st semester OSCE stations', 'MED221 · 220 1st trimester OSCE stations', 'Anesthesia OSCE checklist, MED222', 'B1 Anaesthesia skills lab, MED221'],
+  scenario: '**219:** airway management with an **oropharyngeal airway and the C-E grip**. **220:** an **endotracheal tube**: identify it, its indications, how to confirm it is in the right place, and the benefit of the cuff.',
+  img: [P('anaes-10', 'Photo of a mask held on a face', AN, '**C-E grip:** thumb and index finger make a **C** on the mask; the other three fingers make an **E** along the jaw (pulling the jaw into the mask).'),
+    P('anaes-04', 'Drawing of an airway held beside the face', AN, '**Sizing an oropharyngeal airway:** from the **incisors (corner of the mouth) to the angle of the jaw**.'),
+    P('anaes-06', 'Drawing of a tube held beside the face', AN, '**Sizing a nasopharyngeal airway:** from the **tip of the nose to the tragus of the ear**.'),
+    P('anaes-03', 'Drawing of hands on the jaw', AN, '**Jaw thrust**: opens the airway without moving the neck (suspected neck injury).')],
+  instr: [Object.assign(I('anaes-15'), { name: 'Cuffed endotracheal tube (ETT)', uses: '**Definitive airway:** general anaesthesia (long procedures, muscle relaxants, risk of aspiration), airway protection (GCS ≤ 8), ventilation in respiratory failure, airway burns or obstruction.', note: 'Parts: 15 mm connector, length markings (cm), **pilot balloon**, cuff, bevelled tip, **Murphy eye** (a side hole: ventilation if the tip is blocked). Adult sizes about **7–7.5 (women), 8–8.5 (men)** internal diameter.' }),
+    Object.assign(I('anaes-12'), { name: 'Laryngoscope (Macintosh, curved blade)', uses: 'Held in the **left hand**; blade tip in the vallecula; lift along the handle (do not lever on the teeth) to see the vocal cords.' }),
+    Object.assign(I('anaes-18'), { name: 'Preformed (RAE) tube', uses: 'Pre-bent tube that keeps the connector away from the surgical field: head, neck and dental surgery.' }),
+    Object.assign(I('anaes-19'), { name: 'ETT with stylet and syringe for the cuff', uses: 'The stylet shapes the tube for a difficult intubation; the syringe inflates the cuff through the pilot balloon (cuff pressure 20–30 cm H₂O).' }),
+    Object.assign(I('anaes-05'), { name: 'Oropharyngeal (Guedel) airway insertion', uses: 'Unconscious patient **without a gag reflex**. Adults: insert upside down (tip to the palate), then **rotate 180°**. Children: insert the right way up with a tongue depressor.', ci: '**Conscious or semi-conscious patient with a gag reflex** (vomiting, aspiration, laryngospasm).' }),
+    Object.assign(I('anaes-07'), { name: 'Nasopharyngeal airway insertion', uses: 'Semi-conscious patient, clenched jaw, gag reflex present. Lubricate, insert straight back along the floor of the nose, bevel towards the septum, with a slight twist.', ci: '**Suspected basal skull fracture** (raccoon eyes, Battle sign, CSF leak) and severe facial trauma; caution with bleeding disorders.' }),
+    Object.assign(I('anaes-08'), { name: 'Laryngeal mask airway (supraglottic airway)', uses: 'Short anaesthetics without a full stomach; rescue when mask ventilation or intubation fails.', ci: 'Full stomach (no protection against aspiration), positions other than supine, high airway pressures.' })],
+  steps: [{ t: 'Open the airway', k: 'Head tilt–chin lift; **jaw thrust** if a neck injury is possible.' }, { t: 'Suction', k: 'Under direct vision.' }, { t: 'Adjunct', k: 'Size and insert an OPA (no gag reflex) or NPA.' }, { t: 'Bag-valve-mask', k: 'C-E grip, two people if possible, 15 L/min oxygen, chest rise, 1 breath over 1 second.' }, { t: 'Definitive airway', k: 'Intubate if needed; confirm with capnography.' }],
+  qs: [
+    { past: 1, q: 'Identify the instrument and give its indications. (220)', a: '**Cuffed endotracheal tube.** Indications: general anaesthesia with muscle relaxants or long surgery, **airway protection** (GCS ≤ 8, risk of aspiration), **ventilation** in respiratory failure or arrest, airway obstruction or burns, need for a secure airway for transfer.', ref: 'Anesthesia OSCE checklist (MED222); Difficult Airway Society guidelines' },
+    { past: 1, q: 'How do you confirm it is in the right place? (220)', a: 'The 220 answer: **capnography and X-ray**. **Continuous waveform capnography** confirms the tube is in the trachea (“no trace = wrong place”). Also chest rise and breath sounds on both sides and none over the stomach. **Chest X-ray** checks the depth: tip about **3–5 cm above the carina**.', ref: 'Royal College of Anaesthetists: “No trace = wrong place”; Difficult Airway Society guidelines' },
+    { past: 1, q: 'What is the benefit of the cuff? (220)', a: 'It **seals the trachea**: allows positive-pressure ventilation without a leak and **protects against aspiration** of gastric contents and blood. Keep the cuff pressure about 20–30 cm H₂O (higher pressure damages the tracheal mucosa).', ref: '220 1st trimester OSCE stations (MED221)' },
+    { past: 1, q: 'What do you do if you suspect a neck injury? (219)', a: 'Keep **manual in-line stabilisation** and open the airway with a **jaw thrust**, not head tilt–chin lift.', ref: 'ATLS 10th ed.; 219 1st semester OSCE stations (MED221)' },
+    { past: 1, q: 'Contraindications of the oral airway? (219)', a: 'A **conscious or semi-conscious patient with an intact gag reflex**: it causes gagging, vomiting and aspiration. Use a nasopharyngeal airway instead.', ref: 'B1 Anaesthesia skills lab (MED221)' },
+    { past: 1, q: 'Contraindications of the nasal airway? (219)', a: 'The 219 answer: **basal skull fracture** (the tube can enter the cranium). Also severe facial or nasal trauma; caution in clotting disorders.', ref: '219 1st semester OSCE stations (MED221)' }
+  ],
+  link: 'an-sk-airway', keys: 'endotracheal tube ETT cuff capnography laryngoscope OPA Guedel NPA C-E grip jaw thrust LMA'
+});
+
+OSCE.pp({
+  id: 'sk-lines', kind: 'sk', rot: 'anaes', title: 'IV cannula, arterial line and Allen’s test', sub: 'Steps, indications, contraindications, complications, sizes',
+  asked: ['221 skill lab', '222 skill lab'], from: ['B1 Anaesthesia skills lab, MED221', 'Anesthesia OSCE checklist, MED222'],
+  scenario: 'Insert an IV cannula in a model arm, or explain an arterial line and Allen’s test.',
+  img: [P('anaes-00', 'Drawing of a cannulation sequence', AN, '**Peripheral IV cannulation** step by step.'), P('anaes-01', 'Drawing of an arterial cannulation sequence', AN, '**Radial arterial line**: needle at 30–45°, flashback, advance the catheter.')],
+  steps: [{ t: 'Prepare', k: 'Identify the patient, consent, hand hygiene, gloves; equipment on the side away from your dominant hand.' }, { t: 'Tourniquet', k: '**5–10 cm above** the site (no longer than a minute); patient makes a fist; palpate a straight vein.' }, { t: 'Clean', k: 'Alcohol swab; let it dry; do not touch again.' }, { t: 'Insert', k: 'Stretch the skin, **bevel up**, 10–30° angle; watch for **flashback**; advance 1–2 mm more, then slide the cannula off the needle.' }, { t: 'Finish', k: 'Release the tourniquet, press over the tip, remove the needle into the sharps bin, cap, flush with saline, dressing, date.' }],
+  qs: [
+    { past: 1, q: 'Indications and contraindications of an IV cannula?', a: L('**Indications:** IV fluids, drugs, blood products, contrast, blood sampling.', '**Contraindications (at that site):** infection or burn over the vein, **AV fistula arm**, arm on the side of a **lymph node dissection** (mastectomy), thrombosed vein, patient refusal.'), ref: 'B1 Anaesthesia skills lab (MED221)' },
+    { past: 1, q: 'Complications of an IV cannula?', a: '**Extravasation/infiltration** (commonest), phlebitis, infection, haematoma, thrombosis, air embolism, accidental arterial puncture.', ref: 'Anesthesia OSCE checklist (MED222)' },
+    { q: 'Cannula sizes and colours?', a: L('**14 G orange** and **16 G grey**: rapid fluids, trauma, haemorrhage (about 200–300 mL/min).', '**18 G green**: blood transfusion, CT contrast, surgery.', '**20 G pink**: routine fluids and drugs.', '**22 G blue** and **24 G yellow**: small veins, children.', 'Rule: **short and wide = fast** (Poiseuille).'), ref: 'BD Venflon product information; ATLS 10th ed.' },
+    { past: 1, q: 'Indications, contraindications and complications of an arterial line?', a: L('**Indications:** continuous blood pressure monitoring (shock, major surgery, inotropes), frequent ABG sampling.', '**Contraindications:** poor collateral flow (abnormal Allen’s test), infection or burn at the site, severe peripheral vascular disease, coagulopathy (relative).', '**Complications:** haematoma, bleeding, **thrombosis and distal ischaemia**, infection, pseudoaneurysm, AV fistula, accidental drug injection.'), ref: 'B1 Anaesthesia skills lab (MED221)' },
+    { past: 1, q: 'How do you do Allen’s test?', a: 'Compress **both radial and ulnar arteries**, patient makes a fist several times until the hand blanches, opens it; release the **ulnar** artery: colour should return within about **5–10 seconds**. Delay = poor ulnar collateral flow, so do not cannulate that radial artery.', ref: 'B1 Anaesthesia skills lab (MED221); Allen test literature' }
+  ],
+  added: [{ t: 'Sterility', body: 'A peripheral cannula needs an alcohol swab and a **non-touch technique**; an arterial line or central line needs full aseptic technique.', ref: 'Anesthesia OSCE checklist (MED222); epic3 national evidence-based guidelines' }],
+  keys: 'IV cannula venflon gauge colour arterial line Allen test radial ABG extravasation'
+});
+
+OSCE.pp({
+  id: 'sk-oxygen', kind: 'sk', rot: 'anaes', title: 'Oxygen devices and pulse oximetry', sub: 'Which device gives which FiO₂; when oximetry is wrong',
+  asked: ['222 checklist'], from: ['Anesthesia OSCE checklist, MED222'],
+  scenario: 'Name the oxygen delivery devices, their flows and FiO₂, and explain when pulse oximetry can be misleading.',
+  img: [P('anaes-20', 'Photo of a finger device', AN, '**Pulse oximeter** on the index finger.')],
+  describe: ['**Low-flow (variable FiO₂):** nasal cannula, simple face mask, non-rebreather mask.', '**High-flow / fixed FiO₂:** **Venturi mask** (colour-coded), high-flow nasal oxygen.', 'Targets: **94–98%** for most patients; **88–92%** if at risk of hypercapnia (COPD).'],
+  qs: [
+    { past: 1, q: 'Give the oxygen devices with their flow and FiO₂.', a: L('**Nasal cannula:** 1–4 L/min → about **24–40%** (each litre adds about 4%).', '**Simple face mask:** 5–10 L/min → about **40–60%**.', '**Non-rebreather mask with reservoir:** 15 L/min → about **60–90%** (emergencies).', '**Venturi mask:** fixed **24, 28, 31, 35, 40, 60%** by colour: COPD.', '**High-flow nasal oxygen:** up to 60 L/min, up to 100%.', 'Then **CPAP/BiPAP**, then intubation.'), ref: 'BTS Guideline for oxygen use in healthcare and emergency settings (2017)' },
+    { past: 1, q: 'What does a pulse oximeter measure, and where?', a: 'Arterial **oxygen saturation (SpO₂)** and **pulse rate**, from the different absorption of red and infrared light by oxygenated and deoxygenated haemoglobin. Usually on a **finger** (index), toe or ear lobe.', ref: 'Anesthesia OSCE checklist (MED222)' },
+    { past: 1, q: 'When does it give a false reading?', a: L('**Carbon monoxide poisoning:** falsely **normal/high**.', '**Methaemoglobinaemia:** reads about **85%** whatever the true value.', '**Poor perfusion** (shock, cold), **movement**, **nail polish**, bright light, wrong probe.', '**Severe anaemia**; **darker skin** can over-read (hidden hypoxaemia).', 'It shows **oxygenation, not ventilation**: CO₂ can rise while SpO₂ is normal on oxygen.'), ref: 'BTS Guideline for oxygen use (2017); MHRA safety information on pulse oximeters and skin pigmentation (2021)' },
+    { q: 'What is pre-oxygenation?', a: 'Breathing **100% oxygen** for about 3 minutes before induction to replace nitrogen in the lungs (**denitrogenation**): the functional residual capacity becomes an oxygen store, giving more safe time before desaturation during intubation.', ref: 'Difficult Airway Society guidelines' }
+  ],
+  traps: ['Oxygen toxicity: avoid high FiO₂ for long periods without need; give the lowest oxygen that reaches the target.'],
+  keys: 'oxygen nasal cannula face mask non-rebreather venturi FiO2 pulse oximeter false reading carbon monoxide'
+});
+
+OSCE.pp({
+  id: 'sk-preop', kind: 'sk', rot: 'anaes', title: 'Pre-operative assessment and fasting', sub: 'Fasting times, LEMON, ASA, malignant hyperthermia',
+  asked: ['223 summary'], from: ['Preoperative assessment summary, MED223'],
+  scenario: 'Questions on pre-operative assessment: fasting times with worked examples, predicting a difficult airway, ASA grade and malignant hyperthermia.',
+  img: [],
+  describe: ['**Fasting (elective):** clear fluids **2 h**, breast milk **4 h**, formula or non-human milk **6 h**, light meal **6 h**, fatty or fried food and meat **8 h**.', '**Trauma:** gastric emptying stops at the time of injury, so the fasting time counts **only up to the injury**: treat as a **full stomach** → **rapid sequence induction**.', '**Airway: LEMON**: Look externally, Evaluate 3-3-2, Mallampati, Obstruction, Neck mobility.'],
+  qs: [
+    { past: 1, q: 'He ate at 7 am, was injured at 8 am, and arrived at 3 pm without eating. How long has he fasted?', a: 'Only **1 hour** (7 am to the injury at 8 am): pain and stress stop gastric emptying. He has a **full stomach**: use **rapid sequence induction** (pre-oxygenation, induction drug and fast-acting relaxant, no mask ventilation if possible, cricoid pressure per local practice).', ref: 'Preoperative assessment summary (MED223); ASA Practice guidelines for preoperative fasting (2023)' },
+    { past: 1, q: 'A baby breastfed at 11 am. When is the earliest elective surgery?', a: 'Breast milk needs **4 hours**, so **3 pm**. (Infant formula would need 6 hours: 5 pm.) The summary’s example answer of 4 pm does not match either rule; use the times above.', ref: 'ASA Practice guidelines for preoperative fasting (2023)' },
+    { past: 1, q: 'What is the most reliable sign of a difficult laryngoscopy, and how do you assess the airway?', a: L('The summary: **neck mobility**.', '**LEMON:** **L**ook (beard, short neck, large tongue, protruding teeth, facial trauma), **E**valuate **3-3-2** (3 fingers mouth opening, 3 fingers chin to hyoid, 2 fingers hyoid to thyroid notch), **M**allampati (class III–IV = difficult), **O**bstruction (stridor, muffled voice, difficult swallowing), **N**eck mobility.'), ref: 'Preoperative assessment summary (MED223)' },
+    { past: 1, q: 'What is the ASA classification?', a: L('**I:** healthy.', '**II:** mild systemic disease (controlled hypertension or diabetes).', '**III:** severe systemic disease (poorly controlled diabetes, COPD, morbid obesity).', '**IV:** severe disease that is a constant threat to life.', '**V:** moribund, not expected to survive without the operation.', '**VI:** brain-dead organ donor. Add **E** for emergency.'), ref: 'ASA Physical Status Classification System (2020 update)' },
+    { past: 1, q: 'What is malignant hyperthermia, and how is it treated?', a: L('**Inherited** (often RYR1) reaction to **volatile anaesthetics and suxamethonium**: muscle rigidity, rapidly **rising end-tidal CO₂**, tachycardia, fever, **hyperkalaemia**, acidosis, myoglobinuria and kidney injury.', '**Treatment:** stop the trigger, 100% oxygen, call for help, **dantrolene 2.5 mg/kg IV**, repeated (1 mg/kg) up to 10 mg/kg; cool, treat hyperkalaemia, monitor urine. Future anaesthetics: **total intravenous anaesthesia** and no suxamethonium.'), ref: 'AAGBI Safety Guideline: Malignant hyperthermia crisis (2020)' },
+    { past: 1, q: 'When should a smoker stop before surgery?', a: '**12–24 hours** clears carbon monoxide (better oxygen delivery). **6–8 weeks** reduces lung and wound complications. Any stopping helps.', ref: 'Preoperative assessment summary (MED223); Royal College of Anaesthetists perioperative guidance' },
+    { q: 'Which routine tests are needed in a healthy patient?', a: 'None routinely for minor surgery in ASA I. Pregnancy test for women of childbearing age (with consent); others by age, disease and size of surgery.', ref: 'NICE NG45 Routine preoperative tests for elective surgery' }
+  ],
+  added: [{ t: 'Corrections to the summary', body: '**Dantrolene** is 2.5 mg/kg (the summary’s “1.5 g/kg/h” is wrong). The **oestrogen-containing pill** is stopped about **4 weeks** before major surgery, not 3 months.', ref: 'AAGBI Malignant hyperthermia guideline (2020); NICE NG89 Venous thromboembolism in over 16s' }],
+  keys: 'preoperative fasting rules breast milk formula clear fluids trauma full stomach rapid sequence LEMON Mallampati ASA malignant hyperthermia dantrolene'
+});
+
+}
+</script>
+<script>/* l5-pp-renal.js */
+{
+/* Past papers · Urology and nephrology (Q07). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const F214 = 'MED221 Drive · 214 2nd semester OSCE stations', F215 = 'MED221 Drive · 215 OSCE stations', EOY = 'MED221 Drive · 220 End of Year OSCE stations', UC = 'Urology OSCE checklist, MED222';
+
+OSCE.pp({
+  id: 'dx-stone', kind: 'dx', rot: 'renal', title: 'Kidney and ureteric stone', sub: 'Pain, X-ray, CT and first management',
+  asked: ['215', '216', '221'], from: ['MED221 · 215 OSCE stations (urology, written)', 'Urology OSCE checklist, MED222 (past stations 216, 215)'],
+  scenario: 'A written station with a **KUB X-ray** and a **CT**. Where is the pain? Why is no stone seen on the X-ray? What does the CT show? What causes the pain? What is the initial management?',
+  img: [P('kub-xray', 'Abdominal X-ray (KUB)', F215, '**KUB X-ray with no obvious radio-opaque stone**: a uric acid stone is radiolucent; CT is needed.'), P('ureter-stone-diagram', 'Diagram of a ureter', F215, '**Stone impacted in the ureter**, with dilatation above it (hydroureter).')],
+  describe: ['**KUB X-ray:** follow the course of the ureters: transverse processes of the lumbar vertebrae → sacroiliac joints → ischial spines → bladder. Look for a radio-opaque density.', '**Non-contrast CT KUB:** the stone (bright, any type), **hydroureter and hydronephrosis** above it, perinephric stranding.', 'Common sites of impaction: **pelviureteric junction, pelvic brim (crossing the iliac vessels), vesicoureteric junction**.'],
+  qs: [
+    { past: 1, q: 'Where is the pain?', a: '**Colicky loin pain** at the renal angle, **radiating along the ureter to the groin**, and to the **scrotum or labia majora**. Restless patient, nausea, haematuria. (Stone at the vesicoureteric junction: frequency, urgency, pain at the tip of the penis.)', ref: '215 OSCE stations (MED221); EAU Guidelines on Urolithiasis' },
+    { past: 1, q: 'How do you explain the absence of a stone on the X-ray?', a: '**Uric acid stones are radiolucent** (also indinavir and xanthine stones). Small stones, stones over bone (sacrum, transverse processes) and bowel gas can also hide them. **About 90% of stones are radio-opaque** (calcium oxalate and phosphate).', ref: 'EAU Guidelines on Urolithiasis' },
+    { past: 1, q: 'What does the CT show?', a: '**A stone obstructing the left ureter, with hydroureteronephrosis above it.** Non-contrast CT KUB is the **test of choice** (sensitive for all stone types and size). Use ultrasound first in pregnancy and children.', ref: 'NICE NG118 Renal and ureteric stones' },
+    { past: 1, q: 'What causes the pain?', a: 'Obstruction raises pressure in the ureter and renal pelvis: **stretching of the collecting system and renal capsule**, and **spasm** of the ureteric smooth muscle (prostaglandin-mediated). That is why NSAIDs work best.', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — The kidneys and ureters' },
+    { past: 1, q: 'What is the initial management?', a: L('**Analgesia: NSAID first** (e.g. diclofenac IM/PR or IV ibuprofen); IV paracetamol; opioids if NSAIDs are contraindicated. Antispasmodics (hyoscine) do not help.', 'Normal fluid intake (no forced fluids).', '**Stone ≤ 5–10 mm, distal ureter:** watchful waiting ± **tamsulosin** (medical expulsive therapy).', '**Infection with obstruction (fever) or a single kidney, AKI, or uncontrolled pain:** **urgent decompression** (stent or nephrostomy) + antibiotics.', 'Larger stones: **ESWL, ureteroscopy**, PCNL for large kidney stones.'), ref: 'NICE NG118 Renal and ureteric stones; EAU Guidelines on Urolithiasis' }
+  ],
+  added: [{ t: 'Preventing recurrence', body: 'Drink enough to pass **2–2.5 L of urine a day**, less salt, normal calcium intake, less animal protein; analyse the stone; check calcium and urate. Stones are common in Saudi Arabia because of heat and dehydration.', ref: 'NICE NG118; EAU Guidelines on Urolithiasis' }],
+  link: 'rn-hx-uropain', keys: 'renal colic ureteric stone KUB CT radiolucent uric acid hydronephrosis tamsulosin NSAID'
+});
+
+OSCE.pp({
+  id: 'dx-haematuria', kind: 'dx', rot: 'renal', title: 'Painless visible haematuria', sub: 'Bladder cancer until proven otherwise',
+  asked: ['216'], from: ['Urology OSCE checklist, MED222 (past station 216: stones and painless haematuria)'],
+  scenario: 'A data station: an older man with **painless visible haematuria**. What is the most worrying cause, and how do you investigate?',
+  img: [],
+  describe: ['Ask: visible or not, painless or painful, when in the stream (start = urethra, end = bladder neck, throughout = bladder or above), clots, smoking, occupation (dyes, rubber), schistosomiasis, anticoagulants.'],
+  qs: [
+    { past: 1, q: 'What is the most likely and most important diagnosis?', a: '**Bladder cancer (urothelial carcinoma) until proven otherwise**, especially in a smoker over 45. Others: kidney cancer, upper tract urothelial cancer, prostate cancer, stones, infection, BPH, glomerulonephritis (with protein, casts, hypertension).', ref: 'NICE NG12 Suspected cancer: recognition and referral' },
+    { past: 1, q: 'How do you investigate?', a: L('**Urinalysis and culture** (exclude infection), **U&E/eGFR**, CBC, clotting, PSA (men, after counselling).', '**Flexible cystoscopy**: sees the bladder.', '**CT urogram**: kidneys and ureters (upper tract).', '**Urine cytology** (adjunct).', 'Suspicious lesion: **TURBT** (transurethral resection) for diagnosis and staging.'), ref: 'NICE NG12; NICE NG2 Bladder cancer: diagnosis and management' },
+    { q: 'Risk factors for bladder cancer?', a: '**Smoking** (the main one), **aromatic amines** (dye, rubber, leather industries), age, male sex, **cyclophosphamide**, pelvic radiotherapy, **schistosomiasis** (squamous cell carcinoma), long-term catheters.', ref: 'NICE NG2 Bladder cancer' }
+  ],
+  traps: ['Do not stop at “UTI” in a man over 45 with visible haematuria: treat, then still investigate.', 'Anticoagulants do not explain haematuria: investigate anyway.'],
+  link: 'rn-hx-hematuria', keys: 'painless haematuria bladder cancer cystoscopy CT urogram cytology smoking'
+});
+
+OSCE.pp({
+  id: 'dx-bladder-rupture', kind: 'dx', rot: 'renal', title: 'Bladder rupture after a pelvic fracture', sub: 'Pelvic X-ray and cystogram: extraperitoneal vs intraperitoneal',
+  asked: ['214', '215'], from: ['MED221 · 214 2nd semester OSCE stations (urology pictures, male)', 'MED221 · 215 OSCE stations (female interpretation)'],
+  scenario: 'Label the pictures, then answer: what is the most likely cause? Which cystogram goes with this condition? Can it cause an acute abdomen? (Past answers: **road traffic accident; extraperitoneal rupture; no**.)',
+  img: [P('pelvis-fracture', 'Pelvic X-ray (arrows added)', F214, '**Pelvic X-ray: fractures of the pelvic ring (pubic rami)**, the usual cause of extraperitoneal bladder rupture.'),
+    P('cystogram-a', 'Cystogram A', F214, '**Cystogram A: flame-shaped contrast leaking around the bladder base, confined to the pelvis: extraperitoneal rupture** (the 214 answer).'),
+    P('cystogram-b', 'Cystogram B', F214, '**Cystogram B** from the same station. Decide: does leaked contrast stay in the pelvis around the bladder (extraperitoneal), or outline bowel loops and the paracolic gutters (intraperitoneal)?'),
+    P('bladder-rupture-diagram', 'Drawing of the bladder', F214, '**Extraperitoneal bladder rupture** (the tear is below the peritoneal reflection).')],
+  describe: ['**Pelvic X-ray:** fractures of the pubic rami, diastasis of the symphysis, sacroiliac joint disruption.', '**Extraperitoneal rupture:** contrast leaks into the perivesical space in **flame-shaped streaks**, staying in the pelvis.', '**Intraperitoneal rupture:** contrast **outlines loops of bowel** and fills the paracolic gutters (dome rupture after a blow to a full bladder).', 'Modern test: **CT cystogram** (retrograde filling with at least 350 mL of contrast).'],
+  qs: [
+    { past: 1, q: 'What is the most likely cause?', a: '**Blunt trauma, especially a road traffic accident with a pelvic fracture** (extraperitoneal). A blow to the lower abdomen with a full bladder (seat belt, assault, alcohol) → intraperitoneal. Also iatrogenic (surgery, TURBT).', ref: 'EAU Guidelines on Urological Trauma' },
+    { past: 1, q: 'Which cystogram goes with this condition?', a: 'The one with **flame-shaped extravasation confined to the pelvis**: **extraperitoneal rupture** (Cystogram A in the 214 file).', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'Can this condition cause an acute abdomen?', a: 'The past answer: **No**. Extraperitoneal urine stays outside the peritoneum. **Intraperitoneal** rupture leaks urine into the peritoneal cavity and **can** cause peritonitis (and a rise in creatinine from reabsorbed urine).', ref: '215 OSCE stations (MED221)' },
+    { q: 'How do you treat each type?', a: L('**Extraperitoneal:** usually **urethral catheter drainage for 10–14 days**, then a cystogram. Surgery if the bladder neck is involved, bone fragments are in the bladder, or a laparotomy is being done anyway.', '**Intraperitoneal:** **surgical repair** (laparotomy or laparoscopy).', '**Blood at the meatus:** suspect **urethral injury** → retrograde urethrogram before any catheter; suprapubic catheter if injured.'), ref: 'EAU Guidelines on Urological Trauma' }
+  ],
+  traps: ['Never pass a urethral catheter blindly when there is **blood at the meatus** after a pelvic fracture.'],
+  keys: 'bladder rupture extraperitoneal intraperitoneal cystogram pelvic fracture flame shaped trauma urethral injury'
+});
+
+OSCE.pp({
+  id: 'dx-torsion', kind: 'dx', rot: 'renal', title: 'Testicular torsion', sub: 'Label four pictures, then timing and surgery',
+  asked: ['214', '221'], from: ['MED221 · 214 2nd semester OSCE stations (urology pictures, female)', 'Urology OSCE checklist, MED222 (past station 214)'],
+  scenario: 'Four pictures (Doppler, scrotum, testis at surgery). What do you see in picture 1? What is the diagnosis? How fast would you treat it? What would you do in picture 3? How would you manage picture 4?',
+  img: [P('torsion-set', 'Four pictures: ultrasound, scrotum and two operative photos', F214, '**Testicular torsion:** (1) **Doppler: no blood flow** in the testis; (2) swollen red hemiscrotum; (3) dark testis at exploration; (4) twisted cord and a dead (black) testis.')],
+  describe: ['**Picture 1 (Doppler):** loss of colour flow in the testis = no blood supply.', '**Clinically:** sudden severe testicular pain in a teenager, vomiting, **high-riding testis with a horizontal lie**, **absent cremasteric reflex**, elevating the testis does not relieve pain (negative Prehn sign).', 'Anatomy: the **bell-clapper deformity** (testis hangs freely in the tunica vaginalis), usually on **both** sides.'],
+  qs: [
+    { past: 1, q: 'What do you see in picture 1?', a: '**Loss of vascularity (no flow) in the testis** on colour Doppler.', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'What is the most probable diagnosis?', a: '**Testicular torsion.**', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'How fast would you treat it?', a: '**Immediately.** It is a surgical emergency: salvage is over **90% within 6 hours** and falls sharply after that. **Do not delay surgery for an ultrasound** if the clinical picture is typical.', ref: 'EAU Guidelines on Paediatric Urology; BAUS guidance' },
+    { past: 1, q: 'What would you do in picture 3?', a: 'The past answer: **detorsion of the affected testis and bilateral orchidopexy** (fix both testes, because the bell-clapper anomaly is usually on both sides). Wrap it in warm swabs and wait to see colour return.', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'How would you manage picture 4?', a: 'The testis is dead (black, no colour return): **orchidectomy of the affected testis and contralateral orchidopexy**.', ref: '214 2nd semester OSCE stations (MED221)' },
+    { q: 'What is the differential diagnosis of an acute scrotum?', a: '**Torsion of a testicular appendage** (blue dot sign), **epididymo-orchitis** (gradual, fever, urinary symptoms, Prehn sign positive), trauma, incarcerated hernia, tumour with bleeding, Henoch–Schönlein purpura.', ref: 'EAU Guidelines on Paediatric Urology' }
+  ],
+  link: 'rn-ex-genital', keys: 'testicular torsion Doppler no flow orchidopexy orchidectomy bell clapper acute scrotum'
+});
+
+OSCE.pp({
+  id: 'dx-retention', kind: 'dx', rot: 'renal', title: 'Acute urinary retention', sub: 'History, causes, catheter, cystoscopy picture',
+  asked: ['220'], from: ['MED221 · 220 End of Year OSCE stations (urology: history + pictures)', 'Urology OSCE checklist, MED222 (past station 220)'],
+  scenario: 'A **73-year-old man with acute urinary retention**. What will you ask in the history? Give 4 causes and one non-obstructive cause. A picture of a distended bladder. First-line management and its contraindications? Then a **cystoscopy picture**: describe it.',
+  img: [P('distended-bladder', 'Photo of the lower abdomen', EOY, '**Suprapubic swelling: distended bladder** (painful, dull to percussion, cannot get below it).'), P('cystoscopy-bph', 'Endoscopic view', EOY, '**Cystoscopy: enlarged lateral prostatic lobes compressing the prostatic urethra: benign prostatic hyperplasia.**')],
+  describe: ['**Bladder on examination:** smooth suprapubic mass arising from the pelvis, **cannot get below it**, **dull to percussion**, tender in acute retention.', '**Cystoscopy:** two large lobes meeting in the midline, narrowing the prostatic urethra = BPH (“kissing lobes”).'],
+  qs: [
+    { past: 1, q: 'What important points will you ask in the history?', a: L('**Lower urinary tract symptoms** before: hesitancy, weak stream, dribbling, nocturia, frequency.', '**Triggers:** **constipation**, **drugs** (anticholinergics, opioids, antihistamines, decongestants), alcohol, recent anaesthetic or surgery, infection, immobility.', '**Haematuria**, weight loss, bone pain (cancer), previous **stricture**, trauma or instrumentation.', '**Neurological:** back pain, leg weakness, saddle numbness (**cauda equina**), diabetes, MS, stroke.'), ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'Give 4 causes, and one cause without obstruction.', a: L('**Obstructive:** **BPH** (commonest), **urethral stricture**, **clot retention**, prostate cancer, stone, constipation, phimosis.', '**Non-obstructive: neurogenic bladder** (spinal cord injury, cauda equina, diabetes, MS), drugs, post-operative.'), ref: 'NICE CG97 Lower urinary tract symptoms in men' },
+    { past: 1, q: 'What is the first-line management, and its contraindications?', a: L('**Urethral (Foley) catheter**: record the **residual volume** (> 1 L suggests chronic retention; watch for post-obstructive diuresis).', '**Contraindications:** suspected **urethral trauma** (blood at the meatus, pelvic fracture), known **stricture** or failed attempts, severe urethral infection.', 'If contraindicated: **suprapubic catheter**.'), ref: 'Urology OSCE checklist (MED222)' },
+    { past: 1, q: 'What else would you do for the prostate and the bladder?', a: '**DRE** (size, nodules) and **ultrasound** (bladder volume, hydronephrosis); U&E (renal function), urinalysis, PSA later (not just after catheterisation). Bladder: **cystoscopy** and cystography. Neurogenic bladder: **urodynamic studies**.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'Describe the cystoscopy picture.', a: '**Enlarged prostatic lobes compressing the urethra: benign prostatic hyperplasia.**', ref: '220 End of Year OSCE stations (MED221)' },
+    { q: 'What next after the catheter?', a: 'Start an **alpha-blocker (tamsulosin)** for 2–3 days, then a **trial without catheter**. If it fails or retention recurs: **TURP** (or other prostate surgery).', ref: 'NICE CG97; EAU Guidelines on Male LUTS' }
+  ],
+  link: 'rn-ex-uro', keys: 'acute urinary retention BPH catheter suprapubic stricture neurogenic cystoscopy tamsulosin TWOC'
+});
+
+OSCE.pp({
+  id: 'dx-pd-tube', kind: 'dx', rot: 'renal', title: 'Renal failure examination: identify the tube', sub: 'Ascites, peritoneal dialysis catheter, CKD causes, dialysis indications',
+  asked: ['214', '215–219'], from: ['MED221 · 214 2nd semester OSCE stations (renal failure examination)', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'Examine for **ascites only** (it was positive). **Identify the tube** connected to the patient. What other systems would you examine? Mention 4 causes of CKD and 4 indications for dialysis.',
+  img: [],
+  describe: ['**A soft tube coming out of the lower abdomen (usually below and lateral to the umbilicus), with a cuff under the skin:** a **peritoneal dialysis (Tenckhoff) catheter**.', 'Other renal clues: AV fistula (forearm), tunnelled central line (neck), transplant scar in an iliac fossa, nephrectomy scars.'],
+  qs: [
+    { past: 1, q: 'How do you test for ascites?', a: '**Shifting dullness** (percuss from the umbilicus to the flank until dull, mark, roll the patient towards you, wait 30–60 s, percuss again: dull becomes resonant) and **fluid thrill** for large, tense ascites (an assistant’s hand on the midline).', ref: 'Talley & O’Connor’s Clinical Examination, 9th ed.' },
+    { past: 1, q: 'Identify the tube.', a: 'A **peritoneal dialysis catheter (Tenckhoff catheter)**: dialysis fluid runs into the peritoneal cavity, dwells, and drains out. (Fluid in the abdomen here may be dialysate.)', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'What other organs or systems would you examine?', a: '**Liver** (stigmata), **heart** (pericardial rub, fluid overload), **lungs** (effusions, crackles), **lower limbs** (oedema), **PR**; also BP, fundi, AV fistula, signs of uraemia.', ref: '214 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'Mention 4 causes of chronic kidney disease.', a: '**Diabetes**, **hypertension**, **glomerulonephritis**, **polycystic kidney disease**; also obstructive uropathy, chronic pyelonephritis/reflux, drugs (NSAIDs, lithium), SLE.', ref: 'KDIGO 2024 Clinical Practice Guideline for CKD' },
+    { past: 1, q: 'Mention 4 indications for dialysis.', a: L('Past answer: refractory **uraemic encephalopathy**, refractory **uraemic pericarditis**, refractory **hyperkalaemia**, refractory **pulmonary oedema**.', 'Mnemonic **AEIOU:** **A**cidosis, **E**lectrolytes (K⁺), **I**ntoxication (lithium, methanol, salicylates), **O**verload, **U**raemia (pericarditis, encephalopathy, bleeding).', 'In CKD: symptoms of kidney failure usually around eGFR 5–10.'), ref: 'KDIGO 2024 CKD guideline; 214 2nd semester OSCE stations (MED221)' },
+    { q: 'A PD patient has abdominal pain and cloudy fluid. What is it?', a: '**PD peritonitis**: effluent white cells > 100/µL with > 50% neutrophils. Send fluid for count and culture; **intraperitoneal antibiotics**.', ref: 'ISPD Peritonitis Guideline (2022)' }
+  ],
+  link: 'rn-ex-renal', keys: 'peritoneal dialysis Tenckhoff catheter ascites shifting dullness CKD causes dialysis indications AEIOU'
+});
+
+OSCE.pp({
+  id: 'dx-renal-signs', kind: 'dx', rot: 'renal', title: 'Signs of kidney disease: nails, hands, eyes, legs', sub: 'Name the sign and its meaning',
+  asked: ['222 checklist'], from: ['Nephrology OSCE checklist, MED222', 'Urology OSCE checklist, MED222 (pictures)'],
+  scenario: 'Sign pictures from the nephrology examination: name each sign and what it suggests.',
+  img: [P('renal-nails', 'Photo of the fingernails', UC, '**Half-and-half (Lindsay) nails / leukonychia**: pale proximal nail, red-brown distal band: **CKD** (leukonychia: low albumin).'), P('renal-asterixis', 'Photo of outstretched hands', UC, '**Testing for asterixis (flapping tremor)**: uraemia, liver failure, CO₂ retention.'), P('renal-oedema', 'Photo of both lower legs', UC, '**Pitting oedema of both legs**: fluid overload, nephrotic syndrome, heart failure.')],
+  describe: ['**Hands:** leukonychia (white nail bed: **low albumin**), **half-and-half nails** (CKD), koilonychia (spoon nails: **iron deficiency**), **asterixis**, pale palmar creases (anaemia), AV fistula, scratch marks (uraemic itch).', '**Eyes:** pallor, jaundice, **band keratopathy** (calcium in the cornea: hypercalcaemia, CKD), lid oedema.', '**Face:** **malar rash** (SLE, lupus nephritis).', '**Legs:** pitting oedema; grade by level (ankle, knee, thigh).'],
+  qs: [
+    { past: 1, q: 'Name the nail signs and their causes.', a: L('**Leukonychia:** hypoalbuminaemia (nephrotic syndrome, liver disease, malnutrition).', '**Half-and-half (Lindsay) nails:** **CKD**.', '**Koilonychia:** iron-deficiency anaemia.'), ref: 'Nephrology OSCE checklist (MED222); Talley & O’Connor’s Clinical Examination, 9th ed.' },
+    { past: 1, q: 'How do you test for asterixis, and what are its causes?', a: 'Arms out, **wrists cocked back**, fingers spread, for 15–30 seconds: an irregular **flapping** movement. Causes: **uraemia**, **hepatic encephalopathy**, **CO₂ retention** (type 2 respiratory failure).', ref: 'Talley & O’Connor’s Clinical Examination, 9th ed.' },
+    { past: 1, q: 'What is band keratopathy, and the malar rash?', a: '**Band keratopathy:** a grey-white band of calcium across the cornea at the level of the open eyelids: **hypercalcaemia**, CKD (high calcium-phosphate product), chronic eye inflammation. **Malar (butterfly) rash:** red rash over the cheeks and nose, sparing the nasolabial folds: **SLE** (think lupus nephritis).', ref: 'Nephrology OSCE checklist (MED222)' },
+    { q: 'How do you grade pitting oedema?', a: 'Press firmly for about 5–10 seconds over the tibia; note the **level it reaches** (ankle, mid-shin, knee, thigh, sacrum) and the **depth and time to refill**. Check the sacrum in bed-bound patients.', ref: 'Macleod’s Clinical Examination, 14th ed.' }
+  ],
+  link: 'rn-ex-renal', keys: 'leukonychia half and half Lindsay nails koilonychia asterixis band keratopathy malar rash oedema CKD signs'
+});
+
+OSCE.pp({
+  id: 'sk-dipstick', kind: 'sk', rot: 'renal', title: 'Urine dipstick', sub: 'Do it, read it, interpret each pad',
+  asked: ['221 skill lab', '222 skill lab'], from: ['Urology Skill Lab, MED222', 'B2 Urology skills lab, MED221'],
+  scenario: 'Perform a urine dipstick on a sample and interpret the result.',
+  img: [P('dipstick-pot', 'Photo of test strips and a colour chart', UC, '**Urine reagent strips** with the colour chart on the bottle.'), P('dipstick-chart', 'Photo of the side of a bottle', UC, '**Dipstick colour chart**: each pad has its own reading time.')],
+  steps: [{ t: 'Prepare', k: 'Hand hygiene, gloves; **clean-catch midstream** sample in a labelled container (name, date of birth, ID); check the strips’ expiry date.' }, { t: 'Look at the urine', k: 'Colour (straw, dark, red, brown), clarity (cloudy), smell.' }, { t: 'Dip', k: 'Immerse the strip so **every pad is wet**, remove at once, tap off the excess on the rim (hold it horizontal).' }, { t: 'Read', k: 'Against the bottle chart, **at the time stated for each pad** (30 seconds to 2 minutes).' }, { t: 'Finish', k: 'Dispose, document, act on the result (MSU culture, pregnancy test, ACR).' }],
+  qs: [
+    { past: 1, q: 'What does each pad mean?', a: L('**Leucocytes:** white cells (infection, inflammation, stones).', '**Nitrites:** Gram-negative bacteria (E. coli) that convert nitrate.', '**Blood:** red cells, haemoglobin or myoglobin.', '**Protein:** mainly **albumin** (kidney disease, UTI, fever, exercise).', '**Glucose:** diabetes, pregnancy, low renal threshold.', '**Ketones:** **DKA**, starvation, vomiting.', '**Bilirubin:** obstructive jaundice; **urobilinogen:** haemolysis, liver disease.', '**pH**, **specific gravity** (concentration).'), ref: 'Urology Skill Lab (MED222)' },
+    { q: 'When can it mislead?', a: L('**Vitamin C:** false-negative blood and glucose.', '**Blood positive with no red cells on microscopy:** myoglobin (rhabdomyolysis) or haemoglobin (haemolysis).', '**Nitrites:** need about 4 hours in the bladder; some organisms do not make them.', '**Protein:** misses light chains (myeloma): use urine protein electrophoresis.', 'Contamination: menstruation, poor collection.'), ref: 'UKHSA Diagnosis of urinary tract infections: quick reference tool (2023)' },
+    { q: 'Should you use a dipstick to diagnose a UTI in an older person?', a: '**No** in people over 65: asymptomatic bacteriuria is common and the dipstick is misleading. Decide on symptoms and send a culture.', ref: 'UKHSA Diagnosis of urinary tract infections (2023); NICE NG109' }
+  ],
+  keys: 'urine dipstick urinalysis leucocytes nitrites blood protein ketones vitamin C midstream'
+});
+
+OSCE.pp({
+  id: 'sk-catheter', kind: 'sk', rot: 'renal', title: 'Urinary catheter: male and female', sub: 'Steps, catheter types, indications, contraindications',
+  asked: ['221 skill lab', '222 skill lab'], from: ['Urology Skill Lab, MED222', 'B2 Urology skills lab, MED221'],
+  scenario: 'Insert a urethral catheter in a male or female mannequin, then answer questions on catheter types.',
+  img: [],
+  steps: [{ t: 'Prepare', k: 'Consent, chaperone, expose umbilicus to knees. Equipment: sterile pack, gloves, antiseptic, **lidocaine gel**, catheter (12–14 Fr), **10 mL sterile water** syringe, bag.' }, { t: 'Clean', k: '**Male:** retract the foreskin, clean the meatus outwards. **Female:** spread the labia with the non-dominant hand (now not sterile), clean front to back.' }, { t: 'Anaesthetic gel', k: '**Male:** instil lidocaine gel into the urethra and wait 3–5 minutes.' }, { t: 'Insert', k: '**Male:** hold the penis up at 90° (straightens the urethra), insert, lower the penis at resistance (prostate), advance **to the hilt**. **Female:** insert about 5–7 cm until urine flows, then 2–3 cm more.' }, { t: 'Inflate the balloon', k: 'Only **after urine flows**; stop at once if there is pain (balloon in the urethra). Pull back gently.' }, { t: 'Finish', k: '**Replace the foreskin** (prevents paraphimosis), connect the bag below the bladder, secure, record residual volume.' }],
+  qs: [
+    { past: 1, q: 'When do you use a 1-way, 2-way and 3-way catheter?', a: L('**1-way (no balloon, in-out):** single drainage or urine sample, intermittent self-catheterisation, retrograde urethrogram, instilling drugs.', '**2-way (Foley, with balloon):** standard indwelling catheter: retention, monitoring urine output, perioperative, incontinence in palliative care.', '**3-way:** extra channel for **continuous bladder irrigation**: **haematuria with clots** (after TURP, bladder tumour).'), ref: 'Urology Skill Lab (MED222)' },
+    { past: 1, q: 'What are the contraindications?', a: '**Suspected urethral trauma** (blood at the meatus, pelvic fracture, high-riding prostate), known **stricture** or resistance, severe **urethritis or prostatitis**. Use a suprapubic catheter instead.', ref: 'Urology Skill Lab (MED222)' },
+    { q: 'What are the complications?', a: '**Infection (CAUTI)**, urethral trauma and false passage, **paraphimosis**, bleeding, balloon inflated in the urethra, blockage, stricture later.', ref: 'NICE QS90 Urinary tract infections in adults' }
+  ],
+  traps: ['Inflating the balloon before urine flows can rupture the urethra.', 'Always replace the foreskin.'],
+  link: 'rn-ex-uro', keys: 'urinary catheter Foley 3-way irrigation male female insertion paraphimosis suprapubic'
+});
+
+OSCE.pp({
+  id: 'sk-testis-model', kind: 'sk', rot: 'renal', title: 'Testicular examination on the model', sub: 'Find the epididymis; describe a mass',
+  asked: ['222 skill lab'], from: ['Urology Skill Lab, MED222'],
+  scenario: 'Examine the testicular model, explain it as self-examination, and describe any mass.',
+  img: [P('testis-model', 'Photo of a training model', UC, '**Testicular examination model**: find the **epididymis on the back** of each testis to tell front from back.')],
+  steps: [{ t: 'Introduce', k: 'Consent, chaperone, patient **standing** (varicocele, hernia), ask about pain: start with the normal side.' }, { t: 'Inspect', k: 'Size, symmetry, scars, swelling, dilated veins, skin.' }, { t: 'Palpate each testis', k: 'Between thumb and first two fingers, rolling gently: size, consistency, surface, masses.' }, { t: 'Epididymis', k: '**Posterior and above** the testis: head, body, tail.' }, { t: 'Cord and cough', k: 'Feel the vas deferens; **can you get above the swelling?** Hand at the neck of the scrotum and ask the patient to cough (hernia).' }, { t: 'Transilluminate', k: 'A light behind a swelling: glows = fluid (hydrocele, cyst).' }],
+  qs: [
+    { past: 1, q: 'How do you tell the front from the back of the model?', a: 'The **epididymis lies posteriorly** (and superiorly). The front of the testis is smooth.', ref: 'Urology Skill Lab (MED222)' },
+    { past: 1, q: 'How do you describe a scrotal mass?', a: L('**Can you get above it?** No → inguinoscrotal **hernia**.', '**Is it separate from the testis?** Yes → epididymal cyst or epididymitis. No (testis cannot be felt separately) → hydrocele or tumour.', '**Transilluminates?** Hydrocele, epididymal cyst.', 'Then number, size, site, shape, consistency (hard = suspicious), tenderness, mobility, cough impulse.', '**Hard, painless lump in the testis** = cancer until proven otherwise: **urgent ultrasound** and tumour markers (AFP, β-hCG, LDH).'), ref: 'Macleod’s Clinical Examination, 14th ed.; NICE NG12' }
+  ],
+  link: 'rn-ex-genital', keys: 'testicular examination model epididymis posterior scrotal mass hydrocele transillumination self examination'
+});
+
+}
+</script>
+<script>/* l6-pp-msk-derm.js */
+{
+/* Past papers · Orthopaedics and dermatology (Q08). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const OR = 'Orthopaedic skills lab, MED221', I = (f, o) => Object.assign({ img: 'assets/pp/' + f + '.jpg', credit: 'From ' + OR }, o);
+const SIM = (im, alt, spot) => Object.assign({}, im, { alt: alt + ' · Similar picture (not from the exam files)', spot });
+
+OSCE.pp({
+  id: 'dx-hip-dislocation', kind: 'dx', rot: 'msk', title: 'Pelvic X-ray after a car crash: posterior hip dislocation', sub: 'Diagnosis and the nerve at risk',
+  asked: ['223'], from: ['Past radiology station, batch 223 (recorded in DIGEST from the batch files)'],
+  scenario: 'A driver after a **head-on car crash** (knee hit the dashboard). A pelvic X-ray is shown. What is the diagnosis, and which nerve is most often injured? *No picture of this station exists in the batch files.*',
+  img: [],
+  describe: ['**AP pelvis:** the femoral head lies **outside the acetabulum, usually up and back**; it looks **smaller** than the other side (closer to the film); **Shenton’s line** is broken; the femur is **internally rotated and adducted** (lesser trochanter hidden).', 'Look for an **acetabular (posterior wall) fracture** and a femoral head or neck fracture.', 'Clinically: leg **shortened, flexed, adducted and internally rotated**.'],
+  qs: [
+    { past: 1, q: 'What is the diagnosis?', a: '**Posterior dislocation of the hip** (about 90% of hip dislocations): the **dashboard injury**, force along the flexed femur.', ref: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.' },
+    { past: 1, q: 'Which nerve is most often injured?', a: 'The **sciatic nerve** (especially its **common peroneal division**: foot drop). Check and document sensation and ankle and toe movements **before and after reduction**.', ref: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.' },
+    { q: 'How do you manage it?', a: L('**ATLS** (high-energy trauma: look for other injuries).', '**Urgent closed reduction under sedation or GA, within 6 hours** (the risk of **avascular necrosis** rises with delay).', 'X-ray and **CT after reduction** (fragments, acetabular fracture).', 'Open reduction if irreducible or with fractures needing fixation.', 'Complications: **avascular necrosis**, sciatic nerve injury, osteoarthritis, recurrent dislocation, heterotopic ossification.'), ref: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.; ATLS 10th ed.' },
+    { q: 'What does an anterior dislocation look like?', a: 'The leg is **externally rotated, abducted and slightly flexed**; the femoral head lies in front of the acetabulum, near the obturator foramen. The femoral nerve and vessels are at risk.', ref: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.' }
+  ],
+  link: 'mk-ex-hip', keys: 'posterior hip dislocation dashboard sciatic nerve avascular necrosis Shenton pelvic x-ray'
+});
+
+OSCE.pp({
+  id: 'dx-rickets', kind: 'dx', rot: 'msk', title: 'Rickets: wrist X-ray', sub: 'Modality, view, four findings, diagnosis',
+  asked: ['222', '215/217 (unspecified X-rays)'], from: ['Block 1+2 OSCE file by Shaikah Alomran, MED222 (222 radiology)'],
+  scenario: 'An X-ray of a child’s wrist and hand. Name the modality and the view, give 4 findings, and the diagnosis.',
+  img: [P('rickets-wrist', 'X-ray of a child’s wrist and hand', 'Block 1+2 OSCE file by Shaikah Alomran, MED222', '**Rickets:** widened growth plates, **cupped and frayed metaphyses** of the radius and ulna, reduced bone density.')],
+  describe: ['**Modality and view:** plain X-ray, **PA view** of the wrist and hand of a child (open growth plates).', '**Findings:** **widened physes**, **cupping** (concave metaphysis), **fraying** (irregular edge), **splaying** (wide metaphysis), **osteopenia** with coarse trabeculae, bowing of long bones, possible Looser zones.', 'Why the wrist and knee: they grow fastest, so changes show first.'],
+  qs: [
+    { past: 1, q: 'What is the modality and the view?', a: '**Plain radiograph, PA view of the wrist** (and hand) of a child.', ref: 'Shaikah Alomran, Block 1+2 OSCE file (MED222)' },
+    { past: 1, q: 'Give 4 findings.', a: '**Widened growth plates, metaphyseal cupping, fraying, splaying**, plus generalised osteopenia and coarse trabeculae.', ref: 'Global Consensus Recommendations on Prevention and Management of Nutritional Rickets (2016)' },
+    { past: 1, q: 'What is the diagnosis?', a: '**Rickets** (defective mineralisation of growing bone), most often **nutritional: vitamin D deficiency** (little sun exposure, covered skin, exclusive breastfeeding without supplements, dark skin) or low calcium intake.', ref: 'Global Consensus Recommendations on Nutritional Rickets (2016)' },
+    { q: 'What blood results do you expect, and how do you treat it?', a: L('**Low 25-OH vitamin D**, **high ALP**, **high PTH**, low or normal calcium, **low phosphate**.', '**Treatment:** vitamin D (e.g. **2000 IU daily for at least 3 months**, or a single large dose) **plus calcium** (about 500 mg/day), then maintenance (400–600 IU/day). Repeat X-ray in about 3 months: healing shows as a dense line at the metaphysis.', 'Not responding: think of **hypophosphataemic (X-linked)** or vitamin D-dependent rickets, or renal disease.'), ref: 'Global Consensus Recommendations on Nutritional Rickets (2016)' },
+    { q: 'What clinical signs would you look for?', a: '**Wide wrists**, **rachitic rosary** (swollen costochondral junctions), **Harrison’s sulcus**, bowed legs (genu varum) or knock knees, frontal bossing, delayed fontanelle closure, delayed teeth, hypotonia; seizures or tetany from low calcium.', ref: 'Nelson Textbook of Pediatrics, 22nd ed.' }
+  ],
+  keys: 'rickets vitamin D wrist x-ray cupping fraying splaying widened physis ALP rachitic rosary'
+});
+
+OSCE.pp({
+  id: 'sk-ortho', kind: 'sk', rot: 'msk', title: 'Orthopaedic skill lab: collar, sling, back-slab, skin traction, Thomas splint', sub: 'Steps, indications and complications',
+  asked: ['221 skill lab', '222 skill lab', '223 (traction)'], from: ['Orthopaedic skills lab, MED221', 'Orthopedic skills lab, MED222'],
+  scenario: 'You may be asked to **apply** one of these to a volunteer or model, or to give its **indications and complications**.',
+  img: [P('ortho-00', 'Photo of two neck devices', OR, '**Cervical collars: hard (left) and soft (right).**'), P('ortho-01', 'Drawing of an arm support', OR, '**Collar-and-cuff sling.**'), P('ortho-02', 'Diagram of a splinting sequence', OR, '**Splinting steps:** stockinette, padding (Webril), wet plaster, elastic bandage, moulding.'), P('ortho-18', 'Four photos of a leg being bandaged', OR, '**Skin traction** applied to the lower leg.'), P('ortho-19', 'Step-by-step photos (steps 1–6)', OR, '**Thomas splint, steps 1–6:** measure the thigh, choose the size, apply skin traction, bandage, pad the splint.'), P('ortho-21', 'Step-by-step photos (steps 7–12)', OR, '**Thomas splint, steps 7–12:** pass the splint, tie the cords, twist with a tongue depressor (windlass), support and elevate.')],
+  steps: [{ t: 'Cervical collar', k: 'Neck in neutral; measure **chin to suprasternal notch** (fingers) and choose the size; slide the back under the neck, fit the front under the chin, fasten. **Soft:** no real restriction (muscle spasm, spondylosis). **Hard:** restricts about 30–40% (trauma, ligament injury, after surgery). Complications: discomfort, poor compliance, pressure sores, a feeling of suffocation.' },
+    { t: 'Collar-and-cuff sling', k: 'Elbow flexed, **wrist above the elbow**; foam round the neck, loops round the wrist, pin and cut. Indications: humerus fractures, after shoulder reduction, AC joint injury. Complications: **stiff shoulder**, ulnar nerve compression if too short.' },
+    { t: 'Back-slab (splint)', k: 'Padding with 50% overlap and double layers over bony points; plaster **8–10 layers upper limb, 12–14 lower limb**; wet until bubbles stop, squeeze, apply and mould, fold padding ends back, crepe bandage distal to proximal. **Non-circumferential**, so it allows swelling.' },
+    { t: 'Skin traction', k: 'Assistant applies gentle manual traction; spreader plate **10–15 cm below the sole**; extensions on the medial and lateral leg; bandage from about 2 cm above the malleoli upwards with 50% overlap; cord over a pulley; **maximum 5 kg**.' },
+    { t: 'Thomas splint', k: 'Measure the **thigh circumference + 4 cm** (ring size) and the **leg length + 20 cm** (splint length); apply skin traction; slide the splint up to the **ischial tuberosity**; tie the cords to the end, twist with a padded tongue depressor (windlass); pad, support and elevate; check pulses.' }],
+  qs: [
+    { past: 1, q: 'Skin traction: indications, contraindications, complications?', a: L('**Indications:** fractures in children (keep the reduction), hip dislocation after reduction, **femoral fracture during transport**, first aid, muscle spasm (disc prolapse, hip or knee infection).', '**Contraindications:** skin disease, wounds, cellulitis, **allergy to the adhesive**, poor circulation.', '**Complications:** skin blisters and breakdown, **pressure sores**, allergy, **common peroneal nerve palsy** (pressure at the fibular neck).', 'Maximum **5 kg**; above that use **skeletal traction**.'), ref: 'Orthopaedic skills lab (MED221); Orthopedic skills lab (MED222)' },
+    { past: 1, q: 'Thomas splint: indications and complications?', a: '**Femoral shaft fractures**: immobilisation and traction, especially **during transport**. Complications: **pressure sores** (ring at the groin), scrotal swelling, nerve palsy, malunion if used as definitive treatment.', ref: 'Orthopedic skills lab (MED222)' },
+    { past: 1, q: 'Cast or splint: indications and complications?', a: L('**Indications:** hold a reduced fracture, first aid, protect after surgery.', '**Complications:** **compartment syndrome** (pain out of proportion, pain on passive stretch, then paraesthesia, pallor, pulselessness, paralysis), pressure sores, stiffness, skin irritation, allergy, **malunion if loose**.', '**Tight cast with pain:** split it down to the skin and elevate; compartment syndrome needs fasciotomy.'), ref: 'Orthopaedic skills lab (MED221)' }
+  ],
+  traps: ['Check **neurovascular status** before and after applying any splint or traction, and document it.'],
+  keys: 'cervical collar sling collar and cuff back slab splint plaster skin traction Thomas splint compartment syndrome'
+});
+
+OSCE.pp({
+  id: 'sk-ortho-instr', kind: 'sk', rot: 'msk', title: 'Orthopaedic instruments and implants to name', sub: 'Name it, give its use and complications',
+  asked: ['221 skill lab', '223'], from: ['Orthopaedic skills lab, MED221'],
+  scenario: 'An instrument, brace or implant is shown. **Name it**, then answer questions on its indications or complications.',
+  img: [],
+  instr: [I('ortho-03', { name: 'Skeletal traction stirrup (with a transosseous pin)', uses: 'Traction through bone: when **skin traction is contraindicated**, more than **5 kg** is needed, or for more than a week (femoral fractures, cervical spine traction with tongs).', comp: '**Pin-tract infection**, stiffness of nearby joints, pin loosening or breakage, neurovascular injury on insertion.' }),
+    I('ortho-04', { name: 'Milwaukee brace (cervico-thoraco-lumbo-sacral orthosis)', uses: '**Scoliosis with the apex above T7** (high curves) and kyphosis.', comp: 'Poor compliance (visible, uncomfortable), skin problems, may not control the curve.' }),
+    I('ortho-05', { name: 'Boston brace (thoraco-lumbo-sacral orthosis, TLSO)', uses: '**Scoliosis with a lower apex** (thoracolumbar and lumbar curves), lower thoracic and lumbar fractures, after surgery.', comp: 'Poor compliance, skin problems.' }),
+    I('ortho-06', { name: 'Lumbo-sacral orthosis (LSO)', uses: 'Low back pain, degenerative disc disease, spondylolysis and spondylolisthesis, after lumbar surgery.', comp: 'Poor compliance, skin problems, muscle weakness with long use.' }),
+    I('ortho-07', { name: 'Below-knee (ankle) splint', uses: 'Temporary immobilisation of ankle and lower leg injuries (first aid, after surgery).', comp: 'Pressure ulcers with long use; may not hold an unstable fracture.' }),
+    I('ortho-08', { name: 'Ankle-foot orthosis (AFO)', uses: '**Foot drop** (common peroneal palsy, stroke), after surgery, holding the ankle at 90°.', comp: 'Pressure ulcers, poor compliance.' }),
+    I('ortho-10', { name: 'Intramedullary (interlocking) nails', uses: '**Shaft fractures of the femur and tibia** (also humerus); non-union, lengthening, deformity correction.', comp: 'Infection, non-union or delayed union, fracture during insertion, implant failure, fat embolism.' }),
+    I('ortho-12', { name: 'Dynamic hip screw (DHS) and dynamic condylar screw (DCS) side plates', uses: '**DHS:** **intertrochanteric (extracapsular) hip fractures**. **DCS:** distal femoral (and some proximal femoral) fractures. The picture also shows a femoral stem with a head (hip replacement) and a straight compression plate.', comp: 'Screw **cut-out** of the femoral head, non-union, infection, implant failure.' }),
+    I('ortho-11', { name: 'External fixator (on a tibia model)', uses: '**Open fractures** with soft-tissue damage, fractures with vascular injury, damage-control orthopaedics, infection (osteomyelitis), limb lengthening and deformity correction.', comp: '**Pin-site infection**, loosening, stiffness, fracture through a pin hole.' }),
+    I('ortho-16', { name: 'Total knee replacement components', uses: 'Severe knee arthritis (osteoarthritis, rheumatoid, haemophilic, gout) not responding to conservative treatment.', comp: 'Infection, **DVT/PE**, bleeding, stiffness, loosening and wear, periprosthetic fracture, persistent pain.' }),
+    I('ortho-17', { name: 'Total hip replacement components (femoral stem and head)', uses: 'Hip osteoarthritis, rheumatoid arthritis, avascular necrosis, displaced intracapsular neck-of-femur fracture in an active patient.', comp: '**Dislocation**, infection, DVT/PE, leg-length difference, nerve injury (sciatic), loosening, periprosthetic fracture.' }),
+    { name: 'Kirschner wires (K-wires)', uses: 'Small fractures: **supracondylar fractures in children**, metacarpals and phalanges, distal radius, patella and olecranon (tension band). **Cannot be used alone**: need a cast or other fixation.', comp: 'Pin-tract infection, migration, loosening, growth-plate damage.' },
+    { name: 'Dynamic compression plate (DCP)', uses: 'Shaft fractures, especially **forearm** (radius and ulna); the oval holes compress the fracture as the screws tighten.', comp: 'Infection, non-union, implant failure, refracture after removal.' }],
+  qs: [
+    { past: 1, q: 'Skeletal traction: when is it used?', a: 'When **skin traction is contraindicated** (skin problems), when **more than 5 kg** is needed, or when traction is needed for **more than a week**; also cervical spine injuries.', ref: 'Orthopaedic skills lab (MED221)' },
+    { past: 1, q: 'Milwaukee or Boston brace: how do you choose?', a: 'By the **level of the curve’s apex**: Milwaukee (with a neck ring) for **high thoracic curves**; Boston (underarm TLSO) for **lower curves**. The skill lab notes give T4 as the dividing level; textbooks usually quote **about T7**.', ref: 'Orthopaedic skills lab (MED221); Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.' }
+  ],
+  traps: ['Name the implant first, then its use: examiners mark the name.'],
+  keys: 'orthopaedic instruments skeletal traction Milwaukee Boston brace LSO AFO intramedullary nail DHS DCS external fixator TKR THR K-wire DCP'
+});
+
+OSCE.pp({
+  id: 'dx-derm', kind: 'dx', rot: 'derm', title: 'Skin picture station: psoriasis and atopic dermatitis', sub: 'Describe, diagnose, where else to look, management',
+  asked: ['219', '220', '221', '222'], from: ['MED221 · 219 1st semester OSCE stations (psoriasis)', 'MED221 · 220 2nd trimester OSCE stations (psoriasis and atopic dermatitis)'],
+  scenario: '**Describe two pictures** (psoriasis and atopic dermatitis). Give the diagnosis, what you would ask in the history (risk factors), where else you would look, the subtypes of psoriasis and the management. *The batch pictures were not in the files; the pictures here are similar ones.*',
+  img: [SIM(OSCE.img223.psor, 'Photo of the forearm', '**Chronic plaque psoriasis**: well-demarcated red plaques with thick silvery-white scale on the extensor forearm.'), SIM(OSCE.img223.ecz, 'Photo of the elbow crease', '**Atopic dermatitis**: ill-defined red, dry, excoriated and thickened (lichenified) skin in the flexures.')],
+  describe: ['**Describe in order:** site and distribution, number, **colour**, **edge** (well or ill-defined), **surface** (scale, crust, excoriation, lichenification), size and shape.', '**Psoriasis:** **well-demarcated, salmon-red plaques with silvery scale**, on **extensor** surfaces (elbows, knees), scalp, sacrum.', '**Atopic dermatitis:** **ill-defined**, red, dry, itchy patches with **excoriation and lichenification**, in the **flexures** (elbow and knee creases, neck); face and extensors in infants.'],
+  qs: [
+    { past: 1, q: 'Describe the lesions and give the diagnosis.', a: 'Picture 1: multiple **well-demarcated erythematous plaques with silvery-white scale** on the extensor forearm: **chronic plaque psoriasis**. Picture 2: **ill-defined erythematous, dry, excoriated, lichenified** skin in the antecubital fossa: **atopic dermatitis (eczema)**.', ref: 'Rook’s Textbook of Dermatology, 10th ed.' },
+    { past: 1, q: 'What would you ask in the history?', a: L('**Psoriasis:** family history, **triggers** (streptococcal sore throat, stress, smoking, alcohol, drugs: **beta-blockers, lithium, antimalarials**, stopping steroids), **joint pain** (psoriatic arthritis), nails, itch, impact on life and mood, cardiovascular risk.', '**Atopic dermatitis:** personal or family **atopy** (asthma, hay fever), triggers (soaps, heat, sweat, wool, stress), itch at night, sleep, infection, previous treatments.'), ref: 'NICE CG153 Psoriasis; NICE CG57 Atopic eczema in under 12s' },
+    { past: 1, q: 'Where else would you look in psoriasis?', a: 'The 219 answer: **scalp, nails, extensor surfaces, sacrum, trunk**. Also behind the ears, umbilicus, natal cleft and genitals (flexural psoriasis), palms and soles, and the **joints**. **Nail signs:** pitting, onycholysis, subungual hyperkeratosis, oil-drop discolouration.', ref: '219 1st semester OSCE stations (MED221)' },
+    { past: 1, q: 'Give 3 subtypes of psoriasis.', a: '**Chronic plaque** (commonest), **guttate** (small drops after a strep throat), **flexural/inverse**, **pustular** (localised palmoplantar or generalised), **erythrodermic** (emergency), **nail** psoriasis.', ref: 'NICE CG153 Psoriasis' },
+    { past: 1, q: 'How do you manage psoriasis?', a: L('**Emollients**; **topical potent corticosteroid + vitamin D analogue (calcipotriol)**; coal tar; mild steroids for face and flexures.', '**Phototherapy:** narrow-band UVB.', '**Systemic:** **methotrexate** (first line), ciclosporin, acitretin; **biologics** (anti-TNF, anti-IL-17, anti-IL-23).', 'Screen for psoriatic arthritis and cardiovascular risk; stop smoking.'), ref: 'NICE CG153 Psoriasis' },
+    { q: 'How do you manage atopic dermatitis?', a: '**Emollients** generously and as soap substitutes; **topical corticosteroids** for flares (strength by site and severity); **topical calcineurin inhibitors** (tacrolimus) for the face; treat infection; avoid triggers. Severe: phototherapy, systemic treatment (dupilumab, ciclosporin).', ref: 'NICE CG57 Atopic eczema in under 12s; NICE TA534 Dupilumab' }
+  ],
+  added: [{ t: 'Signs that help', body: '**Auspitz sign** (pinpoint bleeding when scale is removed) and **Koebner phenomenon** (new plaques at sites of injury) support psoriasis. In eczema look for **Dennie–Morgan folds** and secondary **impetigo** or **eczema herpeticum** (punched-out painful erosions: urgent aciclovir).', ref: 'Rook’s Textbook of Dermatology, 10th ed.' }],
+  link: 'dm-ex-skin', keys: 'psoriasis atopic dermatitis eczema plaque silvery scale extensor flexures nail pitting methotrexate emollient'
+});
+
+}
+</script>
+<script>/* l7-pp-ent-oph.js */
+{
+/* Past papers · ENT and ophthalmology (Q09). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const CM = (file, path, alt, credit, license, spot) => ({ src: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=960', alt2: 'https://upload.wikimedia.org/wikipedia/commons/' + path, alt: alt + ' · Similar picture (not from the exam files)', credit, license, link: 'https://commons.wikimedia.org/wiki/File:' + file, spot });
+const EOY = 'MED221 Drive · 220 End of Year OSCE stations';
+
+OSCE.pp({
+  id: 'dx-ent-ear', kind: 'dx', rot: 'ent', title: 'Ear pictures: acute otitis media and glue ear', sub: 'Symptoms, findings, which ear, management, complications',
+  asked: ['220', '219'], from: ['MED221 · 220 End of Year OSCE stations (ENT pictures)', 'MED221 · 219 2nd semester OSCE stations (ENT pictures)'],
+  scenario: '**220:** a child with ear symptoms and an otoscopy picture: 5 more symptoms to ask, describe 3 findings, which ear, diagnosis, 3 management steps, 2 complications. **219:** a child with **delayed development** and a picture of **otitis media with effusion**: risk factors and 2 management lines.',
+  img: [P('ear-aom', 'Otoscopy photo of an eardrum', EOY, '**Acute (suppurative) otitis media:** red, **bulging** tympanic membrane, light reflex and landmarks lost.'), CM('Trommelfell_Paukenerguss.jpg', '3/38/Trommelfell_Paukenerguss.jpg', 'Otoscopy photo of an eardrum', 'B. Welleschik', 'CC BY-SA 3.0', '**Otitis media with effusion (glue ear):** dull, retracted drum with **fluid and air bubbles** behind it.')],
+  describe: ['**Normal drum:** pearly grey, translucent, **light reflex anteroinferiorly**, handle of malleus visible.', '**AOM:** **red, bulging**, opaque, light reflex lost, malleus hidden; perforation with pus if it burst.', '**OME:** dull, **retracted**, amber or grey, **fluid level or bubbles**, no inflammation.', '**Which ear?** The handle of the malleus points **down and back** towards the umbo, and the **light reflex is antero-inferior**: at about **5 o’clock in a right ear**, **7 o’clock in a left ear**.'],
+  qs: [
+    { past: 1, q: 'AOM: mention 5 other symptoms you would ask about.', a: '**Ear pain** (tugging the ear in a baby), **fever**, **irritability and crying**, **poor feeding**, **vomiting**, reduced hearing, **ear discharge** (if perforated), a recent **cold**; also ask about vertigo, facial weakness, headache (complications).', ref: 'NICE NG91 Otitis media (acute): antimicrobial prescribing' },
+    { past: 1, q: 'AOM: describe 3 findings and give the diagnosis.', a: '**Red (hyperaemic), bulging tympanic membrane, loss of the light reflex** and the handle of the malleus. Diagnosis: **acute suppurative otitis media**.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'AOM: give 3 lines of management.', a: L('**Analgesia and antipyretic** (paracetamol or ibuprofen), fluids.', '**Antibiotics if:** under 2 with both ears affected, **discharge (perforation)**, systemically unwell, or no improvement after 2–3 days: **amoxicillin** 5–7 days (co-amoxiclav second line); clarithromycin if allergic.', 'Otherwise watchful waiting (most settle in 3 days).', '**Myringotomy** for severe pain or complications.'), ref: 'NICE NG91 Otitis media (acute); AAP Clinical Practice Guideline: AOM (2013)' },
+    { past: 1, q: 'AOM: give 2 complications.', a: '**Tympanic membrane perforation**, **acute mastoiditis**, **meningitis**, **brain abscess**, facial nerve palsy, labyrinthitis, venous sinus thrombosis, chronic suppurative otitis media, hearing loss.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'OME: what is it, and what are the risk factors?', a: L('**Otitis media with effusion (glue ear):** fluid in the middle ear **without signs of infection**; conductive hearing loss, so speech and learning delay.', '**Risk factors:** **adenoid hypertrophy**, **cleft palate**, **Down syndrome**, daycare, **passive smoking**, bottle feeding, allergic rhinitis, recurrent AOM.'), ref: 'NICE CG60 Otitis media with effusion in under 12s' },
+    { past: 1, q: 'OME: give 2 lines of management.', a: L('**Watch for 3 months** (most resolve), hearing test (audiometry, tympanogram: flat type B).', 'Persistent bilateral OME with hearing loss (about 25–30 dB) or developmental impact: **myringotomy with ventilation tubes (grommets)**, or **hearing aids**.', '**Treat the cause**: adenoidectomy with grommets when there are adenoid symptoms or recurrence.', 'Not helpful: antibiotics, decongestants, antihistamines, steroids.'), ref: 'NICE CG60; AAO-HNS Clinical Practice Guideline: OME (2016)' }
+  ],
+  traps: ['An **adult with one-sided** glue ear needs a look at the **nasopharynx** (nasopharyngeal carcinoma).'],
+  link: 'et-ex-ear', keys: 'acute otitis media AOM bulging tympanic membrane glue ear otitis media with effusion grommets adenoids cleft palate'
+});
+
+OSCE.pp({
+  id: 'dx-ent-nose', kind: 'dx', rot: 'ent', title: 'Nose pictures: septal haematoma and nasal endoscopy labels', sub: 'Causes, complications, drainage; name the structures',
+  asked: ['219', '220'], from: ['MED221 · 219 2nd semester OSCE stations (bilateral septal haematoma)', 'MED221 · 220 End of Year OSCE stations (nasoscopy picture)'],
+  scenario: '**219:** a picture of a **bilateral septal haematoma**: diagnosis, causes, one acute and one chronic complication, management. **220:** a **nasal endoscopy** picture with labels A, B and C: name them.',
+  img: [CM('Nasal_Septal_Hematoma.jpg', '0/0e/Nasal_Septal_Hematoma.jpg', 'Photo of the nostrils from below', 'Afrodriguezg', 'CC BY-SA 4.0', '**Septal haematoma:** smooth, rounded, dark swelling of the septum blocking **both** nostrils.'), P('nasal-endoscopy-labels', 'Nasal endoscopy with labels', EOY, 'Nasal endoscopy (this version has the answers): **nasal septum, inferior (lower) turbinate, middle turbinate, and the meatus between them.**')],
+  describe: ['**Septal haematoma:** **bilateral, smooth, rounded, fluctuant, red-purple swelling** of the septum, nasal obstruction after trauma.', '**Nasal endoscopy:** the **septum** is the midline wall; the **inferior turbinate** is the long structure along the floor on the lateral wall; the **middle turbinate** is above it; a **meatus** is the space under each turbinate (the **middle meatus** drains the maxillary, frontal and anterior ethmoid sinuses).'],
+  qs: [
+    { past: 1, q: 'What is the diagnosis?', a: '**Bilateral nasal septal haematoma**: blood collecting between the septal cartilage and its mucoperichondrium.', ref: '219 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'What are the causes?', a: 'Mainly **nasal trauma** (and after septal surgery); also bleeding disorders and anticoagulants. The 219 file also listed autoimmune and infectious causes (they relate more to septal perforation).', ref: 'Scott-Brown’s Otorhinolaryngology, 8th ed.' },
+    { past: 1, q: 'Give one acute and one chronic complication.', a: '**Acute: septal abscess** (can spread: cavernous sinus thrombosis, meningitis). **Chronic: septal perforation** and **saddle-nose deformity** (cartilage dies because its blood supply comes from the perichondrium).', ref: '219 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'What is the management?', a: '**Urgent incision and drainage** (same day), then **nasal packing** or quilting sutures to stop it re-collecting, and **antibiotics**. Small haematomas: needle aspiration. Review in 24 hours.', ref: 'Scott-Brown’s Otorhinolaryngology, 8th ed.' },
+    { past: 1, q: 'Name the labelled structures A, B and C (220).', a: 'The 220 answer: **A – nasal septum, B – inferior turbinate, C – middle meatus**.', ref: '220 End of Year OSCE stations (MED221)' }
+  ],
+  traps: ['Always look inside the nose after nasal trauma, especially in children: a missed septal haematoma can destroy the septum.'],
+  link: 'et-ex-nose', keys: 'septal haematoma abscess perforation saddle nose incision drainage nasal endoscopy septum inferior turbinate middle meatus'
+});
+
+OSCE.pp({
+  id: 'dx-ent-fb', kind: 'dx', rot: 'ent', title: 'Foreign body on X-ray: swallowed or inhaled', sub: 'AP and lateral films; where is it; how to remove it',
+  asked: ['220', '219'], from: ['MED221 · 220 End of Year OSCE stations (ENT)', 'MED221 · 219 2nd semester OSCE stations (ENT)'],
+  scenario: 'A child’s chest X-ray, **AP and lateral**. What is the diagnosis? Where? How do you manage it? (220: an ingested coin in the oesophagus. 219: an inhaled foreign body in the right main bronchus.)',
+  img: [P('fb-ap', 'Chest X-ray of a child (AP)', EOY, '**Round radio-opaque foreign body (coin) in the upper oesophagus**: seen **face-on (round)** on the AP film.'), P('fb-lat', 'Lateral chest X-ray of the same child', EOY, 'Lateral film: the coin is seen **edge-on**, **behind the trachea**: it is in the **oesophagus**.')],
+  describe: ['**Coin in the oesophagus:** a **round disc on the AP** film and a **thin line (edge-on) on the lateral**, behind the trachea. Commonest site: the **cricopharyngeus** (upper oesophagus).', 'A coin in the trachea would be edge-on on the AP (the cartilage rings are open at the back).', '**Button battery:** a **double ring (halo)** on AP and a **step** on the lateral: **emergency**.', '**Inhaled object:** often radiolucent (peanut): look for **air trapping (hyperinflation) on the affected side**, best on an **expiratory** film, or collapse; usually the **right main bronchus** (wider, shorter, more vertical).'],
+  qs: [
+    { past: 1, q: 'What is the diagnosis, and where is it? (220)', a: '**Foreign body ingestion: a coin in the oesophagus** (upper oesophagus).', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'How do you manage it? (220)', a: '**Removal by oesophagoscopy** (rigid or flexible), within 24 hours; **urgently** if drooling, unable to swallow, breathing problems, or a **button battery** (within 2 hours) or magnets.', ref: 'ESGE Guideline: removal of foreign bodies in the upper GI tract (2016)' },
+    { past: 1, q: 'Inhaled foreign body: where does it usually go, and how is it removed? (219)', a: 'The **right main bronchus** (wider, shorter and more vertical). Remove with **rigid bronchoscopy** and forceps under general anaesthesia.', ref: '219 2nd semester OSCE stations (MED221)' },
+    { q: 'What symptoms suggest an inhaled foreign body?', a: 'A **choking episode** followed by **cough, wheeze (often one-sided), reduced breath sounds** on one side, stridor; later recurrent pneumonia in the same lobe.', ref: 'Scott-Brown’s Otorhinolaryngology, 8th ed.' }
+  ],
+  traps: ['A normal chest X-ray does **not** exclude an inhaled foreign body: most are radiolucent.'],
+  keys: 'foreign body coin oesophagus inhaled right main bronchus rigid bronchoscopy oesophagoscopy button battery'
+});
+
+OSCE.pp({
+  id: 'sk-ent-instr', kind: 'sk', rot: 'ent', title: 'ENT instruments: nasal speculum, otoscope, tuning fork', sub: 'Name, use, what you can see',
+  asked: ['220'], from: ['MED221 · 220 End of Year OSCE stations (ENT)', 'B3 ENT history and examination checklist, MED221'],
+  scenario: 'A picture of an instrument. Name it. What is it used for? Which part of the nose do you see with it?',
+  img: [],
+  instr: [{ img: 'assets/pp/nasal-speculum.jpg', credit: 'From ' + EOY, name: 'Thudichum nasal speculum', uses: 'Opens the nostril for **anterior rhinoscopy**: to see the septum (deviation, perforation, haematoma, **Little’s area**), the mucosa, the **inferior turbinate** and the front of the middle turbinate, polyps, foreign bodies, and for procedures (cautery, packing, removing a foreign body). Hold it in the left hand, **blades up and down**, never pressing on the septum.', note: 'The 220 answer: it shows the **anterior** part of the nose. The back of the nose needs an endoscope.' },
+    { name: 'Otoscope', uses: 'Examine the ear canal and tympanic membrane. Use the largest comfortable speculum; adult: pull the pinna **up and back**, child: **down and back**; rest your hand on the patient’s cheek.' },
+    { name: 'Tuning fork (512 Hz)', uses: '**Rinne and Weber tests** to tell conductive from sensorineural hearing loss. Conductive: Rinne negative (bone > air) and Weber to the **affected** ear. Sensorineural: Rinne positive and Weber to the **better** ear.' }],
+  qs: [
+    { past: 1, q: 'Name the instrument.', a: '**Nasal speculum** (Thudichum).', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'What is it used for?', a: 'To **open the nostril** and examine the nose: septal deviation, haematoma or perforation, bleeding point, polyps, **foreign body removal**, and procedures such as cautery or packing.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'Which part of the nose do you see with it?', a: 'The **anterior** part: vestibule, front of the septum (**Little’s area**), inferior turbinate.', ref: '220 End of Year OSCE stations (MED221)' }
+  ],
+  link: 'et-ex-nose', keys: 'nasal speculum Thudichum anterior rhinoscopy otoscope tuning fork Rinne Weber ENT instruments'
+});
+
+OSCE.pp({
+  id: 'dx-fundus', kind: 'dx', rot: 'ophth', title: 'Fundus photos: papilloedema and diabetic retinopathy', sub: 'Describe, diagnose, causes, investigations, treatment',
+  asked: ['220'], from: ['MED221 · 220 End of Year OSCE stations (ophthalmology pictures)'],
+  scenario: 'Two scenarios with fundus photographs. **First:** describe, diagnose, give causes, investigations and treatment. **Second:** describe, diagnose, investigations, and which test evaluates the macula.',
+  img: [P('fundus-papilloedema', 'Fundus photos of both eyes', EOY, '**Bilateral papilloedema:** swollen, hyperaemic optic discs with blurred margins and engorged veins.'), P('fundus-dr', 'Fundus photo of one eye', EOY, '**Diabetic retinopathy:** dot and blot haemorrhages, microaneurysms and yellow **hard exudates** near the macula.')],
+  describe: ['**Optic disc:** colour, margins, cup, swelling. **Vessels:** calibre, venous engorgement, A-V nicking. **Retina:** haemorrhages, exudates, cotton-wool spots, new vessels. **Macula.**', '**Papilloedema:** **bilateral** disc swelling, **blurred margins**, hyperaemia, **venous engorgement**, loss of spontaneous venous pulsation, peripapillary flame haemorrhages; vision is often normal early.', '**Diabetic retinopathy:** **microaneurysms**, **dot-blot haemorrhages**, **hard exudates**, cotton-wool spots, venous beading, IRMA; **new vessels** = proliferative.'],
+  qs: [
+    { past: 1, q: 'Describe photo 1 and give the diagnosis.', a: 'Fundus photographs of both eyes showing **bilateral optic disc swelling with hyperaemia, blurred margins and venous congestion**: **papilloedema** (disc swelling from **raised intracranial pressure**).', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'What are the causes?', a: L('**Raised intracranial pressure:** **idiopathic intracranial hypertension** (young, overweight woman), **brain tumour**, haemorrhage, **cerebral venous sinus thrombosis**, hydrocephalus, meningitis or abscess.', '**Malignant hypertension** (grade 4 hypertensive retinopathy) also causes bilateral disc swelling.', 'Other disc swelling (not true papilloedema): optic neuritis, ischaemic optic neuropathy, **diabetic papillopathy**.'), ref: 'IIH UK consensus guideline (2018)' },
+    { past: 1, q: 'What investigations would you do?', a: L('**Blood pressure** (malignant hypertension), glucose.', '**Urgent brain imaging: MRI with MR venography** (CT first if not available): mass, hydrocephalus, venous thrombosis.', '**Lumbar puncture** with **opening pressure** (> 25 cm H₂O in IIH) **only after imaging** excludes a mass.', '**Eye examination:** visual acuity, colour vision, **visual fields** (enlarged blind spot), pupils, eye movements (VI nerve palsy), OCT of the discs.'), ref: 'IIH UK consensus guideline (2018)' },
+    { past: 1, q: 'What is the treatment (IIH)?', a: '**Weight loss**, **acetazolamide**; headache treatment. **Sight-threatening:** CSF shunt (lumbo-peritoneal or ventriculo-peritoneal), optic nerve sheath fenestration, venous sinus stenting. Treat other causes directly (tumour, thrombosis).', ref: 'IIH UK consensus guideline (2018)' },
+    { past: 1, q: 'Describe photo 2 and give the diagnosis.', a: '**Microaneurysms, dot and blot haemorrhages and hard exudates** near the macula: **diabetic retinopathy** with possible **maculopathy**.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'Which test evaluates the macula?', a: '**Optical coherence tomography (OCT)**: shows **diabetic macular oedema** (retinal thickening). Fluorescein angiography shows leakage and ischaemia.', ref: 'Royal College of Ophthalmologists: Diabetic Retinopathy Guidelines' },
+    { q: 'How is diabetic retinopathy treated?', a: '**Control glucose, blood pressure and lipids**; stop smoking; annual screening. **Macular oedema:** intravitreal **anti-VEGF** injections. **Proliferative:** **pan-retinal laser photocoagulation** (or anti-VEGF); vitrectomy for vitreous haemorrhage or traction.', ref: 'Royal College of Ophthalmologists: Diabetic Retinopathy Guidelines; ADA Standards of Care in Diabetes (2025)' }
+  ],
+  link: 'op-ex-eye', keys: 'fundus papilloedema IIH raised intracranial pressure diabetic retinopathy microaneurysms hard exudates OCT macular oedema'
+});
+
+OSCE.pp({
+  id: 'dx-leukocoria', kind: 'dx', rot: 'ophth', title: 'Leukocoria: retinoblastoma', sub: 'Sign, causes, genetics, investigations, treatment',
+  asked: ['219'], from: ['MED221 · 219 2nd semester OSCE stations (ophthalmology picture)'],
+  scenario: 'A picture of a child with a **white pupil**. Name the sign, give 5 causes, the provisional diagnosis, its cause, whether it is malignant, complications, investigations, treatment and follow-up. *The batch picture was not in the files; this is a similar one.*',
+  img: [CM('Rb_whiteeye.PNG', 'd/d8/Rb_whiteeye.PNG', 'Photo of a child’s eyes', 'J Morley-Smith', 'Public domain', '**Leukocoria:** a white pupillary reflex in one eye (normal red reflex in the other): **retinoblastoma** until proven otherwise.')],
+  describe: ['Compare the **red reflex** in both eyes: one eye white instead of red = **leukocoria**. Often first seen in a **flash photograph**.', 'Also look for a **squint** (strabismus) and a red, painful eye.'],
+  qs: [
+    { past: 1, q: 'Name the sign.', a: '**Leukocoria** (white pupillary reflex).', ref: '219 2nd semester OSCE stations (MED221)' },
+    { past: 1, q: 'Give 5 causes.', a: '**Retinoblastoma**, **congenital cataract**, **Coats disease**, **retinopathy of prematurity**, **persistent fetal vasculature**, **retinal detachment**, toxocariasis, coloboma, vitreous haemorrhage.', ref: 'Kanski’s Clinical Ophthalmology, 9th ed.' },
+    { past: 1, q: 'What is your provisional diagnosis, and what causes it?', a: '**Retinoblastoma**: a malignant tumour of the retina in young children (most under 5). Cause: mutations of **both copies of the RB1 tumour suppressor gene** (chromosome **13q14**). About **40% are heritable** (germline mutation: often bilateral, younger, family history); about 60% are non-heritable (one eye).', ref: 'Kanski’s Clinical Ophthalmology, 9th ed.' },
+    { past: 1, q: 'Is it malignant? What are its complications?', a: '**Malignant.** Spreads along the **optic nerve to the brain**, into the orbit, and by blood to **bone and bone marrow**; loss of the eye or vision; in heritable cases **second cancers** later (osteosarcoma, soft-tissue sarcoma, melanoma).', ref: 'Kanski’s Clinical Ophthalmology, 9th ed.' },
+    { past: 1, q: 'Which investigations?', a: '**Urgent ophthalmology referral**; dilated **fundus examination under anaesthesia**, **ocular ultrasound** (mass with **calcification**), **MRI of the orbits and brain** (optic nerve, pineal gland). **Avoid CT** (radiation raises second-cancer risk in RB1 carriers). **RB1 genetic testing** and screening of siblings.', ref: 'Kanski’s Clinical Ophthalmology, 9th ed.; NICE NG12 (urgent referral for absent red reflex)' },
+    { past: 1, q: 'How is it treated, and how is it followed up?', a: L('**Small tumours:** laser or cryotherapy, plaque radiotherapy.', '**Larger:** **chemotherapy** (intravenous or intra-arterial) with focal treatment.', '**Advanced, blind eye:** **enucleation** (removal of the eye).', 'External beam radiotherapy is avoided where possible.', '**Follow-up:** examinations under anaesthesia **every few weeks** during treatment (the 219 file: 4–6 weeks), then less often; **lifelong** review for second cancers; genetic counselling for the family.'), ref: 'Kanski’s Clinical Ophthalmology, 9th ed.' }
+  ],
+  traps: ['A white pupil in a child is an **urgent** referral.'],
+  link: 'op-ex-eye', keys: 'leukocoria white pupil retinoblastoma RB1 red reflex enucleation congenital cataract Coats'
+});
+
+}
+</script>
+<script>/* l8-pp-neuro-endo-vasc.js */
+{
+/* Past papers · Neurology, endocrinology and vascular surgery (Q10). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const F218 = 'MED221 Drive · 218 1st semester OSCE stations';
+
+OSCE.pp({
+  id: 'dx-csf', kind: 'dx', rot: 'neuro', title: 'CSF interpretation', sub: 'Bacterial, viral, TB or fungal meningitis; organisms by age',
+  asked: ['222 checklist (CSF stations reported)'], from: ['Neurosurgery & Neurology OSCE checklist, MED222', 'B3 Lumbar puncture skills lab, MED221'],
+  scenario: 'You are given CSF results (appearance, opening pressure, white cells and type, protein, glucose with a paired blood glucose). Interpret them and name the likely organism.',
+  img: [],
+  describe: ['Read in order: **appearance → opening pressure → white cells (and which type) → protein → glucose (CSF/blood ratio) → Gram stain**.', '**Normal:** clear; opening pressure about **10–20 cm H₂O**; **< 5 white cells/µL** (lymphocytes); protein **0.15–0.45 g/L**; glucose **> 60%** of blood glucose.', '**Bacterial:** turbid; **neutrophils** in the hundreds to thousands; protein **high** (> 1 g/L); glucose ratio **low** (< 0.4).', '**Viral:** clear; **lymphocytes**; protein normal or mildly high; glucose **normal**.', '**TB:** clear or a fibrin web; **lymphocytes**; protein **very high**; glucose **very low**.', '**Fungal (Cryptococcus):** clear; **lymphocytes**; protein high; glucose low; **very high opening pressure**.'],
+  qs: [
+    { past: 1, q: 'Interpret this CSF (example values): turbid, neutrophils 1200/µL, protein 2.1 g/L, CSF/blood glucose 0.2.', a: '**Bacterial meningitis.** Start **IV ceftriaxone** (or cefotaxime) at once, add **amoxicillin** if listeria is possible (over 60, pregnant, immunocompromised), **dexamethasone** before or with the first dose; **vancomycin** where penicillin-resistant pneumococcus is common.', ref: 'NICE NG240 Meningitis (bacterial) and meningococcal disease (2024); IDSA bacterial meningitis guideline' },
+    { past: 1, q: 'Which organisms by age?', a: L('**Newborns:** **group B streptococcus**, **E. coli**, **Listeria**.', '**Children:** **N. meningitidis**, **S. pneumoniae**, Haemophilus influenzae type b (now rare with vaccination).', '**Adults:** **S. pneumoniae**, **N. meningitidis**; **Listeria** if > 50, pregnant or immunocompromised.', '**Viral:** enteroviruses, HSV, VZV, HIV, mumps. **Fungal:** Cryptococcus (HIV).'), ref: 'Neurosurgery & Neurology OSCE checklist (MED222)' },
+    { q: 'Lymphocytes, very high protein, very low glucose, slow onset over weeks: what is it?', a: '**TB meningitis** (or fungal). Send for **AFB smear, PCR (Xpert), culture**; cryptococcal antigen and India ink if immunocompromised. TB meningitis: 12 months of treatment plus dexamethasone.', ref: 'WHO consolidated guidelines on tuberculosis, Module 4' },
+    { q: 'Which tubes do you send, and what for?', a: '**Four tubes:** 1 – cell count; 2 – glucose and protein; 3 – Gram stain, culture and sensitivity (± PCR); 4 – cell count again (falling red cells = traumatic tap) or special tests. Send a **paired blood glucose**. In suspected subarachnoid haemorrhage: **xanthochromia** (at least 12 hours after onset).', ref: 'Neurosurgery & Neurology OSCE checklist (MED222)' }
+  ],
+  traps: ['Do not delay antibiotics for the LP or the CT in a sick patient: take blood cultures and treat.', 'Early bacterial meningitis and partly treated meningitis can show lymphocytes.'],
+  keys: 'CSF lumbar puncture meningitis bacterial viral TB fungal neutrophils lymphocytes protein glucose ratio organisms ceftriaxone'
+});
+
+OSCE.pp({
+  id: 'sk-lp', kind: 'sk', rot: 'neuro', title: 'Lumbar puncture', sub: 'Site, position, needle, layers, tubes, contraindications',
+  asked: ['221 skill lab', '222 (needle name)'], from: ['B3 Lumbar puncture skills lab (docx), MED221', 'Neurosurgery & Neurology OSCE checklist, MED222'],
+  scenario: 'Explain or perform a lumbar puncture on a model. The 222 checklist notes that the **only question asked** was the **name of the needle**.',
+  img: [],
+  steps: [{ t: 'Consent and checks', k: 'Explain, consent, check **clotting and platelets**, and whether **CT is needed first** (signs of raised pressure).' }, { t: 'Position', k: '**Left lateral, fetal position** (knees to chest, chin down, back at the edge of the bed, shoulders and hips vertical), or sitting leaning forward.' }, { t: 'Find the site', k: 'A line joining the tops of the **iliac crests** (Tuffier’s line) crosses **L4**: enter at **L3–L4 or L4–L5** (below the end of the spinal cord at L1–L2).' }, { t: 'Aseptic technique and local anaesthetic', k: 'Gown, gloves, clean, drape; lidocaine 1%.' }, { t: 'Insert', k: 'Spinal needle, bevel facing up (towards the side), angled slightly towards the umbilicus; feel the **“pop”** as it passes the ligamentum flavum and dura; remove the stylet: CSF flows.' }, { t: 'Opening pressure', k: '**Manometer** on a three-way tap, patient’s legs relaxed.' }, { t: 'Collect', k: '**4 tubes**, about 10 drops each, numbered in order; paired blood glucose.' }, { t: 'Finish', k: 'Replace the stylet, remove the needle, dressing, sharps bin.' }],
+  qs: [
+    { past: 1, q: 'What is the name of the needle?', a: 'A **spinal needle**: the **Quincke** needle (cutting bevel) is standard; **atraumatic (pencil-point)** needles such as **Sprotte or Whitacre** cause **fewer post-dural puncture headaches**. Thinner needles also lower the risk.', ref: 'Neurosurgery & Neurology OSCE checklist (MED222)' },
+    { past: 1, q: 'What layers does the needle pass?', a: 'Skin → subcutaneous fat → **supraspinous ligament** → **interspinous ligament** → **ligamentum flavum** → epidural space → **dura** → arachnoid → **subarachnoid space** (CSF).', ref: 'B3 Lumbar puncture skills lab (MED221)' },
+    { past: 1, q: 'Give indications and contraindications.', a: L('**Indications:** **meningitis or encephalitis**, **subarachnoid haemorrhage** with a normal CT, MS, Guillain–Barré, IIH (diagnosis and treatment), spinal anaesthesia and intrathecal drugs.', '**Contraindications:** **raised intracranial pressure** with a mass or shift (risk of **coning**), **infection over the site**, **coagulopathy or low platelets** or anticoagulants, suspected spinal abscess, unstable patient.'), ref: 'B3 Lumbar puncture skills lab (MED221); NICE NG240' },
+    { past: 1, q: 'Give complications.', a: '**Post-dural puncture headache** (worse sitting up: lie flat, fluids, caffeine, **epidural blood patch**), back pain, bleeding (spinal haematoma), infection, nerve root irritation, **cerebral herniation**.', ref: 'B3 Lumbar puncture skills lab (MED221)' },
+    { q: 'When do you need a CT before an LP?', a: 'Reduced consciousness (GCS < 13 or falling), **focal neurology**, **papilloedema**, new seizures, immunocompromise, signs of raised pressure (bradycardia with hypertension). In suspected SAH, CT first in everyone.', ref: 'NICE NG240 Meningitis (bacterial) and meningococcal disease (2024)' }
+  ],
+  keys: 'lumbar puncture LP spinal needle Quincke Sprotte Whitacre Tuffier L3 L4 opening pressure post dural puncture headache'
+});
+
+OSCE.pp({
+  id: 'dx-tft', kind: 'dx', rot: 'endo', title: 'Thyroid function tests: hyperthyroidism', sub: 'Read the TFTs, differential and investigations',
+  asked: ['218', '216'], from: ['MED221 · 218 1st semester OSCE stations (endocrine data)', 'MED221 · 215–219 Medicine OSCE stations (Graves investigations)'],
+  scenario: 'TSH, T3 and T4 values with normal ranges. Interpret, give the differential (past answer: **Graves disease, thyroiditis, toxic multinodular goitre**) and the investigations.',
+  img: [],
+  describe: ['**Low TSH, high free T4 and/or T3** = **primary hyperthyroidism**.', '**High TSH, low T4** = primary hypothyroidism. **High TSH and high T4** = TSH-secreting pituitary tumour (rare) or thyroid hormone resistance.', '**Low TSH, normal T4 and T3** = subclinical hyperthyroidism. **High T3, normal T4** = T3 toxicosis.', 'Check the patient’s drugs (amiodarone, lithium, thyroxine, iodine contrast) and pregnancy (hCG lowers TSH in early pregnancy).'],
+  qs: [
+    { past: 1, q: 'Interpret the results.', a: '**Suppressed TSH with raised free T4 and T3: primary hyperthyroidism (thyrotoxicosis).**', ref: 'NICE NG145 Thyroid disease: assessment and management' },
+    { past: 1, q: 'Give the differential diagnosis.', a: L('**Graves disease** (commonest; diffuse goitre, eye disease, pretibial myxoedema).', '**Toxic multinodular goitre** (older).', '**Toxic adenoma** (single hot nodule).', '**Thyroiditis:** subacute (painful, after a virus), silent, **postpartum**: transient, low uptake.', 'Drugs: **amiodarone**, excess **thyroxine**, iodine.'), ref: 'NICE NG145; ATA Guidelines for hyperthyroidism (2016)' },
+    { past: 1, q: 'Which investigations?', a: L('**TSH receptor antibodies (TRAb)**: positive in Graves.', '**Thyroid uptake scan** (technetium or iodine): **diffuse high** uptake = Graves; **patchy** = toxic MNG; **single hot nodule** = toxic adenoma; **low** = thyroiditis or exogenous.', '**Thyroid ultrasound** (nodules, vascularity), ESR/CRP (subacute thyroiditis), ECG (AF), and later CBC and LFT before antithyroid drugs.'), ref: 'NICE NG145; ATA Guidelines (2016)' },
+    { q: 'How is Graves disease treated?', a: L('**Beta-blocker** (propranolol) for symptoms.', '**Antithyroid drug:** **carbimazole** (methimazole) for 12–18 months; **propylthiouracil** in the first trimester. Warn about **agranulocytosis**: sore throat or fever → urgent CBC.', '**Radioactive iodine** (not in pregnancy or active eye disease) or **thyroidectomy** for relapse, large goitre or patient choice.', 'Stop smoking (eye disease).'), ref: 'NICE NG145; ATA Guidelines (2016)' }
+  ],
+  link: 'en-ex-thyroid', keys: 'thyroid function tests TSH T4 T3 hyperthyroidism Graves toxic multinodular thyroiditis TRAb uptake scan carbimazole'
+});
+
+OSCE.pp({
+  id: 'dx-pth', kind: 'dx', rot: 'endo', title: 'Primary hyperparathyroidism', sub: 'Causes, hypercalcaemia differential, tests, surgery',
+  asked: ['218', '215–219'], from: ['MED221 · 218 1st semester OSCE stations (endocrine data)', 'MED221 · 215–219 Medicine OSCE stations'],
+  scenario: 'Lab results with normal values: **high calcium, high PTH, low phosphate**. Asked: causes of hyperparathyroidism, differential of hypercalcaemia, investigations, indications for parathyroidectomy, and complications of surgery.',
+  img: [],
+  describe: ['**High calcium + high (or inappropriately normal) PTH + low or normal phosphate** = **primary hyperparathyroidism**.', '**High calcium + low PTH** = non-parathyroid cause (malignancy, vitamin D, granulomas).', '**Low or normal calcium + high PTH** = secondary (vitamin D deficiency, CKD). **High calcium + high PTH after long CKD** = tertiary.', 'Correct calcium for albumin.'],
+  qs: [
+    { past: 1, q: 'What causes primary hyperparathyroidism?', a: '**Single parathyroid adenoma** (about 85%), **hyperplasia of all four glands** (about 10–15%; think **MEN 1 or 2A**), **parathyroid carcinoma** (< 1%).', ref: 'Fifth International Workshop guidelines on primary hyperparathyroidism (2022)' },
+    { past: 1, q: 'Give the differential of hypercalcaemia.', a: L('**PTH high:** primary or tertiary hyperparathyroidism, **familial hypocalciuric hypercalcaemia (FHH)**, lithium.', '**PTH low:** **malignancy** (PTHrP, bone metastases, myeloma), **vitamin D excess**, **granulomatous disease (sarcoidosis, TB)**, **thiazides**, milk-alkali syndrome, thyrotoxicosis, immobilisation, Addison disease.'), ref: 'Fifth International Workshop guidelines (2022)' },
+    { past: 1, q: 'Which investigations?', a: L('Calcium, PTH, phosphate, **25-OH vitamin D**, creatinine/eGFR.', '**24-hour urine calcium** (calcium/creatinine clearance ratio) to exclude **FHH**.', 'End-organ: **DEXA** (osteoporosis), **renal ultrasound** (stones, nephrocalcinosis).', '**Localisation before surgery: neck ultrasound + sestamibi scan** (or 4D-CT, choline PET).'), ref: 'Fifth International Workshop guidelines (2022)' },
+    { past: 1, q: 'What are the indications for parathyroidectomy?', a: L('**Any symptoms** (stones, fractures, symptomatic hypercalcaemia).', 'Asymptomatic with: **calcium > 0.25 mmol/L (1 mg/dL) above the upper limit**; **osteoporosis** (T-score ≤ −2.5) or vertebral fracture; **eGFR < 60**; **kidney stones** or nephrocalcinosis, or high urinary calcium; **age < 50**; or the patient chooses surgery.'), ref: 'Fifth International Workshop guidelines on asymptomatic primary hyperparathyroidism (2022)' },
+    { past: 1, q: 'What are the complications of surgery?', a: '**Recurrent laryngeal nerve injury** (hoarse voice), **hypocalcaemia** (including **hungry bone syndrome**), **bleeding/neck haematoma** (airway risk), persistent or recurrent disease, infection.', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' },
+    { q: 'What symptoms does hypercalcaemia cause?', a: '**“Bones, stones, groans and psychic moans”**: bone pain and fractures, kidney stones and polyuria, abdominal pain, constipation and pancreatitis, depression and confusion; also thirst, fatigue, short QT.', ref: 'Oxford Handbook of Clinical Medicine, 11th ed.' }
+  ],
+  link: 'en-ex-thyroid', keys: 'primary hyperparathyroidism PTH hypercalcaemia adenoma sestamibi parathyroidectomy FHH MEN'
+});
+
+OSCE.pp({
+  id: 'sk-glucometer', kind: 'sk', rot: 'endo', title: 'Capillary blood glucose (glucometer)', sub: 'Steps and cut-offs',
+  asked: ['221 skill lab'], from: ['Endocrinology skill lab (thyroid exam and glucometer), MED221'],
+  scenario: 'Measure a capillary blood glucose with a glucometer and interpret the reading.',
+  img: [],
+  steps: [{ t: 'Prepare', k: 'Introduce, consent; patient **washes hands** with warm water (sugar on the skin gives false highs); check the meter is calibrated and the **strips are in date**.' }, { t: 'Insert a strip', k: 'Meter turns on and shows it is ready.' }, { t: 'Prick', k: 'Clean with alcohol and **let it dry**; prick the **side of the fingertip** (less painful) with a lancet; **dispose of the lancet** in the sharps bin.' }, { t: 'Apply blood', k: 'Touch a drop to the strip; do not squeeze hard (dilutes with tissue fluid).' }, { t: 'Read and finish', k: 'Result in 5–30 seconds; cotton wool on the finger; record and act on the result.' }],
+  qs: [
+    { past: 1, q: 'What are the cut-offs?', a: L('**Fasting (8 hours):** normal **< 100 mg/dL (5.6 mmol/L)**; prediabetes **100–125 mg/dL**; diabetes **≥ 126 mg/dL (7.0 mmol/L)**.', '**Random:** **≥ 200 mg/dL (11.1 mmol/L)** with symptoms = diabetes.', '**HbA1c ≥ 6.5%** = diabetes.', '**Hypoglycaemia: < 70 mg/dL (3.9 mmol/L)**; < 54 mg/dL is significant.'), ref: 'ADA Standards of Care in Diabetes (2025)' },
+    { q: 'Can you diagnose diabetes with a glucometer?', a: '**No.** Capillary meters are for **monitoring**; diagnosis needs a **laboratory** plasma glucose or HbA1c (repeated if there are no symptoms).', ref: 'ADA Standards of Care in Diabetes (2025)' },
+    { q: 'What gives a false reading?', a: 'Sugar on unwashed fingers, wet alcohol, squeezing the finger, expired strips, poor circulation (shock, cold), very high or low haematocrit, some drugs.', ref: 'Endocrinology skill lab (MED221)' }
+  ],
+  link: 'en-hx-dmfu', keys: 'glucometer capillary blood glucose finger prick fasting random HbA1c hypoglycaemia cut-offs'
+});
+
+OSCE.pp({
+  id: 'dx-abi', kind: 'dx', rot: 'vasc', title: 'Ankle–brachial pressure index (ABI)', sub: 'Name of the test, arteries, interpretation, false results',
+  asked: ['218', '220 (asked in the vascular exam)'], from: ['MED221 · 218 1st semester OSCE stations (Fig. 7)', 'MED221 · 220 2nd trimester OSCE stations'],
+  scenario: 'You are shown how the test is done (7a) and given data to interpret (7b). Asked: the name of the test, the arteries, the interpretation, causes of a falsely normal result, and the investigation of choice.',
+  img: [P('abi-method', 'Diagram of the test set-up', F218, '**ABI measurement:** cuff and **hand-held Doppler** at the **brachial** artery and at the **ankle (dorsalis pedis and posterior tibial)**.'), P('abi-table', 'Table of values', F218, '**ABI interpretation:** > 0.9 normal; 0.5–0.9 claudication; < 0.4 rest pain; < 0.15 gangrene. **Diabetes and renal failure: calcified arteries falsely raise the ABI.**')],
+  describe: ['Patient **lying flat for 5–10 minutes**. Cuff on the arm; Doppler probe on the **brachial** artery; inflate until the signal goes, deflate slowly: the pressure when it returns is the systolic. Repeat on the other arm.', 'Cuff above the ankle; Doppler on the **dorsalis pedis** and **posterior tibial** arteries.', '**ABI (each leg) = highest ankle pressure in that leg ÷ highest brachial pressure (either arm).**'],
+  qs: [
+    { past: 1, q: 'What is the name of the test, and which arteries are used?', a: '**Ankle–brachial pressure index (ABPI/ABI)** using a hand-held Doppler: **brachial** arteries (both arms) and **dorsalis pedis and posterior tibial** arteries at each ankle.', ref: 'AHA/ACC Guideline for lower extremity peripheral artery disease (2024)' },
+    { past: 1, q: 'Interpret the values.', a: L('**> 1.40:** non-compressible (calcified) arteries: not reliable.', '**1.00–1.40:** normal (0.91–0.99 borderline).', '**≤ 0.90:** **peripheral arterial disease**.', '**0.5–0.9:** usually **intermittent claudication**.', '**< 0.4:** severe: **rest pain**, ulcers (critical limb-threatening ischaemia); **< 0.15:** gangrene (the 218 table).'), ref: 'AHA/ACC PAD guideline (2024); 218 1st semester OSCE stations (MED221)' },
+    { past: 1, q: 'What gives a falsely normal or high ABI?', a: '**Calcified, non-compressible arteries** (medial calcification) in **diabetes** and **chronic kidney disease**, and in the elderly. Use the **toe–brachial index** (abnormal < 0.70), toe pressures or duplex instead.', ref: 'AHA/ACC PAD guideline (2024); IWGDF guidelines (2023)' },
+    { past: 1, q: 'What is the investigation of choice?', a: '**Arterial duplex ultrasound** first (site and degree of stenosis). Before intervention: **CT angiography** or **MR angiography**. **Digital subtraction angiography** is the reference standard and allows treatment (angioplasty) in the same sitting.', ref: 'NICE CG147 Peripheral arterial disease: diagnosis and management' },
+    { q: 'How do you manage intermittent claudication?', a: '**Stop smoking**, **supervised exercise programme**, **antiplatelet** (clopidogrel or aspirin), **high-intensity statin**, control BP and diabetes, foot care; naftidrofuryl if exercise is not enough; angioplasty or bypass for disabling symptoms or critical ischaemia.', ref: 'NICE CG147' }
+  ],
+  link: 'vs-ex-arterial', keys: 'ankle brachial pressure index ABI ABPI Doppler peripheral arterial disease claudication calcified diabetes duplex'
+});
+
+OSCE.pp({
+  id: 'dx-diabetic-foot', kind: 'dx', rot: 'vasc', title: 'Diabetic foot: ulcers, gangrene, Charcot foot', sub: 'Recognise the lesion and plan investigations',
+  asked: ['218'], from: ['MED221 · 218 1st semester OSCE stations (diabetic foot exam: “study ulcers”)'],
+  scenario: 'The 218 diabetic foot station asked about **amputation, gangrene, deformities (Charcot, claw toes), pressure ulcers and ulcers under the ankle**, and investigations. The mannequin had **gangrene of the 1st, 2nd and 4th toes** with oedema. *No pictures of this station were in the batch files.*',
+  img: [],
+  describe: ['**Describe an ulcer:** site, size, shape, **edge**, **base**, depth (tendon or bone visible?), discharge, surrounding skin, and the foot’s **pulses, warmth and sensation**.', '**Neuropathic ulcer:** at **pressure points** (under the metatarsal heads, heel), **painless**, punched out with **callus** around it; **warm foot with pulses**.', '**Ischaemic ulcer:** at the **tips of the toes, heel, edges of the foot**; **painful**, pale base; **cold foot, absent pulses**, shiny hairless skin.', '**Venous ulcer:** above the **medial malleolus** (gaiter area), shallow, sloping edge, with haemosiderin and eczema (“ulcer under the ankle” in the 218 notes).'],
+  qs: [
+    { past: 1, q: 'What deformities do you look for in a diabetic foot?', a: '**Claw toes and hammer toes**, **prominent metatarsal heads**, **Charcot foot** (collapse of the midfoot: **rocker-bottom** sole), **hallux valgus**, previous **amputations**, dry skin, callus, fungal nails.', ref: 'IWGDF Guidelines on the prevention and management of diabetes-related foot disease (2023)' },
+    { past: 1, q: 'Dry or wet gangrene: what is the difference?', a: '**Dry gangrene:** **black, shrivelled, dry**, clear line of demarcation, from slow **arterial occlusion**; not infected. **Wet gangrene:** **swollen, moist, foul-smelling**, spreading, with **infection**: a surgical emergency (debridement or amputation, IV antibiotics).', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' },
+    { past: 1, q: 'What is a Charcot foot?', a: '**Neuropathic osteoarthropathy:** a **warm, red, swollen foot** with little pain in a patient with neuropathy (often mistaken for cellulitis or gout), leading to collapse of the midfoot. Diagnose with X-ray and **MRI**; treat urgently with **offloading in a total contact cast** until the temperature difference settles.', ref: 'IWGDF Guidelines (2023)' },
+    { past: 1, q: 'What investigations would you do?', a: L('**Glucose and HbA1c**, CBC, **CRP/ESR**, U&E, lipids.', '**Wound swab or deep tissue culture** (after debridement); **blood cultures** if febrile.', '**X-ray of the foot** (osteomyelitis, gas, Charcot); **MRI** if osteomyelitis is suspected (probe-to-bone test positive).', '**ABI** (falsely high if calcified) and **toe pressures**, **arterial duplex**, then angiography.', 'Monofilament test for neuropathy.'), ref: 'IWGDF Guidelines (2023); NICE NG19 Diabetic foot problems' },
+    { q: 'How do you manage a diabetic foot ulcer?', a: '**Multidisciplinary foot team**: **offloading**, **debridement**, treat **infection** (by severity), **revascularise** ischaemia, control glucose, wound dressings; education, footwear and regular foot checks to prevent recurrence. Grade with **SINBAD** or **University of Texas**; infection by **IWGDF/IDSA**.', ref: 'NICE NG19 Diabetic foot problems; IWGDF Guidelines (2023)' }
+  ],
+  link: 'vs-ex-dfoot', keys: 'diabetic foot ulcer neuropathic ischaemic gangrene dry wet Charcot rocker bottom claw toes osteomyelitis offloading'
+});
+
+}
+</script>
+<script>/* l9-pp-breast-plastic.js */
+{
+/* Past papers · Breast and plastic surgery (Q11). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const EOY = 'MED221 Drive · 220 End of Year OSCE stations';
+
+OSCE.pp({
+  id: 'dx-breast-pics', kind: 'dx', rot: 'breast', title: 'Breast pictures: ulcers and skin changes', sub: 'Describe, think cancer, triple assessment',
+  asked: ['218'], from: ['MED221 · 218 1st semester OSCE stations (breast examination with 2 pathological pictures: ulcers)'],
+  scenario: 'After the breast examination: **two pathological pictures (ulcers)**. Describe them and give your differential and next steps. *The original pictures were not in the batch files; the diagram below is the inspection guide from the 220 file.*',
+  img: [P('breast-inspection', 'Labelled diagram of breast inspection', EOY, 'Breast inspection findings, labelled: lumps, **dimpling**, **peau d’orange**, **retracted nipple**, **ulcerated nipple with discharge**, rash.')],
+  describe: ['**Describe a breast ulcer:** site (quadrant, nipple), size, shape, **edge** (**everted, rolled = malignant**; sloping = healing; punched out), **base** (necrotic, bleeding, granulation), discharge, smell, surrounding skin (**peau d’orange**, satellite nodules, redness), fixation, axillary nodes.', '**Nipple:** **Paget disease** = unilateral eczema-like change that **starts on the nipple** and spreads to the areola (eczema starts on the areola, usually both sides, itchy).'],
+  qs: [
+    { past: 1, q: 'What is the most important diagnosis for a breast ulcer?', a: '**Locally advanced (fungating) breast cancer** (T4b) until proven otherwise. Others: **Paget disease of the nipple** (underlying cancer), **breast abscess** that has burst, radiation ulcer, **pressure ulcer**, rarely TB.', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — The breast' },
+    { past: 1, q: 'What do you do next?', a: L('**Triple assessment:** examination, **imaging** (mammogram + ultrasound of breast and axilla), **core biopsy** (punch biopsy of the skin or nipple for Paget).', 'Staging (CT chest-abdomen-pelvis, bone scan) for locally advanced disease.', 'Multidisciplinary team: usually **systemic therapy first** (chemotherapy, endocrine or anti-HER2), then surgery and radiotherapy; wound care and odour control.'), ref: 'NICE NG101 Early and locally advanced breast cancer' },
+    { q: 'What skin and nipple signs suggest cancer?', a: '**Peau d’orange** (lymphatic blockage), **skin dimpling or tethering**, **nipple retraction** (new), **bloody discharge**, ulceration, **inflammatory change** (red, hot, swollen breast without fever: inflammatory breast cancer).', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' }
+  ],
+  link: 'br-ex-breast', keys: 'breast ulcer fungating cancer Paget disease nipple peau d orange dimpling inflammatory breast cancer triple assessment'
+});
+
+OSCE.pp({
+  id: 'sk-breast-biopsy', kind: 'sk', rot: 'breast', title: 'Triple assessment, FNAC and core biopsy, BI-RADS', sub: 'Imaging by age, biopsy methods, what BI-RADS means',
+  asked: ['221 skill lab', '220 (breast questions)', '219'], from: ['Breast exam, FNAC and CNB skill lab, MED221', 'MED221 · 220 End of Year OSCE stations (breast)', 'MED221 · 219 2nd semester OSCE stations (breast)'],
+  scenario: '**220:** a 56-year-old woman with a hard 2 × 2 cm upper-quadrant lump and a family history of breast cancer: differential, next step, mammogram with microcalcification, then BI-RADS 5: what does it mean? **219 and 221:** explain triple assessment; FNAC vs core biopsy.',
+  img: [],
+  steps: [{ t: 'FNAC', k: 'Gloves, clean, local anaesthetic; **21–25 G needle** on a syringe; fix the lump; needle parallel to the chest wall; negative pressure and several passes in different directions; release suction before withdrawing; smear on slides. Complications: bruising, haematoma, infection.' }, { t: 'Core needle biopsy', k: 'Clean, local anaesthetic, **small skin nick**; **14–16 G** spring-loaded needle; fix the mass; parallel to the chest wall; usually **image-guided** (ultrasound or stereotactic); several cores. Complications: haematoma, infection, pain, **pneumothorax** if too deep.' }],
+  qs: [
+    { past: 1, q: 'What is triple assessment?', a: '**1. Clinical:** history and examination. **2. Imaging:** **ultrasound** (under about 35–40, or dense breasts) and/or **mammogram** (older women). **3. Pathology:** **core needle biopsy** (or FNAC).', ref: 'NICE NG101; Breast exam, FNAC and CNB skill lab (MED221)' },
+    { past: 1, q: 'FNAC or core biopsy: what is the difference?', a: '**FNAC:** fine needle, **cells only** (cytology): quick and cheap, but **cannot tell in-situ from invasive cancer** and cannot give receptor status; useful for cysts and lymph nodes. **Core biopsy: tissue (histology)**: **invasive vs in situ, grade, ER/PR/HER2**: the **preferred** first test.', ref: 'Breast exam, FNAC and CNB skill lab (MED221)' },
+    { past: 1, q: 'Hard 2 × 2 cm lump at 56 with a family history: give 5 differentials.', a: '**Invasive ductal carcinoma**, **invasive lobular carcinoma**, **DCIS**, **fat necrosis** (after trauma), **phyllodes tumour**, fibroadenoma, fibrocystic change, cyst.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'What does BI-RADS 5 mean, and what next?', a: L('**BI-RADS 0:** incomplete, needs more imaging. **1:** negative. **2:** benign. **3:** probably benign (< 2% risk): short-interval follow-up. **4:** suspicious (2–95%): **biopsy**. **5: highly suggestive of malignancy (≥ 95%): biopsy.** **6:** known cancer.', 'Next step for BI-RADS 5: **image-guided core biopsy**.'), ref: 'ACR BI-RADS Atlas, 5th ed.' }
+  ],
+  added: [{ t: 'Suspicious microcalcification', body: 'In the 220 station the answer after a mammogram with microcalcification was **MRI**. In practice, suspicious microcalcification goes to **stereotactic (mammogram-guided) vacuum or core biopsy**; MRI is used for selected cases (lobular cancer, dense breasts, implants, unknown primary, high-risk screening).', ref: 'NICE NG101; ACR BI-RADS Atlas, 5th ed.' }],
+  link: 'br-ex-breast', keys: 'triple assessment FNAC core needle biopsy BI-RADS mammogram ultrasound microcalcification DCIS phyllodes'
+});
+
+OSCE.pp({
+  id: 'dx-burns', kind: 'dx', rot: 'plastic', title: 'Burns picture: a scald of the hand', sub: 'Depth, %TBSA, admit, fluids, escharotomy, dressing',
+  asked: ['220'], from: ['MED221 · 220 End of Year OSCE stations (plastic surgery burn station)'],
+  scenario: 'Brief history and examination: **hot water scald on the back of the left hand**, painful redness with **3 ruptured blisters**. Then: degree of burn, management, % TBSA, admit?, IV fluids?, circumferential?, escharotomy?, dressing type. *The batch picture was not in the files; this photo is a similar burn.*',
+  img: [Object.assign({}, OSCE.img223.blister, { alt: 'Photo of the forearm · Similar picture (not from the exam files)', spot: '**Superficial partial-thickness (second-degree) burn:** red, moist skin with blisters; painful; blanches.' })],
+  describe: ['Describe: **site, size (% TBSA), depth, circumferential or not**, blisters, colour, moisture, capillary refill, sensation.', '**Superficial (first degree):** red, dry, no blisters (sunburn). **Superficial partial thickness:** **blisters**, pink, moist, **very painful**, blanches. **Deep partial:** blotchy red-white, less pain, slow refill. **Full thickness:** white, brown or black, **leathery, painless**, no blanching.'],
+  qs: [
+    { past: 1, q: 'What degree of burn is it?', a: '**Superficial partial-thickness (superficial second-degree) burn**: blisters, red, moist and painful. Heals in about **2 weeks** without a scar if kept clean.', ref: '220 End of Year OSCE stations (MED221); ABA/ISBI burn depth classification' },
+    { past: 1, q: 'What is the extent (% TBSA)?', a: 'The 220 answer: **1%**. The patient’s **palm with fingers ≈ 1% TBSA**; the back of one hand is about 1%. Do not count simple redness.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'How do you manage it?', a: L('**Cool with running tap water for 20 minutes** (within 3 hours), remove rings, analgesia, **tetanus** check.', 'Clean, deroof large or ruptured blisters, **dressing**; elevate; review in 48 hours.', 'The 220 answer: **MEBO (moist exposed burn ointment) + analgesia**; dressing: **vaseline (paraffin) gauze**.'), ref: '220 End of Year OSCE stations (MED221); British Burn Association first aid guidance' },
+    { past: 1, q: 'Should we admit this patient? When do we admit?', a: L('The 220 answer: **no** for this 1% burn; admit if **> 20% TBSA, inhalation injury**, etc.', 'Refer to or discuss with a **burns service** for: **> 10% partial thickness in adults (> 5% children)**, **any full-thickness burn**, **face, hands, feet, genitalia, perineum or major joints**, **circumferential** burns, **inhalation**, **electrical or chemical** burns, very young or old, other injuries, or **suspected non-accidental injury**.', 'So a burn on the **hand**, though small, deserves burns-team advice (function).'), ref: 'American Burn Association referral criteria; National Network for Burn Care (UK) referral guidance' },
+    { past: 1, q: 'Should we give IV fluids? When?', a: 'The 220 answer: **no**. IV fluids for burns **> 15% TBSA in adults** or **> 10% in children** (UK teaching; ATLS uses ≥ 20% partial or full thickness in adults). Parkland: **2–4 mL × kg × % TBSA** in 24 hours, half in the first 8 hours from the burn, guided by urine output.', ref: 'ATLS 10th ed.; National Network for Burn Care guidance' },
+    { past: 1, q: 'Is it circumferential? Should we do an escharotomy?', a: '**No and no.** Escharotomy is for **circumferential full-thickness** burns of a limb (compromised circulation) or the chest (restricted breathing).', ref: '220 End of Year OSCE stations (MED221)' }
+  ],
+  added: [{ t: 'About MEBO and dressings', body: 'MEBO is a traditional burn ointment widely used in the region; evidence that it beats standard dressings is limited. Standard practice uses **non-adherent dressings** (paraffin gauze, silicone) or silver dressings, changed every few days. Use the answer your examiners expect, but know the standard one.', ref: 'Cochrane review: Dressings for superficial and partial thickness burns (2013)' }],
+  link: 'pl-sk-burns', keys: 'burn scald hand superficial partial thickness blisters TBSA palm 1% MEBO vaseline gauze admit IV fluids escharotomy'
+});
+
+}
+</script>
 <script>/* zz-finalize.js */
 {
 /* Runs last: attaches mandatory investigation/management questions to mocks. */
@@ -12090,7 +13044,7 @@ function migrate(d) {
   return d;
 }
 function normProfile(p) {
-  p.lessons = p.lessons || {}; p.reh = p.reh || {}; p.attempts = p.attempts || []; p.missed = p.missed || {}; p.last = p.last || null; p.created = p.created || now();
+  p.lessons = p.lessons || {}; p.reh = p.reh || {}; p.attempts = p.attempts || []; p.missed = p.missed || {}; p.last = p.last || null; p.pp = p.pp || {}; p.created = p.created || now();
   return p;
 }
 const P = () => Store.data.profiles[Store.data.current];
@@ -12102,7 +13056,7 @@ const ST = id => D.st[id];
 const ROT = id => D.rots.find(r => r.id === id);
 const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
 const NC = (o) => o && o.n223 ? ' n223' : '';
-const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}Image: ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''} · Wikimedia Commons</figcaption></figure>`).join('');
+const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}${/wikimedia/.test(f.src) ? 'Image: ' : ''}${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''}${/wikimedia/.test(f.src) ? ' · Wikimedia Commons' : ''}</figcaption></figure>`).join('');
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
@@ -12217,8 +13171,8 @@ function vHome() {
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
-  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p>
-  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
+  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p><p class="small" style="margin-top:-6px"><span class="chip vio">NEW · Past papers</span> Violet = data interpretation and skill labs from past papers, batches 214–223 (Dec 2026)${D.ppOrder.length ? ` · <button class="linkbtn" data-act="spot">Picture spot test</button>` : ''}</p>
+  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length || ppOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
   <h3>Find a station</h3><input type="search" id="q" placeholder="Search e.g. knee, syncope, hematuria" data-input="search" autocomplete="off"><div id="qres" class="list" style="margin-top:8px"></div>
   <div class="row" style="margin-top:22px"><button class="btn" data-act="curr">Curriculum & sources</button><button class="btn" data-act="progress">My progress</button><button class="btn" data-act="backup">Backup & profiles</button></div>
   <p class="small muted" style="margin-top:14px">${storageLine()}</p><p class="small muted">Version ${esc(BUILD ? BUILD.replace('T', ' ').slice(0, 16) + ' UTC' : 'local')}</p></main>`;
@@ -12230,8 +13184,10 @@ function vRot() {
   return bar(rt.name, 'Rotation') + `<main class="fade"><h2>${esc(rt.name)} ${NEWC(rt)}</h2><p class="muted">${esc(rt.blurb || '')}</p>
   <div class="grid2">
    <button class="big g choice" data-act="openlist" data-k="hx" ${hx.length ? '' : 'disabled'}><b>History Taking</b><span>${hx.length ? hx.length + ' complaint-specific lessons' : 'No history stations in your sources for this rotation'}</span></button>
-   <button class="big g choice" data-act="openlist" data-k="ex"><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
-  </div>
+   <button class="big g choice" data-act="openlist" data-k="ex" ${ex.length ? '' : 'disabled'}><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
+   ${ppOf(rt.id, 'dx').length ? `<button class="big g choice vioc" data-act="pplist" data-k="dx"><b>Data interpretation</b><span>${ppOf(rt.id, 'dx').length} from past papers · pictures, X-rays, labs</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
+   ${ppOf(rt.id, 'sk').length ? `<button class="big g choice vioc" data-act="pplist" data-k="sk"><b>Skill lab</b><span>${ppOf(rt.id, 'sk').length} from past papers · procedures, instruments</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
+  </div>${ppOf(rt.id).some(x => (x.img || []).length || (x.instr || []).some(i => i.img)) ? `<p><button class="btn" data-act="spot" data-rot="${rt.id}">Picture spot test for this rotation</button></p>` : ''}
   <h3>Mock cases in this rotation</h3><div class="list">${mocksOfRot(rt.id).map(m => mockItem(m, p)).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
 function mockItem(m, p) {
@@ -12719,9 +13675,81 @@ function mergeProfile(a, b) {
 
 /* ---------------- render ---------------- */
 const app = $('#app');
+
+/* ---------- Past papers: data interpretation (dx) + skill lab (sk). HANDOFF §10 ---------- */
+const PPI = id => D.ppd[id];
+const ppOf = (rot, kind) => D.ppOrder.map(PPI).filter(x => x.rot === rot && (!kind || x.kind === kind));
+const PPKIND = k => k === 'dx' ? 'Data interpretation' : 'Skill lab';
+const VIOC = '<span class="chip vio">NEW · Past papers</span>';
+const askedChips = x => (x.asked || []).map(a => `<span class="chip">${esc(a)}</span>`).join('');
+let ppTimer = null;
+function ppItem(x) {
+  const r = (P().pp || {})[x.id];
+  return `<button class="item" data-act="openpp" data-id="${x.id}"><span class="grow"><span class="t">${esc(x.title)}</span><span class="d" style="display:block">${esc(PPKIND(x.kind))}${x.asked && x.asked.length ? ' · asked in ' + esc(x.asked.join(', ')) : ''}${r ? ` · last practice ${r.ok}/${r.n} on ${fdate(r.ts)}` : ''}</span></span>${VIOC}</button>`;
+}
+function vPPList() {
+  const rt = ROT(S.rot), list = ppOf(rt.id, S.kind);
+  return bar(PPKIND(S.kind), rt.name) + `<main class="fade"><h2>${esc(PPKIND(S.kind))} ${VIOC}</h2>
+  <p class="muted">${S.kind === 'dx' ? 'Pictures, X-rays and results shown in past OSCEs, with the questions asked.' : 'Procedures and instruments from past OSCEs and the skill labs.'} Every item says which batches it came from.</p>
+  <div class="list">${list.map(ppItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
+}
+function ppQs(x, prac) {
+  const qs = x.qs || [], past = qs.filter(q => q.past), more = qs.filter(q => !q.past);
+  const one = (q, i) => prac
+    ? `<div class="ppq"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>
+      <div class="row" style="margin-top:6px"><button class="btn sm${S.ppPrac.marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${S.ppPrac.marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div></div>`
+    : `<div class="topic"><button data-act="tp" aria-expanded="false">${fmt(q.q)}<span class="muted small">tap for answer</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>`;
+  const idx = q => qs.indexOf(q);
+  return (past.length ? `<h3>Questions asked in past papers</h3>${past.map(q => one(q, idx(q))).join('')}` : '')
+    + (more.length && !prac ? `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${more.map(q => one(q, idx(q))).join('')}` : '');
+}
+function vPP() {
+  const x = PPI(S.pp); if (!x) return bar('Not found') + '<main><p>This item is not in the app.</p></main>';
+  const prac = S.ppPrac, r = (P().pp || {})[x.id], lst = a => `<ul>${a.map(l => `<li>${fmt(l)}</li>`).join('')}</ul>`;
+  if (prac) setTimeout(() => { clearInterval(ppTimer); const upd = () => { const el = $('#pptimer'); if (!el || !S.ppPrac) return clearInterval(ppTimer); const left = 360 - (now() - S.ppPrac.t0) / 1000; el.textContent = left >= 0 ? ftime(left) : '+' + ftime(-left); el.className = 'timer' + (left < 0 ? ' over' : left < 60 ? ' low' : ''); }; upd(); ppTimer = setInterval(upd, 500); }, 0);
+  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map(it => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}</div></div></div>`).join('')}</div>` : '';
+  const body = prac
+    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Look at the picture, answer each question aloud, then show the answer and mark yourself.</p></div>
+      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${figHtml(x.img)}${instr}${ppQs(x, true)}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppdone">Finish and save</button><button class="btn" data-act="ppstudy">Back to study view</button></div>`
+    : `${x.scenario ? `<div class="card door"><div class="small muted" style="font-weight:800">Scenario as given</div>${fmt(x.scenario)}</div>` : ''}
+      ${figHtml(x.img)}
+      ${(x.describe || []).length ? `<h3>How to ${x.kind === 'dx' ? 'describe and interpret it' : 'do it'}</h3>${lst(x.describe)}` : ''}
+      ${ppQs(x, false)}
+      ${(x.steps || []).length ? `<h3>Steps</h3><ol class="rapid">${x.steps.map(st => `<li><b>${fmt(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`).join('')}</ol>` : ''}
+      ${instr}
+      ${(x.added || []).map(a => `<div class="addvio"><div class="addlab">Added information${a.t ? ' · ' + esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}</div>`).join('')}
+      ${(x.traps || []).length ? `<h3>Traps</h3>${lst(x.traps)}` : ''}
+      ${x.link && ST(x.link) ? `<p><button class="btn" data-act="openst" data-id="${x.link}">Open the related station: ${esc(ST(x.link).title)}</button></p>` : ''}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button></div>`;
+  return bar(x.title, `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(x.title)} ${VIOC}</h2>
+  ${x.sub ? `<p class="muted">${fmt(x.sub)}</p>` : ''}
+  <div class="small" style="margin:-4px 0 6px">${x.asked && x.asked.length ? `<b>Asked in:</b> ${askedChips(x)}` : ''}</div>
+  ${(x.from || []).length ? `<div class="small muted"><b>From:</b> ${x.from.map(esc).join(' · ')}</div>` : ''}
+  ${r ? `<div class="small muted">Last practice: ${r.ok}/${r.n} on ${fdate(r.ts)}</div>` : ''}
+  ${body}</main>`;
+}
+function spotDeck(rot) {
+  const deck = [];
+  for (const x of D.ppOrder.map(PPI)) {
+    if (rot && x.rot !== rot) continue;
+    (x.img || []).forEach(im => deck.push({ img: im, title: x.title, ans: im.spot || (x.qs && x.qs[0] ? x.qs[0].a : ''), id: x.id }));
+    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ img: { src: i.img, alt: '', credit: i.credit || '' }, title: x.title, ans: '**' + i.name + '**' + (i.uses ? ' — ' + i.uses : ''), id: x.id }));
+  }
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  return deck;
+}
+function vSpot() {
+  const k = S.spot, c = k.deck[k.i];
+  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · say what it is, then reveal</div>
+  <div class="card">${figHtml([{ src: c.img.src, alt: '', credit: c.img.credit || '' }])}</div>
+  ${k.show ? `<div class="card tint"><div style="font-weight:800">${esc(c.title)}</div><div>${fmt(c.ans || '')}</div><button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow">Reveal</button>`}
+  <div class="row" style="margin-top:10px"><button class="btn wide" data-act="spotnext">Next picture</button></div></main>`;
+}
+
 function render() {
   if (!P() && S.view !== 'backup') S.view = 'profiles';
-  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt }[S.view] || vHome;
+  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot }[S.view] || vHome;
   if (S.view !== 'mock') document.body.classList.remove('focus');
   app.innerHTML = (Store.ok ? '' : '<div class="banner">Progress cannot be saved in this view. Use Backup before closing.</div>') + v();
   if (S.view === 'mock' && S.mk && S.mk.t0) startTick();
@@ -12740,6 +13768,15 @@ const A = {
   pickprofile: d => { Store.data.current = d.id; save(); stack.length = 0; go('home', {}, false); },
   openrot: d => go('rot', { rot: d.id }),
   openlist: d => go('list', { rot: S.rot, kind: d.k }),
+  pplist: d => go('pplist', { rot: S.rot, kind: d.k }),
+  openpp: d => { S.ppPrac = null; go('pp', { pp: d.id, rot: PPI(d.id).rot, kind: PPI(d.id).kind }); },
+  ppprac: () => { S.ppPrac = { t0: now(), marks: {} }; render(); window.scrollTo(0, 0); },
+  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); },
+  ppmark: d => { S.ppPrac.marks[d.i] = d.v; render(); },
+  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length || (x.qs || []).length, ok = Object.values(m).filter(v => v === 'y').length; const p = P(); p.pp[x.id] = { ts: now(), ok, n }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); },
+  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, rot: d.rot || null } }); },
+  spotshow: () => { S.spot.show = true; render(); },
+  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; render(); window.scrollTo(0, 0); },
   openst: d => openStation(d.id, d.mode),
   continue: () => { const p = P(), l = p.last; if (l && l.st && ST(l.st)) openStation(l.st, l.mode === 'mock' ? 'mock' : l.mode, l.step); else A.rec(); },
   rec: () => { const r = recommend(P()); if (r.act === 'openst') openStation(r.st, r.mode); else if (r.act === 'startmock') startMock(r.mock); else if (r.act === 'rehmissed') A.rehatt({ id: r.att }); else go('review'); },
@@ -12813,6 +13850,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target, k = t.dataset.input;
+  if (k === 'search') { const q0 = t.value.trim().toLowerCase(); const pr = q0.length < 2 ? [] : D.ppOrder.map(PPI).filter(x => (x.title + ' ' + (x.sub || '') + ' ' + ROT(x.rot).name + ' ' + (x.keys || '')).toLowerCase().includes(q0)).slice(0, 6); setTimeout(() => { const el = $('#qres'); if (el && pr.length) el.insertAdjacentHTML('beforeend', pr.map(ppItem).join('')); }, 0); }
   if (k === 'search') { const q = t.value.trim().toLowerCase(); const r = q.length < 2 ? [] : D.order.map(ST).filter(s => (s.title + ' ' + (s.sub || '') + ' ' + ROT(s.rot).name + ' ' + (s.keys || '')).toLowerCase().includes(q)).slice(0, 12); $('#qres').innerHTML = r.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(ROT(s.rot).name)} · ${kindName(s.kind)}</span></span></button>`).join(''); }
   if (k === 'tpfind') { const q = t.value.toLowerCase(); $$('#tplist .topic').forEach(el => el.classList.toggle('hide', !!q && !el.textContent.toLowerCase().includes(q))); }
 });

@@ -1,6 +1,6 @@
 # HANDOFF — IAU 4th-year OSCE site
 
-> **CURRENT WORK (21 Dec 2026): the “Past papers” update — data interpretation + skill lab. Go to §10.** The Reema 223 update (§1–§9) is finished and published. For “run next prompt”, use the §10 progress table (Q-prompts). The workflow below is the same.
+> **21 Dec 2026: the “Past papers” update (§10) is finished and published, like the Reema 223 update (§1–§9).** No prompt is open. Open question for the user: replace the watermarked batch pictures (§10.6 point 1)? For “run next prompt”, use the §10 progress table (Q-prompts). The workflow below is the same.
 
 **For any Claude picking this up:** the user will say **“run next prompt”**. Do this:
 
@@ -490,7 +490,7 @@ Wait about a minute, then open the live site and check that the home page shows 
 | Q09 | DONE (21 Dec, Claude #2) | `l7-pp-ent-oph.js`: dx-ent-ear, dx-ent-nose, dx-ent-fb, sk-ent-instr, dx-fundus, dx-leukocoria. Commons “similar pictures” for glue ear, septal haematoma, leukocoria. |
 | Q10 | DONE (21 Dec, Claude #2) | `l8-pp-neuro-endo-vasc.js`: dx-csf, sk-lp, dx-tft, dx-pth, sk-glucometer, dx-abi, dx-diabetic-foot. |
 | Q11 | DONE (21 Dec, Claude #2) | `l9-pp-breast-plastic.js`: dx-breast-pics, sk-breast-biopsy, dx-burns (covers the 220 burns questions; pl-sk-burns itself unchanged). |
-| Q12 | TODO: **review, then publish** (see §10.6) | |
+| Q12 | DONE (21 Dec, Claude #2) | Published to `main` at the user’s request. Full test set passed (see §10.6). Watermarked batch pictures still in use: see §10.6 point (1). |
 
 > If a Q-row says “IN PROGRESS (… helper)” and git log has no matching “Qxx:” commit, the helper was stopped (usage limit). Check whether its `src/data/l*-pp-*.js` file exists and is complete, finish it, test it, and commit it.
 

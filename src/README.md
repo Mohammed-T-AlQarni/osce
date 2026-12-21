@@ -77,3 +77,9 @@ You may freely change titles, text, questions, Arabic wording, findings and mode
 - Shared helpers for these files are in data/j0-rot223.js: `OSCE.h223` (question and checklist builders) and `OSCE.img223` (photos).
 - Photos are hot-linked from Wikimedia Commons, so they need internet; authors and licences are listed in docs/images.md and under each photo. Keep every `alt` neutral: it is shown as the caption before the diagnosis is revealed.
 - Totals: 85 stations, 136 mock cases, all in English and Arabic.
+
+## Past papers update (21 Dec 2026)
+- Each rotation can now have **Data interpretation** and **Skill lab** pages (violet “NEW · Past papers” chip), plus a **picture spot test**. 50 items from batches 214–223, in data/l*-pp-*.js (`OSCE.pp`), English only.
+- Pictures from the batch files are in assets/pp, listed with their source in docs/pastpapers/images.md. Where no batch picture exists, a Wikimedia Commons picture is labelled “Similar picture (not from the exam files)”.
+- Plan, sources and item list: docs/pastpapers/ (SOURCES.md, DIGEST.md). Test: `python3 tools/pptest.py`.
+
