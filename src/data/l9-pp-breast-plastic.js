@@ -1,0 +1,52 @@
+/* Past papers · Breast and plastic surgery (Q11). */
+const L = OSCE.h223.L;
+const P = (f, alt, from, spot) => ({ src: 'assets/pp/' + f + '.jpg', alt, credit: 'From ' + from, spot });
+const EOY = 'MED221 Drive · 220 End of Year OSCE stations';
+
+OSCE.pp({
+  id: 'dx-breast-pics', kind: 'dx', rot: 'breast', title: 'Breast pictures: ulcers and skin changes', sub: 'Describe, think cancer, triple assessment',
+  asked: ['218'], from: ['MED221 · 218 1st semester OSCE stations (breast examination with 2 pathological pictures: ulcers)'],
+  scenario: 'After the breast examination: **two pathological pictures (ulcers)**. Describe them and give your differential and next steps. *The original pictures were not in the batch files; the diagram below is the inspection guide from the 220 file.*',
+  img: [P('breast-inspection', 'Labelled diagram of breast inspection', EOY, 'Breast inspection findings, labelled: lumps, **dimpling**, **peau d’orange**, **retracted nipple**, **ulcerated nipple with discharge**, rash.')],
+  describe: ['**Describe a breast ulcer:** site (quadrant, nipple), size, shape, **edge** (**everted, rolled = malignant**; sloping = healing; punched out), **base** (necrotic, bleeding, granulation), discharge, smell, surrounding skin (**peau d’orange**, satellite nodules, redness), fixation, axillary nodes.', '**Nipple:** **Paget disease** = unilateral eczema-like change that **starts on the nipple** and spreads to the areola (eczema starts on the areola, usually both sides, itchy).'],
+  qs: [
+    { past: 1, q: 'What is the most important diagnosis for a breast ulcer?', a: '**Locally advanced (fungating) breast cancer** (T4b) until proven otherwise. Others: **Paget disease of the nipple** (underlying cancer), **breast abscess** that has burst, radiation ulcer, **pressure ulcer**, rarely TB.', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed. — The breast' },
+    { past: 1, q: 'What do you do next?', a: L('**Triple assessment:** examination, **imaging** (mammogram + ultrasound of breast and axilla), **core biopsy** (punch biopsy of the skin or nipple for Paget).', 'Staging (CT chest-abdomen-pelvis, bone scan) for locally advanced disease.', 'Multidisciplinary team: usually **systemic therapy first** (chemotherapy, endocrine or anti-HER2), then surgery and radiotherapy; wound care and odour control.'), ref: 'NICE NG101 Early and locally advanced breast cancer' },
+    { q: 'What skin and nipple signs suggest cancer?', a: '**Peau d’orange** (lymphatic blockage), **skin dimpling or tethering**, **nipple retraction** (new), **bloody discharge**, ulceration, **inflammatory change** (red, hot, swollen breast without fever: inflammatory breast cancer).', ref: 'Bailey & Love’s Short Practice of Surgery, 28th ed.' }
+  ],
+  link: 'br-ex-breast', keys: 'breast ulcer fungating cancer Paget disease nipple peau d orange dimpling inflammatory breast cancer triple assessment'
+});
+
+OSCE.pp({
+  id: 'sk-breast-biopsy', kind: 'sk', rot: 'breast', title: 'Triple assessment, FNAC and core biopsy, BI-RADS', sub: 'Imaging by age, biopsy methods, what BI-RADS means',
+  asked: ['221 skill lab', '220 (breast questions)', '219'], from: ['Breast exam, FNAC and CNB skill lab, MED221', 'MED221 · 220 End of Year OSCE stations (breast)', 'MED221 · 219 2nd semester OSCE stations (breast)'],
+  scenario: '**220:** a 56-year-old woman with a hard 2 × 2 cm upper-quadrant lump and a family history of breast cancer: differential, next step, mammogram with microcalcification, then BI-RADS 5: what does it mean? **219 and 221:** explain triple assessment; FNAC vs core biopsy.',
+  img: [],
+  steps: [{ t: 'FNAC', k: 'Gloves, clean, local anaesthetic; **21–25 G needle** on a syringe; fix the lump; needle parallel to the chest wall; negative pressure and several passes in different directions; release suction before withdrawing; smear on slides. Complications: bruising, haematoma, infection.' }, { t: 'Core needle biopsy', k: 'Clean, local anaesthetic, **small skin nick**; **14–16 G** spring-loaded needle; fix the mass; parallel to the chest wall; usually **image-guided** (ultrasound or stereotactic); several cores. Complications: haematoma, infection, pain, **pneumothorax** if too deep.' }],
+  qs: [
+    { past: 1, q: 'What is triple assessment?', a: '**1. Clinical:** history and examination. **2. Imaging:** **ultrasound** (under about 35–40, or dense breasts) and/or **mammogram** (older women). **3. Pathology:** **core needle biopsy** (or FNAC).', ref: 'NICE NG101; Breast exam, FNAC and CNB skill lab (MED221)' },
+    { past: 1, q: 'FNAC or core biopsy: what is the difference?', a: '**FNAC:** fine needle, **cells only** (cytology): quick and cheap, but **cannot tell in-situ from invasive cancer** and cannot give receptor status; useful for cysts and lymph nodes. **Core biopsy: tissue (histology)**: **invasive vs in situ, grade, ER/PR/HER2**: the **preferred** first test.', ref: 'Breast exam, FNAC and CNB skill lab (MED221)' },
+    { past: 1, q: 'Hard 2 × 2 cm lump at 56 with a family history: give 5 differentials.', a: '**Invasive ductal carcinoma**, **invasive lobular carcinoma**, **DCIS**, **fat necrosis** (after trauma), **phyllodes tumour**, fibroadenoma, fibrocystic change, cyst.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'What does BI-RADS 5 mean, and what next?', a: L('**BI-RADS 0:** incomplete, needs more imaging. **1:** negative. **2:** benign. **3:** probably benign (< 2% risk): short-interval follow-up. **4:** suspicious (2–95%): **biopsy**. **5: highly suggestive of malignancy (≥ 95%): biopsy.** **6:** known cancer.', 'Next step for BI-RADS 5: **image-guided core biopsy**.'), ref: 'ACR BI-RADS Atlas, 5th ed.' }
+  ],
+  added: [{ t: 'Suspicious microcalcification', body: 'In the 220 station the answer after a mammogram with microcalcification was **MRI**. In practice, suspicious microcalcification goes to **stereotactic (mammogram-guided) vacuum or core biopsy**; MRI is used for selected cases (lobular cancer, dense breasts, implants, unknown primary, high-risk screening).', ref: 'NICE NG101; ACR BI-RADS Atlas, 5th ed.' }],
+  link: 'br-ex-breast', keys: 'triple assessment FNAC core needle biopsy BI-RADS mammogram ultrasound microcalcification DCIS phyllodes'
+});
+
+OSCE.pp({
+  id: 'dx-burns', kind: 'dx', rot: 'plastic', title: 'Burns picture: a scald of the hand', sub: 'Depth, %TBSA, admit, fluids, escharotomy, dressing',
+  asked: ['220'], from: ['MED221 · 220 End of Year OSCE stations (plastic surgery burn station)'],
+  scenario: 'Brief history and examination: **hot water scald on the back of the left hand**, painful redness with **3 ruptured blisters**. Then: degree of burn, management, % TBSA, admit?, IV fluids?, circumferential?, escharotomy?, dressing type. *The batch picture was not in the files; this photo is a similar burn.*',
+  img: [Object.assign({}, OSCE.img223.blister, { alt: 'Photo of the forearm · Similar picture (not from the exam files)', spot: '**Superficial partial-thickness (second-degree) burn:** red, moist skin with blisters; painful; blanches.' })],
+  describe: ['Describe: **site, size (% TBSA), depth, circumferential or not**, blisters, colour, moisture, capillary refill, sensation.', '**Superficial (first degree):** red, dry, no blisters (sunburn). **Superficial partial thickness:** **blisters**, pink, moist, **very painful**, blanches. **Deep partial:** blotchy red-white, less pain, slow refill. **Full thickness:** white, brown or black, **leathery, painless**, no blanching.'],
+  qs: [
+    { past: 1, q: 'What degree of burn is it?', a: '**Superficial partial-thickness (superficial second-degree) burn**: blisters, red, moist and painful. Heals in about **2 weeks** without a scar if kept clean.', ref: '220 End of Year OSCE stations (MED221); ABA/ISBI burn depth classification' },
+    { past: 1, q: 'What is the extent (% TBSA)?', a: 'The 220 answer: **1%**. The patient’s **palm with fingers ≈ 1% TBSA**; the back of one hand is about 1%. Do not count simple redness.', ref: '220 End of Year OSCE stations (MED221)' },
+    { past: 1, q: 'How do you manage it?', a: L('**Cool with running tap water for 20 minutes** (within 3 hours), remove rings, analgesia, **tetanus** check.', 'Clean, deroof large or ruptured blisters, **dressing**; elevate; review in 48 hours.', 'The 220 answer: **MEBO (moist exposed burn ointment) + analgesia**; dressing: **vaseline (paraffin) gauze**.'), ref: '220 End of Year OSCE stations (MED221); British Burn Association first aid guidance' },
+    { past: 1, q: 'Should we admit this patient? When do we admit?', a: L('The 220 answer: **no** for this 1% burn; admit if **> 20% TBSA, inhalation injury**, etc.', 'Refer to or discuss with a **burns service** for: **> 10% partial thickness in adults (> 5% children)**, **any full-thickness burn**, **face, hands, feet, genitalia, perineum or major joints**, **circumferential** burns, **inhalation**, **electrical or chemical** burns, very young or old, other injuries, or **suspected non-accidental injury**.', 'So a burn on the **hand**, though small, deserves burns-team advice (function).'), ref: 'American Burn Association referral criteria; National Network for Burn Care (UK) referral guidance' },
+    { past: 1, q: 'Should we give IV fluids? When?', a: 'The 220 answer: **no**. IV fluids for burns **> 15% TBSA in adults** or **> 10% in children** (UK teaching; ATLS uses ≥ 20% partial or full thickness in adults). Parkland: **2–4 mL × kg × % TBSA** in 24 hours, half in the first 8 hours from the burn, guided by urine output.', ref: 'ATLS 10th ed.; National Network for Burn Care guidance' },
+    { past: 1, q: 'Is it circumferential? Should we do an escharotomy?', a: '**No and no.** Escharotomy is for **circumferential full-thickness** burns of a limb (compromised circulation) or the chest (restricted breathing).', ref: '220 End of Year OSCE stations (MED221)' }
+  ],
+  added: [{ t: 'About MEBO and dressings', body: 'MEBO is a traditional burn ointment widely used in the region; evidence that it beats standard dressings is limited. Standard practice uses **non-adherent dressings** (paraffin gauze, silicone) or silver dressings, changed every few days. Use the answer your examiners expect, but know the standard one.', ref: 'Cochrane review: Dressings for superficial and partial thickness burns (2013)' }],
+  link: 'pl-sk-burns', keys: 'burn scald hand superficial partial thickness blisters TBSA palm 1% MEBO vaseline gauze admit IV fluids escharotomy'
+});

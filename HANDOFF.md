@@ -481,16 +481,16 @@ Wait about a minute, then open the live site and check that the home page shows 
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
 | Q01 | DONE (21 Dec, Claude #1) | Engine: OSCE.pp, rotation buttons, list/item/practice/spot views, violet chip + legend, validate + tools/pptest.py. Seed item dx-arcus (picture added in Q02/Q04). |
 | Q02 | DONE (21 Dec, Claude #1) | 92 pictures in assets/pp from 11 batch files; manifest with what each shows in docs/pastpapers/images.md. ENT M6 (21 MB) is too big for the connector: not used. Items with no source picture are listed there. |
-| Q03 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q04 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q05 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q06 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q07 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q08 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q09 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q10 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q11 | IN PROGRESS (21 Dec, Claude #2; the helpers of Claude #1 saved nothing) | |
-| Q12 | TODO | |
+| Q03 | DONE (21 Dec, Claude #2) | `l1-pp-resp.js`: dx-cxr, dx-cxr-thoracic, dx-pft, sk-uws (6 batch pictures). |
+| Q04 | DONE (21 Dec, Claude #2) | `l2-pp-cardio-signs.js`: dx-arcus (picture added), dx-ie, dx-signs-hands, dx-mr-valve. |
+| Q05 | DONE (21 Dec, Claude #2) | `l3-pp-git.js`: dx-pancreas, dx-jaundice-labs, dx-axr, dx-rlq, sk-la, sk-suture (instrument cards), sk-ng. |
+| Q06 | DONE (21 Dec, Claude #2) | `l4-pp-anaes.js`: sk-airway (7 instrument cards), sk-lines, sk-oxygen, sk-preop. |
+| Q07 | DONE (21 Dec, Claude #2) | `l5-pp-renal.js`: dx-stone, dx-haematuria, dx-bladder-rupture, dx-torsion, dx-retention, dx-pd-tube, dx-renal-signs, sk-dipstick, sk-catheter, sk-testis-model. |
+| Q08 | DONE (21 Dec, Claude #2) | `l6-pp-msk-derm.js`: dx-hip-dislocation (no picture exists), dx-rickets, sk-ortho, sk-ortho-instr (13 cards), dx-derm (Commons “similar pictures”). |
+| Q09 | DONE (21 Dec, Claude #2) | `l7-pp-ent-oph.js`: dx-ent-ear, dx-ent-nose, dx-ent-fb, sk-ent-instr, dx-fundus, dx-leukocoria. Commons “similar pictures” for glue ear, septal haematoma, leukocoria. |
+| Q10 | DONE (21 Dec, Claude #2) | `l8-pp-neuro-endo-vasc.js`: dx-csf, sk-lp, dx-tft, dx-pth, sk-glucometer, dx-abi, dx-diabetic-foot. |
+| Q11 | DONE (21 Dec, Claude #2) | `l9-pp-breast-plastic.js`: dx-breast-pics, sk-breast-biopsy, dx-burns (covers the 220 burns questions; pl-sk-burns itself unchanged). |
+| Q12 | TODO: **review, then publish** (see §10.6) | |
 
 > If a Q-row says “IN PROGRESS (… helper)” and git log has no matching “Qxx:” commit, the helper was stopped (usage limit). Check whether its `src/data/l*-pp-*.js` file exists and is complete, finish it, test it, and commit it.
 
@@ -534,3 +534,11 @@ Wait about a minute, then open the live site and check that the home page shows 
 - Check every DIGEST item exists, has its picture (or a note saying why not), has its past questions answered with references, and has no duplicate content.
 - Run the full test suite, screenshots in dark mode, then commit and push to `main`.
 - Tell the user the totals.
+
+### 10.6 Status after Q11 (21 Dec, Claude #2): ready for review and publish
+- **All 50 DIGEST items are written** (Q03–Q11), 227 questions (185 asked in past papers), each with a reference. `index.html` was **not** committed: the live site still shows the Reema 223 update.
+- Tests on 21 Dec: `validate` (85 stations, 136 mocks, past-paper items 50, issues 0), `archeck` 136/136, `pptest` FAILS 0 (all 50 items opened and practised, dark and light), `e2e` 31 PASS, `artest` 15, `smoke` page errors []. Dark-mode screenshots checked.
+- **Pictures:** 82 of the 92 batch pictures are used; the 10 unused are spare anaesthesia and ortho shots. Wikimedia Commons “Similar picture (not from the exam files)” is used only where no batch picture exists: psoriasis and eczema, burns (reused from Reema 223), glue ear, septal haematoma, leukocoria. No picture at all: hip dislocation, haematuria, PD tube, CSF and other lab items.
+- **Corrections to batch answers** are shown in “Added information” boxes or in the answer itself: dantrolene dose and pill-stopping time (sk-preop), lidocaine “blocks pain not sensation” (sk-la), whoosh test (sk-ng), neutrophilia not monocytes (dx-rlq), MV repair before replacement (dx-mr-valve), MRI after microcalcification (sk-breast-biopsy), MEBO (dx-burns), Milwaukee/Boston level T4 vs T7 (sk-ortho-instr), breast-milk fasting example (sk-preop).
+- **Check before publishing (for the reviewer):** (1) some batch pictures carry other sites’ watermarks (`cxr-tb` LearningRadiology, `sign-ra-hand` Shutterstock, `anaes-04` Geeky Medics, `suture-02/03` publishers): decide with the user whether to keep them on a public site; (2) instrument names for `ortho-10` (IM nails) and `ortho-12` (DHS/DCS plates) were read from the photos; (3) `cystogram-b` is not labelled as intra- or extraperitoneal (the batch file does not say).
+- **Q12 (publish):** `git pull`, `python3 tools/build.py`, run §4 tests + `pptest.py`, look at a few items in dark mode, then `git add index.html` and commit/push to `main`.
