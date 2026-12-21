@@ -481,16 +481,18 @@ Wait about a minute, then open the live site and check that the home page shows 
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
 | Q01 | DONE (21 Dec, Claude #1) | Engine: OSCE.pp, rotation buttons, list/item/practice/spot views, violet chip + legend, validate + tools/pptest.py. Seed item dx-arcus (picture added in Q02/Q04). |
 | Q02 | DONE (21 Dec, Claude #1) | 92 pictures in assets/pp from 11 batch files; manifest with what each shows in docs/pastpapers/images.md. ENT M6 (21 MB) is too big for the connector: not used. Items with no source picture are listed there. |
-| Q03 | TODO | |
-| Q04 | TODO | |
-| Q05 | TODO | |
-| Q06 | TODO | |
-| Q07 | TODO | |
-| Q08 | TODO | |
-| Q09 | TODO | |
-| Q10 | TODO | |
-| Q11 | TODO | |
+| Q03 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q04 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q05 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q06 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q07 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q08 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q09 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q10 | IN PROGRESS (21 Dec, Claude #1, helper) | |
+| Q11 | IN PROGRESS (21 Dec, Claude #1, helper) | |
 | Q12 | TODO | |
+
+> If a Q-row says “IN PROGRESS (… helper)” and git log has no matching “Qxx:” commit, the helper was stopped (usage limit). Check whether its `src/data/l*-pp-*.js` file exists and is complete, finish it, test it, and commit it.
 
 ### 10.5 Prompts
 **Q01: Engine.**
