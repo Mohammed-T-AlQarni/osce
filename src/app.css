@@ -11,7 +11,7 @@ LAYOUT: one column ≤940px, sticky app bar + station bar, big touch targets, tw
 --pink:light-dark(#fde3ee,#3a2230);--pink2:light-dark(#f8c9dc,#5a2b42);--rose:light-dark(#b8326d,#ff8fbd);
 --blue:light-dark(#e2effd,#1f2f45);--blue2:light-dark(#bcd8f7,#2c4a70);--navy:light-dark(#215a9c,#9ccbff);
 --ok:light-dark(#1f7a4d,#7ee0ab);--okbg:light-dark(#e3f5ea,#183a29);--warn:light-dark(#9a5b00,#ffcf7a);--warnbg:light-dark(#fff3dc,#3d2f12);
---cyan:light-dark(#0b7f93,#5fd8ec);--cyanbg:light-dark(#dff7fb,#0f3940);--bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
+--cyan:light-dark(#0b7f93,#5fd8ec);--vio:light-dark(#6a4bd1,#b7a5ff);--viobg:light-dark(#efeafd,#2a2448);--cyanbg:light-dark(#dff7fb,#0f3940);--bad:light-dark(#b42318,#ff9b91);--badbg:light-dark(#fde8e6,#45201d);
 --grad:linear-gradient(115deg,var(--pink) 0%,var(--blue) 100%);
 --grad2:linear-gradient(115deg,var(--pink2) 0%,var(--blue2) 100%);
 --r:16px;--sh:0 1px 2px rgb(20 30 60/.06),0 6px 20px rgb(20 30 60/.06)}
@@ -196,3 +196,17 @@ ol.rapid li.n223{border-left:4px solid var(--cyan);padding-left:8px}
 main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--cyan);padding-right:10px}
 .fig{margin:10px 0}.fig img{max-width:100%;max-height:420px;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
 .fig figcaption{margin-top:4px}
+
+/* Past papers marker (violet) */
+.chip.vio{background:var(--viobg);color:var(--vio);border-color:transparent;font-weight:800}
+.big.vioc{border-color:var(--vio)}.big .chip.vio{margin-top:6px;align-self:flex-start}
+.addvio{border:2px dashed var(--vio);background:var(--viobg);border-radius:12px;padding:10px 12px;margin:12px 0}
+.addvio .addlab{font-weight:800;color:var(--vio);font-size:13px;margin-bottom:4px}
+.ppq{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+.ppq .t{font-weight:700}.ppq .ans{margin-top:6px;flex-basis:100%}
+.instr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.icard .fig img{max-height:220px}
+.linkbtn{background:none;border:0;color:var(--vio);font-weight:800;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.btn.warnb{background:var(--badbg);color:var(--bad)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.card.door{font-size:17px}

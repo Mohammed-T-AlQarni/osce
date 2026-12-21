@@ -17,3 +17,15 @@ if(process.argv[2]==='pending') console.log(pend.map(x=>x.st).join(' '));
 // mandatory investigation + management questions on every mock
 { let miss=[]; for(const id of D.mockOrder){ const m=D.mocks[id]; const k=(m.qs||[]).map(x=>x.kind); if(!k.includes('ix')||!k.includes('mx')) miss.push(id); (m.qs||[]).forEach(x=>{ if(!x.ref) miss.push(id+' no ref '+x.kind); if(!x.q||!x.a) miss.push(id+' empty '+x.kind); }); }
   const extra=Object.keys(D._qs||{}).filter(id=>!D.mocks[id]); console.log('mandatory Qs: missing', miss.length, miss.slice(0,10).join(', '), '| unknown ids', extra.join(',')||'none'); }
+// Past papers (dx/sk) items — HANDOFF §10
+{ const fsx=require('fs'), root=require('path').join(__dirname,'..'); let n=0, iss=[];
+  for(const id of D.ppOrder||[]){ const x=D.ppd[id]; n++;
+    if(!rots.has(x.rot)) iss.push(id+' bad rot '+x.rot);
+    if(!['dx','sk'].includes(x.kind)) iss.push(id+' bad kind');
+    if(!(x.asked||[]).length && !(x.from||[]).length) iss.push(id+' no source (asked/from)');
+    (x.qs||[]).forEach((q,i)=>{ if(!q.q||!q.a) iss.push(id+' q'+i+' missing q/a'); });
+    const imgs=(x.img||[]).map(i=>i.src).concat((x.instr||[]).filter(i=>i.img).map(i=>i.img));
+    imgs.forEach(src=>{ if(!/^https?:/.test(src) && !fsx.existsSync(require('path').join(root,src))) iss.push(id+' missing image '+src); });
+    if(x.link && !D.st[x.link]) iss.push(id+' bad link '+x.link);
+  }
+  console.log('past-paper items', n, 'issues', iss.length, iss.slice(0,15).join(' | ')); }

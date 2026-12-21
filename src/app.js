@@ -62,7 +62,7 @@ function migrate(d) {
   return d;
 }
 function normProfile(p) {
-  p.lessons = p.lessons || {}; p.reh = p.reh || {}; p.attempts = p.attempts || []; p.missed = p.missed || {}; p.last = p.last || null; p.created = p.created || now();
+  p.lessons = p.lessons || {}; p.reh = p.reh || {}; p.attempts = p.attempts || []; p.missed = p.missed || {}; p.last = p.last || null; p.pp = p.pp || {}; p.created = p.created || now();
   return p;
 }
 const P = () => Store.data.profiles[Store.data.current];
@@ -74,7 +74,7 @@ const ST = id => D.st[id];
 const ROT = id => D.rots.find(r => r.id === id);
 const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
 const NC = (o) => o && o.n223 ? ' n223' : '';
-const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}Image: ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''} · Wikimedia Commons</figcaption></figure>`).join('');
+const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}${/wikimedia/.test(f.src) ? 'Image: ' : ''}${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''}${/wikimedia/.test(f.src) ? ' · Wikimedia Commons' : ''}</figcaption></figure>`).join('');
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
@@ -189,8 +189,8 @@ function vHome() {
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
-  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p>
-  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
+  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p><p class="small" style="margin-top:-6px"><span class="chip vio">NEW · Past papers</span> Violet = data interpretation and skill labs from past papers, batches 214–223 (Dec 2026)${D.ppOrder.length ? ` · <button class="linkbtn" data-act="spot">Picture spot test</button>` : ''}</p>
+  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length || ppOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
   <h3>Find a station</h3><input type="search" id="q" placeholder="Search e.g. knee, syncope, hematuria" data-input="search" autocomplete="off"><div id="qres" class="list" style="margin-top:8px"></div>
   <div class="row" style="margin-top:22px"><button class="btn" data-act="curr">Curriculum & sources</button><button class="btn" data-act="progress">My progress</button><button class="btn" data-act="backup">Backup & profiles</button></div>
   <p class="small muted" style="margin-top:14px">${storageLine()}</p><p class="small muted">Version ${esc(BUILD ? BUILD.replace('T', ' ').slice(0, 16) + ' UTC' : 'local')}</p></main>`;
@@ -202,8 +202,10 @@ function vRot() {
   return bar(rt.name, 'Rotation') + `<main class="fade"><h2>${esc(rt.name)} ${NEWC(rt)}</h2><p class="muted">${esc(rt.blurb || '')}</p>
   <div class="grid2">
    <button class="big g choice" data-act="openlist" data-k="hx" ${hx.length ? '' : 'disabled'}><b>History Taking</b><span>${hx.length ? hx.length + ' complaint-specific lessons' : 'No history stations in your sources for this rotation'}</span></button>
-   <button class="big g choice" data-act="openlist" data-k="ex"><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
-  </div>
+   <button class="big g choice" data-act="openlist" data-k="ex" ${ex.length ? '' : 'disabled'}><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
+   ${ppOf(rt.id, 'dx').length ? `<button class="big g choice vioc" data-act="pplist" data-k="dx"><b>Data interpretation</b><span>${ppOf(rt.id, 'dx').length} from past papers · pictures, X-rays, labs</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
+   ${ppOf(rt.id, 'sk').length ? `<button class="big g choice vioc" data-act="pplist" data-k="sk"><b>Skill lab</b><span>${ppOf(rt.id, 'sk').length} from past papers · procedures, instruments</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
+  </div>${ppOf(rt.id).some(x => (x.img || []).length || (x.instr || []).some(i => i.img)) ? `<p><button class="btn" data-act="spot" data-rot="${rt.id}">Picture spot test for this rotation</button></p>` : ''}
   <h3>Mock cases in this rotation</h3><div class="list">${mocksOfRot(rt.id).map(m => mockItem(m, p)).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
 function mockItem(m, p) {
@@ -691,9 +693,81 @@ function mergeProfile(a, b) {
 
 /* ---------------- render ---------------- */
 const app = $('#app');
+
+/* ---------- Past papers: data interpretation (dx) + skill lab (sk). HANDOFF §10 ---------- */
+const PPI = id => D.ppd[id];
+const ppOf = (rot, kind) => D.ppOrder.map(PPI).filter(x => x.rot === rot && (!kind || x.kind === kind));
+const PPKIND = k => k === 'dx' ? 'Data interpretation' : 'Skill lab';
+const VIOC = '<span class="chip vio">NEW · Past papers</span>';
+const askedChips = x => (x.asked || []).map(a => `<span class="chip">${esc(a)}</span>`).join('');
+let ppTimer = null;
+function ppItem(x) {
+  const r = (P().pp || {})[x.id];
+  return `<button class="item" data-act="openpp" data-id="${x.id}"><span class="grow"><span class="t">${esc(x.title)}</span><span class="d" style="display:block">${esc(PPKIND(x.kind))}${x.asked && x.asked.length ? ' · asked in ' + esc(x.asked.join(', ')) : ''}${r ? ` · last practice ${r.ok}/${r.n} on ${fdate(r.ts)}` : ''}</span></span>${VIOC}</button>`;
+}
+function vPPList() {
+  const rt = ROT(S.rot), list = ppOf(rt.id, S.kind);
+  return bar(PPKIND(S.kind), rt.name) + `<main class="fade"><h2>${esc(PPKIND(S.kind))} ${VIOC}</h2>
+  <p class="muted">${S.kind === 'dx' ? 'Pictures, X-rays and results shown in past OSCEs, with the questions asked.' : 'Procedures and instruments from past OSCEs and the skill labs.'} Every item says which batches it came from.</p>
+  <div class="list">${list.map(ppItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
+}
+function ppQs(x, prac) {
+  const qs = x.qs || [], past = qs.filter(q => q.past), more = qs.filter(q => !q.past);
+  const one = (q, i) => prac
+    ? `<div class="ppq"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>
+      <div class="row" style="margin-top:6px"><button class="btn sm${S.ppPrac.marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${S.ppPrac.marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div></div>`
+    : `<div class="topic"><button data-act="tp" aria-expanded="false">${fmt(q.q)}<span class="muted small">tap for answer</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>`;
+  const idx = q => qs.indexOf(q);
+  return (past.length ? `<h3>Questions asked in past papers</h3>${past.map(q => one(q, idx(q))).join('')}` : '')
+    + (more.length && !prac ? `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${more.map(q => one(q, idx(q))).join('')}` : '');
+}
+function vPP() {
+  const x = PPI(S.pp); if (!x) return bar('Not found') + '<main><p>This item is not in the app.</p></main>';
+  const prac = S.ppPrac, r = (P().pp || {})[x.id], lst = a => `<ul>${a.map(l => `<li>${fmt(l)}</li>`).join('')}</ul>`;
+  if (prac) setTimeout(() => { clearInterval(ppTimer); const upd = () => { const el = $('#pptimer'); if (!el || !S.ppPrac) return clearInterval(ppTimer); const left = 360 - (now() - S.ppPrac.t0) / 1000; el.textContent = left >= 0 ? ftime(left) : '+' + ftime(-left); el.className = 'timer' + (left < 0 ? ' over' : left < 60 ? ' low' : ''); }; upd(); ppTimer = setInterval(upd, 500); }, 0);
+  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map(it => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}</div></div></div>`).join('')}</div>` : '';
+  const body = prac
+    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Look at the picture, answer each question aloud, then show the answer and mark yourself.</p></div>
+      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${figHtml(x.img)}${instr}${ppQs(x, true)}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppdone">Finish and save</button><button class="btn" data-act="ppstudy">Back to study view</button></div>`
+    : `${x.scenario ? `<div class="card door"><div class="small muted" style="font-weight:800">Scenario as given</div>${fmt(x.scenario)}</div>` : ''}
+      ${figHtml(x.img)}
+      ${(x.describe || []).length ? `<h3>How to ${x.kind === 'dx' ? 'describe and interpret it' : 'do it'}</h3>${lst(x.describe)}` : ''}
+      ${ppQs(x, false)}
+      ${(x.steps || []).length ? `<h3>Steps</h3><ol class="rapid">${x.steps.map(st => `<li><b>${fmt(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`).join('')}</ol>` : ''}
+      ${instr}
+      ${(x.added || []).map(a => `<div class="addvio"><div class="addlab">Added information${a.t ? ' · ' + esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}</div>`).join('')}
+      ${(x.traps || []).length ? `<h3>Traps</h3>${lst(x.traps)}` : ''}
+      ${x.link && ST(x.link) ? `<p><button class="btn" data-act="openst" data-id="${x.link}">Open the related station: ${esc(ST(x.link).title)}</button></p>` : ''}
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button></div>`;
+  return bar(x.title, `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(x.title)} ${VIOC}</h2>
+  ${x.sub ? `<p class="muted">${fmt(x.sub)}</p>` : ''}
+  <div class="small" style="margin:-4px 0 6px">${x.asked && x.asked.length ? `<b>Asked in:</b> ${askedChips(x)}` : ''}</div>
+  ${(x.from || []).length ? `<div class="small muted"><b>From:</b> ${x.from.map(esc).join(' · ')}</div>` : ''}
+  ${r ? `<div class="small muted">Last practice: ${r.ok}/${r.n} on ${fdate(r.ts)}</div>` : ''}
+  ${body}</main>`;
+}
+function spotDeck(rot) {
+  const deck = [];
+  for (const x of D.ppOrder.map(PPI)) {
+    if (rot && x.rot !== rot) continue;
+    (x.img || []).forEach(im => deck.push({ img: im, title: x.title, ans: im.spot || (x.qs && x.qs[0] ? x.qs[0].a : ''), id: x.id }));
+    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ img: { src: i.img, alt: '', credit: i.credit || '' }, title: x.title, ans: '**' + i.name + '**' + (i.uses ? ' — ' + i.uses : ''), id: x.id }));
+  }
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  return deck;
+}
+function vSpot() {
+  const k = S.spot, c = k.deck[k.i];
+  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · say what it is, then reveal</div>
+  <div class="card">${figHtml([{ src: c.img.src, alt: '', credit: c.img.credit || '' }])}</div>
+  ${k.show ? `<div class="card tint"><div style="font-weight:800">${esc(c.title)}</div><div>${fmt(c.ans || '')}</div><button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow">Reveal</button>`}
+  <div class="row" style="margin-top:10px"><button class="btn wide" data-act="spotnext">Next picture</button></div></main>`;
+}
+
 function render() {
   if (!P() && S.view !== 'backup') S.view = 'profiles';
-  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt }[S.view] || vHome;
+  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot }[S.view] || vHome;
   if (S.view !== 'mock') document.body.classList.remove('focus');
   app.innerHTML = (Store.ok ? '' : '<div class="banner">Progress cannot be saved in this view. Use Backup before closing.</div>') + v();
   if (S.view === 'mock' && S.mk && S.mk.t0) startTick();
@@ -712,6 +786,15 @@ const A = {
   pickprofile: d => { Store.data.current = d.id; save(); stack.length = 0; go('home', {}, false); },
   openrot: d => go('rot', { rot: d.id }),
   openlist: d => go('list', { rot: S.rot, kind: d.k }),
+  pplist: d => go('pplist', { rot: S.rot, kind: d.k }),
+  openpp: d => { S.ppPrac = null; go('pp', { pp: d.id, rot: PPI(d.id).rot, kind: PPI(d.id).kind }); },
+  ppprac: () => { S.ppPrac = { t0: now(), marks: {} }; render(); window.scrollTo(0, 0); },
+  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); },
+  ppmark: d => { S.ppPrac.marks[d.i] = d.v; render(); },
+  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length || (x.qs || []).length, ok = Object.values(m).filter(v => v === 'y').length; const p = P(); p.pp[x.id] = { ts: now(), ok, n }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); },
+  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, rot: d.rot || null } }); },
+  spotshow: () => { S.spot.show = true; render(); },
+  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; render(); window.scrollTo(0, 0); },
   openst: d => openStation(d.id, d.mode),
   continue: () => { const p = P(), l = p.last; if (l && l.st && ST(l.st)) openStation(l.st, l.mode === 'mock' ? 'mock' : l.mode, l.step); else A.rec(); },
   rec: () => { const r = recommend(P()); if (r.act === 'openst') openStation(r.st, r.mode); else if (r.act === 'startmock') startMock(r.mock); else if (r.act === 'rehmissed') A.rehatt({ id: r.att }); else go('review'); },
@@ -785,6 +868,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target, k = t.dataset.input;
+  if (k === 'search') { const q0 = t.value.trim().toLowerCase(); const pr = q0.length < 2 ? [] : D.ppOrder.map(PPI).filter(x => (x.title + ' ' + (x.sub || '') + ' ' + ROT(x.rot).name + ' ' + (x.keys || '')).toLowerCase().includes(q0)).slice(0, 6); setTimeout(() => { const el = $('#qres'); if (el && pr.length) el.insertAdjacentHTML('beforeend', pr.map(ppItem).join('')); }, 0); }
   if (k === 'search') { const q = t.value.trim().toLowerCase(); const r = q.length < 2 ? [] : D.order.map(ST).filter(s => (s.title + ' ' + (s.sub || '') + ' ' + ROT(s.rot).name + ' ' + (s.keys || '')).toLowerCase().includes(q)).slice(0, 12); $('#qres').innerHTML = r.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(ROT(s.rot).name)} · ${kindName(s.kind)}</span></span></button>`).join(''); }
   if (k === 'tpfind') { const q = t.value.toLowerCase(); $$('#tplist .topic').forEach(el => el.classList.toggle('hide', !!q && !el.textContent.toLowerCase().includes(q))); }
 });

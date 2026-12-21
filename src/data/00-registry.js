@@ -8,6 +8,9 @@ window.OSCE = {
   station(o) { if (this.st[o.id]) console.warn('dup station', o.id); this.st[o.id] = o; this.order.push(o.id); },
   mock(o) { if (this.mocks[o.id]) console.warn('dup mock', o.id); this.mocks[o.id] = o; this.mockOrder.push(o.id); },
   source(arr) { this.inv.push(...arr); },
+  /* Past-papers update (Dec 2026): data interpretation (kind 'dx') and skill lab (kind 'sk') items. See HANDOFF §10.3. */
+  ppd: {}, ppOrder: [],
+  pp(o) { if (this.ppd[o.id]) console.warn('dup pp', o.id); o.pp = 1; this.ppd[o.id] = o; this.ppOrder.push(o.id); },
   /* Mandatory examiner questions: one on investigations (ix) and one on management (mx) per mock.
      {from: n} promotes the mock's existing viva question n instead of adding a new one. */
   _insp: [], _vids: [],

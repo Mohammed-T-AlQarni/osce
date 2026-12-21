@@ -471,12 +471,15 @@ Wait about a minute, then open the live site and check that the home page shows 
 - Rotation ids: cardio, vasc, resp (incl. thoracic), renal (incl. urology), msk (rheum + ortho), git (GI + general surgery), endo, hemonc, neuro, ent, ophth, id, psych, derm, anaes, plastic, breast.
 - Tests: `node tools/validate.js` must also check pp items (unique ids, rot exists, every img file exists, every q has an answer). E2E: open one dx and one sk item and the spot test with no page errors.
 - Same rules as §5 otherwise: never hard-code colours, references must be real, IDs are permanent.
+- **Live site stays stable until Q12:** during Q01–Q11 do **not** commit `index.html` (run `git checkout index.html` after testing). Q12 builds it and commits it, which publishes.
+- Tests for this update: `node tools/validate.js` (last line “past-paper items N issues 0”) and `python3 tools/pptest.py` (FAILS 0; it opens and practises every item in dark and light mode, plus the spot test).
+- Engine helpers (app.js): `PPI(id)`, `ppOf(rot,kind)`, views `vPPList`, `vPP` (study + practice), `vSpot`, `spotDeck`. An image's `spot` field overrides the answer shown in the spot test. Keep `alt` neutral (no diagnosis), because captions show in practice mode.
 
 ### 10.4 Progress (Q-prompts)
 | Prompt | Status | Notes |
 |---|---|---|
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
-| Q01 | IN PROGRESS (21 Dec, Claude #1) | |
+| Q01 | DONE (21 Dec, Claude #1) | Engine: OSCE.pp, rotation buttons, list/item/practice/spot views, violet chip + legend, validate + tools/pptest.py. Seed item dx-arcus (picture added in Q02/Q04). |
 | Q02 | TODO | |
 | Q03 | TODO | |
 | Q04 | TODO | |
