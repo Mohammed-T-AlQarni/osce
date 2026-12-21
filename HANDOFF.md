@@ -480,7 +480,7 @@ Wait about a minute, then open the live site and check that the home page shows 
 |---|---|---|
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
 | Q01 | DONE (21 Dec, Claude #1) | Engine: OSCE.pp, rotation buttons, list/item/practice/spot views, violet chip + legend, validate + tools/pptest.py. Seed item dx-arcus (picture added in Q02/Q04). |
-| Q02 | IN PROGRESS (21 Dec, Claude #1) | |
+| Q02 | DONE (21 Dec, Claude #1) | 92 pictures in assets/pp from 11 batch files; manifest with what each shows in docs/pastpapers/images.md. ENT M6 (21 MB) is too big for the connector: not used. Items with no source picture are listed there. |
 | Q03 | TODO | |
 | Q04 | TODO | |
 | Q05 | TODO | |
