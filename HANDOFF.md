@@ -480,7 +480,7 @@ Wait about a minute, then open the live site and check that the home page shows 
 |---|---|---|
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
 | Q01 | DONE (21 Dec, Claude #1) | Engine: OSCE.pp, rotation buttons, list/item/practice/spot views, violet chip + legend, validate + tools/pptest.py. Seed item dx-arcus (picture added in Q02/Q04). |
-| Q02 | TODO | |
+| Q02 | IN PROGRESS (21 Dec, Claude #1) | |
 | Q03 | TODO | |
 | Q04 | TODO | |
 | Q05 | TODO | |
