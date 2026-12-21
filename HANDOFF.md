@@ -476,7 +476,7 @@ Wait about a minute, then open the live site and check that the home page shows 
 | Prompt | Status | Notes |
 |---|---|---|
 | Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
-| Q01 | TODO | |
+| Q01 | IN PROGRESS (21 Dec, Claude #1) | |
 | Q02 | TODO | |
 | Q03 | TODO | |
 | Q04 | TODO | |
