@@ -32,7 +32,7 @@ with sync_playwright() as p:
         ok(True, f'{scheme}: opened, practised and saved {len(items)} items')
         pg.screenshot(path=_SH+f'pp-item-{scheme}.png', full_page=True)
         if pg.evaluate("OSCE.ppOrder.some(id=>(OSCE.ppd[id].img||[]).length||(OSCE.ppd[id].instr||[]).some(i=>i.img))"):
-            pg.evaluate("()=>__OSCE_TEST.go('home')"); pg.wait_for_timeout(100); pg.click('[data-act=spot]'); pg.wait_for_timeout(100); pg.click('[data-act=spotshow]'); pg.click('[data-act=spotnext]')
+            pg.evaluate("()=>__OSCE_TEST.go('rot',{rot:'resp'})"); pg.wait_for_timeout(100); pg.click('[data-act=spot]'); pg.wait_for_timeout(100); pg.click('[data-act=spotshow]'); pg.click('[data-act=spotnext]')
             ok(pg.locator('.fig').count()>0, f'{scheme}: spot test shows a picture'); pg.screenshot(path=_SH+f'pp-spot-{scheme}.png')
         ok(not errs, f'{scheme}: no page errors {errs[:3]}')
 print('FAILS', fails)

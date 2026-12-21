@@ -179,7 +179,7 @@ const storageLine = () => Store.ok ? 'Progress is saved in this browser on this 
 function vHome() {
   const p = P(), r = recommend(p), miss = openMissed(p);
   const last = p.last && p.last.st && ST(p.last.st);
-  return bar('IAU OSCE Study', '4th year · ' + p.name) + `<main class="fade">
+  return bar('OSCE V2', '4th year · ' + p.name) + `<main class="fade">${whatsNew()}
   ${Store.msg ? `<div class="callout amb">${esc(Store.msg)}</div>` : ''}
   <h2>Hi ${esc(p.name.split(' ')[0])} — what now?</h2>
   <div class="grid3">
@@ -189,8 +189,8 @@ function vHome() {
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
-  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p><p class="small" style="margin-top:-6px"><span class="chip vio">NEW · Past papers</span> Violet = data interpretation and skill labs from past papers, batches 214–223 (Dec 2026)${D.ppOrder.length ? ` · <button class="linkbtn" data-act="spot">Picture spot test</button>` : ''}</p>
-  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length || ppOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
+  <h3>Rotations</h3><p class="small" style="margin-top:-4px"><span class="chip cyan">NEW · Reema 223</span> Cyan = new from Reema’s 223 checklists (Dec 2026)</p><p class="small" style="margin-top:-6px"><span class="chip vio">NEW · Past papers</span> Violet = data interpretation and skill labs from past papers, batches 214–223 (Dec 2026)</p>
+  <div class="grid2">${D.rots.filter(rt => stationsOf(rt.id).length || ppOf(rt.id).length).map(rt => { const all = stationsOf(rt.id); const done = all.filter(s => lessonDone(p, s.id)).length; const perf = all.filter(s => attemptsFor(p, s.id).length).length; return `<button class="item" data-act="openrot" data-id="${rt.id}"><span class="grow"><span class="t">${esc(rt.name)}</span><span class="d" style="display:block">${stationsOf(rt.id, 'hx').length} history · ${stationsOf(rt.id, 'ex').length} examination · ${mocksOfRot(rt.id).length} cases</span><span class="badges">${rt.n223 ? NEWC(rt) : (all.some(s => s.n223) ? `<span class="chip cyan">${all.filter(s => s.n223).length} new · 223</span>` : '')}${ppOf(rt.id).length ? `<span class="chip vio">${ppOf(rt.id).length} new · past papers</span>` : ''}<span class="chip">${done}/${all.length} lessons</span><span class="chip">${perf} performed</span></span></span>${I.chev}</button>`; }).join('')}</div>
   <h3>Find a station</h3><input type="search" id="q" placeholder="Search e.g. knee, syncope, hematuria" data-input="search" autocomplete="off"><div id="qres" class="list" style="margin-top:8px"></div>
   <div class="row" style="margin-top:22px"><button class="btn" data-act="curr">Curriculum & sources</button><button class="btn" data-act="progress">My progress</button><button class="btn" data-act="backup">Backup & profiles</button></div>
   <p class="small muted" style="margin-top:14px">${storageLine()}</p><p class="small muted">Version ${esc(BUILD ? BUILD.replace('T', ' ').slice(0, 16) + ' UTC' : 'local')}</p></main>`;
@@ -205,7 +205,7 @@ function vRot() {
    <button class="big g choice" data-act="openlist" data-k="ex" ${ex.length ? '' : 'disabled'}><b>Examination</b><span>${ex.length} examinations & related skills</span></button>
    ${ppOf(rt.id, 'dx').length ? `<button class="big g choice vioc" data-act="pplist" data-k="dx"><b>Data interpretation</b><span>${ppOf(rt.id, 'dx').length} from past papers · pictures, X-rays, labs</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
    ${ppOf(rt.id, 'sk').length ? `<button class="big g choice vioc" data-act="pplist" data-k="sk"><b>Skill lab</b><span>${ppOf(rt.id, 'sk').length} from past papers · procedures, instruments</span><span class="chip vio">NEW · Past papers</span></button>` : ''}
-  </div>${ppOf(rt.id).some(x => (x.img || []).length || (x.instr || []).some(i => i.img)) ? `<p><button class="btn" data-act="spot" data-rot="${rt.id}">Picture spot test for this rotation</button></p>` : ''}
+  </div>${ppOf(rt.id).some(x => (x.img || []).length || (x.instr || []).some(i => i.img)) ? `<p><button class="btn viob wide" data-act="spot" data-rot="${rt.id}"><b>Picture spot test for this rotation</b><span class="small">Each picture with all its exam questions</span></button></p>` : ''}
   <h3>Mock cases in this rotation</h3><div class="list">${mocksOfRot(rt.id).map(m => mockItem(m, p)).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
 function mockItem(m, p) {
@@ -699,11 +699,11 @@ const PPI = id => D.ppd[id];
 const ppOf = (rot, kind) => D.ppOrder.map(PPI).filter(x => x.rot === rot && (!kind || x.kind === kind));
 const PPKIND = k => k === 'dx' ? 'Data interpretation' : 'Skill lab';
 const VIOC = '<span class="chip vio">NEW · Past papers</span>';
-const askedChips = x => (x.asked || []).map(a => `<span class="chip">${esc(a)}</span>`).join('');
+const askedChips = x => (x.asked || []).map(a => `<span class="chip yr">${esc(a)}</span>`).join(' ');
 let ppTimer = null;
 function ppItem(x) {
   const r = (P().pp || {})[x.id];
-  return `<button class="item" data-act="openpp" data-id="${x.id}"><span class="grow"><span class="t">${esc(x.title)}</span><span class="d" style="display:block">${esc(PPKIND(x.kind))}${x.asked && x.asked.length ? ' · asked in ' + esc(x.asked.join(', ')) : ''}${r ? ` · last practice ${r.ok}/${r.n} on ${fdate(r.ts)}` : ''}</span></span>${VIOC}</button>`;
+  return `<button class="item" data-act="openpp" data-id="${x.id}"><span class="grow"><span class="t">${esc(x.title)}</span><span class="d" style="display:block">${esc(PPKIND(x.kind))}${r ? ` · last practice ${r.ok}/${r.n} on ${fdate(r.ts)}` : ''}</span>${x.asked && x.asked.length ? `<span class="badges">${askedChips(x)}</span>` : ''}</span>${VIOC}</button>`;
 }
 function vPPList() {
   const rt = ROT(S.rot), list = ppOf(rt.id, S.kind);
@@ -711,15 +711,35 @@ function vPPList() {
   <p class="muted">${S.kind === 'dx' ? 'Pictures, X-rays and results shown in past OSCEs, with the questions asked.' : 'Procedures and instruments from past OSCEs and the skill labs.'} Every item says which batches it came from.</p>
   <div class="list">${list.map(ppItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
-function ppQs(x, prac) {
-  const qs = x.qs || [], past = qs.filter(q => q.past), more = qs.filter(q => !q.past);
-  const one = (q, i) => prac
-    ? `<div class="ppq"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>
+/* Past-paper questions: each in its own violet box. Sections (x.groups) put each picture with its own questions. */
+function ppQBox(x, i, prac) {
+  const q = x.qs[i], ref = q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : '';
+  return prac
+    ? `<div class="ppq ppqb"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${ref}</div></div>
       <div class="row" style="margin-top:6px"><button class="btn sm${S.ppPrac.marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${S.ppPrac.marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div></div>`
-    : `<div class="topic"><button data-act="tp" aria-expanded="false">${fmt(q.q)}<span class="muted small">tap for answer</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div>`;
-  const idx = q => qs.indexOf(q);
-  return (past.length ? `<h3>Questions asked in past papers</h3>${past.map(q => one(q, idx(q))).join('')}` : '')
-    + (more.length && !prac ? `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${more.map(q => one(q, idx(q))).join('')}` : '');
+    : `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${ref}</div></div></div>`;
+}
+function ppQList(x, idx, prac) {
+  const qs = x.qs || [], ok = i => prac ? qs[i].past : true;
+  return idx.filter(i => qs[i] && qs[i].past && ok(i)).concat(idx.filter(i => qs[i] && !qs[i].past && ok(i))).map(i => ppQBox(x, i, prac)).join('');
+}
+function ppGroups(x) {
+  if (!(x.img || []).length) return [];
+  return x.groups || [{ n: x.img.length > 1 ? 'Pictures' : 'Picture', t: x.title, img: x.img.map((_, i) => i), q: (x.qs || []).map((_, i) => i) }];
+}
+function ppQs(x, prac) {
+  const qs = x.qs || [], gs = ppGroups(x), used = new Set(gs.flatMap(g => g.q));
+  let h = gs.map(g => `<div class="ppgrp"><div class="pplab">${esc(g.n)}${prac ? '' : ` <span class="ppans">· ${esc(g.t)}</span>`}</div>${figHtml(g.img.map(i => x.img[i]))}${g.q.length ? `<div class="small muted" style="font-weight:800;margin-top:6px">Questions on ${esc(g.n.toLowerCase())}</div>${ppQList(x, g.q, prac)}` : ''}</div>`).join('');
+  const rest = qs.map((_, i) => i).filter(i => !used.has(i)), past = rest.filter(i => qs[i].past), more = rest.filter(i => !qs[i].past);
+  if (past.length) h += `<h3>${gs.length ? 'Other questions asked in past papers' : 'Questions asked in past papers'}</h3>${ppQList(x, past, prac)}`;
+  if (more.length && !prac) h += `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${ppQList(x, more, prac)}`;
+  return h;
+}
+function whatsNew() {
+  const st = D.order.map(ST).filter(s => s.n223).length, mk = D.mockOrder.filter(id => D.mocks[id].n223).length, pp = D.ppOrder.length;
+  return `<div class="card whatsnew"><div style="font-weight:800;font-size:18px">What’s new in OSCE V2 (Dec 2026)</div><ul>
+  <li><span class="chip cyan">NEW · Reema 223</span> ${st} new lessons and ${mk} new mock cases from Reema’s 223 checklists, 4 new rotations (Dermatology, Anaesthesia, Plastic Surgery, Breast Surgery), in English and Arabic.</li>
+  ${pp ? `<li><span class="chip vio">NEW · Past papers</span> <b>Data interpretation</b> and <b>Skill lab</b> pages in each rotation: ${pp} items from batches 214–223 with the batch pictures and the questions asked, plus a <b>picture spot test</b> in each rotation.</li>` : ''}</ul></div>`;
 }
 function vPP() {
   const x = PPI(S.pp); if (!x) return bar('Not found') + '<main><p>This item is not in the app.</p></main>';
@@ -728,12 +748,11 @@ function vPP() {
   const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map(it => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}</div></div></div>`).join('')}</div>` : '';
   const body = prac
     ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Look at the picture, answer each question aloud, then show the answer and mark yourself.</p></div>
-      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${figHtml(x.img)}${instr}${ppQs(x, true)}
+      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${ppQs(x, true)}${instr}
       <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppdone">Finish and save</button><button class="btn" data-act="ppstudy">Back to study view</button></div>`
     : `${x.scenario ? `<div class="card door"><div class="small muted" style="font-weight:800">Scenario as given</div>${fmt(x.scenario)}</div>` : ''}
-      ${figHtml(x.img)}
       ${(x.describe || []).length ? `<h3>How to ${x.kind === 'dx' ? 'describe and interpret it' : 'do it'}</h3>${lst(x.describe)}` : ''}
-      ${ppQs(x, false)}
+      ${ppGroups(x).length ? '<h3>Pictures and their questions</h3>' : ''}${ppQs(x, false)}
       ${(x.steps || []).length ? `<h3>Steps</h3><ol class="rapid">${x.steps.map(st => `<li><b>${fmt(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`).join('')}</ol>` : ''}
       ${instr}
       ${(x.added || []).map(a => `<div class="addvio"><div class="addlab">Added information${a.t ? ' · ' + esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}</div>`).join('')}
@@ -751,17 +770,19 @@ function spotDeck(rot) {
   const deck = [];
   for (const x of D.ppOrder.map(PPI)) {
     if (rot && x.rot !== rot) continue;
-    (x.img || []).forEach(im => deck.push({ img: im, title: x.title, ans: im.spot || (x.qs && x.qs[0] ? x.qs[0].a : ''), id: x.id }));
-    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ img: { src: i.img, alt: '', credit: i.credit || '' }, title: x.title, ans: '**' + i.name + '**' + (i.uses ? ' — ' + i.uses : ''), id: x.id }));
+    ppGroups(x).forEach(g => deck.push({ imgs: g.img.map(i => x.img[i]), n: g.n, t: g.t, spot: g.img.map(i => x.img[i].spot).filter(Boolean), qs: g.q.map(i => x.qs[i]).filter(Boolean).sort((a, b) => (b.past ? 1 : 0) - (a.past ? 1 : 0)), title: x.title, id: x.id }));
+    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ imgs: [{ src: i.img, credit: i.credit || '' }], n: 'Instrument', t: i.name, spot: [], qs: [{ past: 1, q: 'Name it. What is it used for?' + (i.ci ? ' Contraindications?' : '') + (i.comp ? ' Complications?' : ''), a: '**' + i.name + '**' + (i.uses ? '\n**Uses:** ' + i.uses : '') + (i.ci ? '\n**Contraindications:** ' + i.ci : '') + (i.comp ? '\n**Complications:** ' + i.comp : '') + (i.note ? '\n' + i.note : '') }], title: x.title, id: x.id }));
   }
   for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   return deck;
 }
 function vSpot() {
   const k = S.spot, c = k.deck[k.i];
-  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · say what it is, then reveal</div>
-  <div class="card">${figHtml([{ src: c.img.src, alt: '', credit: c.img.credit || '' }])}</div>
-  ${k.show ? `<div class="card tint"><div style="font-weight:800">${esc(c.title)}</div><div>${fmt(c.ans || '')}</div><button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow">Reveal</button>`}
+  const qbox = q => `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div></div>`;
+  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · answer each question aloud, then tap to check</div>
+  <div class="ppgrp"><div class="pplab">${esc(c.n)}</div>${figHtml(c.imgs.map(im => ({ src: im.src, alt2: im.alt2, alt: '', credit: im.credit || '', license: im.license, link: im.link })))}</div>
+  ${c.qs.length ? `<h3>Questions</h3>${c.qs.map(qbox).join('')}` : `<p class="muted">Say what it is, then reveal.</p>`}
+  ${k.show ? `<div class="card tint"><div class="small muted" style="font-weight:800">${esc(c.title)}</div><div style="font-weight:800;font-size:19px">${esc(c.t)}</div>${c.spot.map(t => `<div style="margin-top:4px">${fmt(t)}</div>`).join('')}<button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow" style="margin-top:10px">Reveal what it is</button>`}
   <div class="row" style="margin-top:10px"><button class="btn wide" data-act="spotnext">Next picture</button></div></main>`;
 }
 

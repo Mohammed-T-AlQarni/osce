@@ -210,3 +210,19 @@ main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--c
 .btn.warnb{background:var(--badbg);color:var(--bad)}
 .btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
 .card.door{font-size:17px}
+/* Past papers v2: question boxes, picture sections, year chips, spot-test button, what's new */
+.chip.yr{background:light-dark(#9b1c1c,#8f1d1d);color:#fff;border-color:transparent;font-weight:800}
+.chip.sm{font-size:12px;padding:2px 8px}
+.ppqb{border:2px solid var(--vio);border-radius:12px;margin:10px 0;background:var(--paper);overflow:hidden}
+.ppqb.more{border-style:dashed}
+.ppqb .topic{border-bottom:0}
+.ppqb .topic>button{padding:12px 14px;align-items:center}
+.ppqb .ans{padding:10px 16px 14px;border-top:1px solid var(--viobg);line-height:1.55}
+.ppq.ppqb{padding:12px 14px}
+.ppgrp{border:1px solid var(--line);border-left:6px solid var(--vio);border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--soft)}
+.pplab{font-size:20px;font-weight:800;color:var(--vio);margin-bottom:8px}
+.pplab .ppans{color:var(--ink)}
+.btn.viob{background:var(--viobg);color:var(--vio);border:2px solid var(--vio);display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 16px;text-align:left}
+.whatsnew{border:2px solid var(--vio)}
+.whatsnew ul{margin:8px 0 0;padding-left:20px}.whatsnew li{margin:6px 0}
+

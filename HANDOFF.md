@@ -542,3 +542,12 @@ Wait about a minute, then open the live site and check that the home page shows 
 - **Corrections to batch answers** are shown in “Added information” boxes or in the answer itself: dantrolene dose and pill-stopping time (sk-preop), lidocaine “blocks pain not sensation” (sk-la), whoosh test (sk-ng), neutrophilia not monocytes (dx-rlq), MV repair before replacement (dx-mr-valve), MRI after microcalcification (sk-breast-biopsy), MEBO (dx-burns), Milwaukee/Boston level T4 vs T7 (sk-ortho-instr), breast-milk fasting example (sk-preop).
 - **Check before publishing (for the reviewer):** (1) some batch pictures carry other sites’ watermarks (`cxr-tb` LearningRadiology, `sign-ra-hand` Shutterstock, `anaes-04` Geeky Medics, `suture-02/03` publishers): decide with the user whether to keep them on a public site; (2) instrument names for `ortho-10` (IM nails) and `ortho-12` (DHS/DCS plates) were read from the photos; (3) `cystogram-b` is not labelled as intra- or extraperitoneal (the batch file does not say).
 - **Q12 (publish):** `git pull`, `python3 tools/build.py`, run §4 tests + `pptest.py`, look at a few items in dark mode, then `git add index.html` and commit/push to `main`.
+
+### 10.7 Layout changes after user feedback (21 Dec, Claude #2, published)
+- Site name **“OSCE V2”** (top bar, tab title) with a **What’s new** box on the home page (`whatsNew()` in app.js).
+- Each past-paper question sits in its own **violet box** (`.ppqb`; dashed = “Could also be asked”).
+- **Picture sections:** `src/data/lz-pp-groups.js` sets `x.groups = [{ n, t, img:[…], q:[…] }]` per item: each picture (or set) with its own questions. `n` (“X-ray 1”) shows everywhere; `t` (the answer, “Pulmonary TB”) shows only in study mode. Questions not in a section appear after the sections. Items without `groups` get one section with everything. Keep the indices in step when editing an item’s `img` or `qs`.
+- **“Asked in” years** are dark red chips (`.chip.yr`), also on the item lists.
+- **Spot test:** only per rotation now (home link removed), violet button; each card shows the section’s pictures with **all its questions**, then “Reveal what it is”. `pptest.py` opens it from the respiratory rotation.
+- Home rotation cards show a violet **“N new · past papers”** chip.
+
