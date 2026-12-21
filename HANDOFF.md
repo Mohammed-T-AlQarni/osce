@@ -1,9 +1,11 @@
-# HANDOFF — IAU 4th-year OSCE site: "Reema 223" big update
+# HANDOFF — IAU 4th-year OSCE site
+
+> **CURRENT WORK (21 Dec 2026): the “Past papers” update — data interpretation + skill lab. Go to §10.** The Reema 223 update (§1–§9) is finished and published. For “run next prompt”, use the §10 progress table (Q-prompts). The workflow below is the same.
 
 **For any Claude picking this up:** the user will say **“run next prompt”**. Do this:
 
 1. `git pull --rebase` in this repo (clone `Mohammed-T-AlQarni/osce` if needed).
-2. Open **§7 Progress**. If any row is `PARTIAL`, finish that first, unless its note says to do it later; otherwise take the **first row whose status is `TODO`**.
+2. Open the progress table of the current update (**§10.4** for the past-papers update; §7 was the Reema 223 update, now all DONE). If any row is `PARTIAL`, finish that first, unless its note says to do it later; otherwise take the **first row whose status is `TODO`**.
 3. Change it to `IN PROGRESS (<date>, <your session>)`, commit and push **before** working, so two sessions never take the same prompt.
 4. Do the prompt exactly as written in **§6**, following the rules in §3–§5.
 5. Test (§4), build, then commit and push. Mark the row `DONE`, with one line of notes on what changed, anything skipped, and the commit hash.
@@ -442,3 +444,88 @@ git add -A && git commit --no-edit 2>/dev/null; git push
 Wait about a minute, then open the live site and check that the home page shows Dermatology, Anaesthesia, Plastic Surgery and Breast Surgery. Delete nothing: ids are permanent.
 
 **4. After publishing:** remove “on branch” from §7, and tell the user the totals: 85 stations, 136 cases.
+
+
+---
+
+## 10. Past-papers update: data interpretation + skill lab (started 21 Dec 2026)
+
+### 10.1 What the user asked for
+- Each rotation gets two new kinds of page next to History and Examination: **Data interpretation** and **Skill lab**, built from what previous batches (214–223) were actually asked.
+- Each item says **which batches** it came from and **which file**. It shows the **picture used in the batch files** (extract it from their PDFs; do not use other pictures unless no file has one, and then say so). It gives the **questions asked, with model answers**, how to describe or interpret the image, and how to learn it.
+- **English only** (no Arabic for this update).
+- When we add knowledge that is not in the batch files but is needed for the exam, put it in a box labelled **“Added information”**, with a reference.
+- **No duplicates:** one consolidated station per topic. For example, one “Kidney / ureteric stone” station covers every past stone question.
+- **New colour** for this update, alongside the cyan “Reema 223” label: **violet** `--vio: light-dark(#6a4bd1,#b7a5ff); --viobg: light-dark(#efeafd,#2a2448)`. Chip text: **“NEW · Past papers”**. Add a home legend line and chips on the rotation, list and item pages, like the cyan label.
+
+### 10.2 Sources
+- `docs/pastpapers/SOURCES.md`: every Drive file ID and what is in it. Needs the Google Drive connector; otherwise ask the user to attach the file.
+- `docs/pastpapers/DIGEST.md`: **the plan for every item.** Each id, its rotation, the batches it was asked in, and the recorded questions and answers. Build from this, and open the source file for details and the picture.
+- Shaikah's “Block 1+2 4th & 6th yr” PDF: the user has it; ask for it if you need its pictures (TB CXR, UWS chambers, triangle of safety, IE signs, clubbing, arcus, RA hand, torsion and bladder-rupture pictures, rickets X-ray, PFT loop). Black text only.
+
+### 10.3 Data model and rules (built in Q01)
+- Registry: `OSCE.pp({ id, kind: 'dx'|'sk', rot, title, sub, pp: 1, asked: ['218','215–219'], from: ['MED221 · 218 1st semester OSCE stations', …], scenario, img: [{src:'assets/pp/<file>', alt, credit:'From <batch file>'}], describe: [lines], qs: [{q, a, ref, past: 1}], added: [{t, body, ref}], traps: [lines], instr: [{img, name, uses, ci, comp}], steps: [{t, k}], link: '<station id>' })`.
+  - `qs` with `past: 1` = asked in a past paper. Without it = “Could also be asked” (only if useful).
+  - `added` renders as a violet box labelled **Added information** with its reference.
+- Images: save as `assets/pp/<id>-<n>.jpg` (max 1200 px wide, JPEG quality 80), and list each in `docs/pastpapers/images.md` (file, source Drive file + page, used in). Crop out names, faces and identifying text. Never commit the source PDFs or full pages.
+- Rotation ids: cardio, vasc, resp (incl. thoracic), renal (incl. urology), msk (rheum + ortho), git (GI + general surgery), endo, hemonc, neuro, ent, ophth, id, psych, derm, anaes, plastic, breast.
+- Tests: `node tools/validate.js` must also check pp items (unique ids, rot exists, every img file exists, every q has an answer). E2E: open one dx and one sk item and the spot test with no page errors.
+- Same rules as §5 otherwise: never hard-code colours, references must be real, IDs are permanent.
+
+### 10.4 Progress (Q-prompts)
+| Prompt | Status | Notes |
+|---|---|---|
+| Q00 | DONE (21 Dec, Claude #1) | Plan, SOURCES.md, DIGEST.md, these prompts |
+| Q01 | TODO | |
+| Q02 | TODO | |
+| Q03 | TODO | |
+| Q04 | TODO | |
+| Q05 | TODO | |
+| Q06 | TODO | |
+| Q07 | TODO | |
+| Q08 | TODO | |
+| Q09 | TODO | |
+| Q10 | TODO | |
+| Q11 | TODO | |
+| Q12 | TODO | |
+
+### 10.5 Prompts
+**Q01: Engine.**
+- `OSCE.pp()` in 00-registry.js; `D.pp` and `D.ppOrder` filled in finalize.
+- On the rotation page, add buttons “Data interpretation” and “Skill lab” beside History and Examination. Show each only if the rotation has items, with a violet count chip.
+- Views:
+  - `pplist`: the rotation's items of one kind, each with its “Asked in …” chips.
+  - `pp` item page, in this order: title + violet chip; “Asked in” and “From” lines; scenario; pictures (figHtml); How to describe/interpret; Past questions (tap to reveal the answer + reference); Could also be asked; Added information boxes; Traps; Instrument cards (picture → tap to show name/uses/CI/complications); Steps; link to the related station if `link` is set.
+  - **Practice mode** on the item page: hide answers, 6-minute timer, answer aloud, then reveal and mark each question ✓/✗; store the result in progress.
+  - **Spot test** (home page button and per-rotation button): random pictures from pp items, flashcard style; tap to reveal the name and key answer.
+- Violet tokens + chip + home legend line (“Violet = new from past papers, batches 214–223 (Dec 2026)”).
+- Search includes pp items. validate.js and e2e updated. Seed one demo item (dx-arcus, picture to come in Q02) to test the engine.
+
+**Q02: Pictures.**
+- Download the past-exam PDFs in SOURCES.md §A, plus the study files that have pictures (Thoracic M5, Urology 222 checklist, Nephrology 222). Use Shaikah's file if the user attaches it.
+- Extract the pictures (`pdfimages -j`, or render the page with `pdftoppm -r 150` and crop) into a scratch folder **outside the repo**. Look at them, then pick the best picture for each DIGEST item, crop it and save it to `assets/pp/`.
+- Record each one in `docs/pastpapers/images.md`.
+- Items with no picture in any file: note “no source picture” in images.md. A Wikimedia Commons picture is allowed only for those, labelled “Similar picture (not from the exam files)”.
+
+**Q03: Respiratory + thoracic.** dx-cxr, dx-cxr-thoracic, dx-pft, sk-uws (+ clubbing goes in Q04's hands item). File `l1-pp-resp.js`.
+
+**Q04: Cardio + signs.** dx-ie, dx-arcus, dx-mr-valve, dx-signs-hands (clubbing, palmar erythema, RA hand: one station, three pictures). File `l2-pp-cardio-signs.js`.
+
+**Q05: GI + general surgery.** dx-pancreas, dx-jaundice-labs, dx-axr, dx-rlq, sk-la, sk-suture, sk-ng (sk-ng lives in rot git, labelled Block 3). File `l3-pp-git.js`.
+
+**Q06: Anaesthesia skill lab.** sk-airway (link an-sk-airway), sk-lines, sk-oxygen, sk-preop. File `l4-pp-anaes.js`.
+
+**Q07: Urology + nephrology.** dx-stone, dx-haematuria, dx-bladder-rupture, dx-torsion, dx-retention, dx-pd-tube, dx-renal-signs, sk-dipstick, sk-catheter, sk-testis-model. File `l5-pp-renal.js`.
+
+**Q08: MSK + dermatology.** dx-hip-dislocation, dx-rickets, sk-ortho, sk-ortho-instr (instrument cards), dx-derm. File `l6-pp-msk-derm.js`.
+
+**Q09: ENT + ophthalmology.** dx-ent-ear, dx-ent-nose, dx-ent-fb, sk-ent-instr, dx-fundus, dx-leukocoria. File `l7-pp-ent-oph.js`.
+
+**Q10: Neuro + endocrine + vascular.** dx-csf, sk-lp, dx-tft, dx-pth, sk-glucometer, dx-abi, dx-diabetic-foot. File `l8-pp-neuro-endo-vasc.js`.
+
+**Q11: Breast + plastic.** dx-breast-pics, sk-breast-biopsy, dx-burns (link pl-sk-burns; add any of the 220 burns questions it lacks as cyan/violet steps). File `l9-pp-breast-plastic.js`.
+
+**Q12: QA and publish.**
+- Check every DIGEST item exists, has its picture (or a note saying why not), has its past questions answered with references, and has no duplicate content.
+- Run the full test suite, screenshots in dark mode, then commit and push to `main`.
+- Tell the user the totals.
