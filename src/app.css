@@ -240,3 +240,7 @@ main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--c
 .hint>div{margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px;font-weight:400}
 .pplock{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin:8px 0;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
 .pplock .small{font-weight:500}.ppwhat{margin-top:12px}.addvio .chip.addc{margin-right:4px}
+.came>summary{list-style:none;width:fit-content}.came>summary::-webkit-details-marker{display:none}
+.camebtn{display:inline-flex;min-width:206px;justify-content:space-between;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:12px;border:1.5px solid var(--navy);background:var(--blue);color:var(--navy);font-weight:750;font-size:15px}
+.camebtn svg{transition:transform .15s}.came[open] .camebtn svg{transform:rotate(180deg)}.came[open] .c-show,.came:not([open]) .c-hide{display:none}
+.came>summary:active .camebtn{transform:scale(.97)}.came[open]>summary{margin-bottom:8px}
