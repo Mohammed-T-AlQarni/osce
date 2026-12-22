@@ -75,6 +75,10 @@ const ROT = id => D.rots.find(r => r.id === id);
 const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
 const NC = (o) => o && o.n223 ? ' n223' : '';
 const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}${/wikimedia/.test(f.src) ? 'Image: ' : ''}${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''}${/wikimedia/.test(f.src) ? ' · Wikimedia Commons' : ''}</figcaption></figure>`).join('');
+/* Year labels: in which batches this History / Examination station came up (src/data/m1-past-years.js) */
+const cameYears = id => (D.came[id] || []).map(e => e.y);
+const cameChip = id => cameYears(id).length ? `<span class="chip yr came1">Came up in ${cameYears(id).join(', ')}</span>` : '';
+const cameHtml = id => cameYears(id).length ? `<details class="came"><summary><span class="chip yr came1">Came up in ${cameYears(id).join(', ')}</span><span class="small muted">what was asked</span></summary><div>${D.came[id].map(e => `<div class="cl"><b>${esc(e.y)}</b><div>${esc(e.w)}<div class="small muted">${e.s.map(k => esc(D.cameSrc[k])).join(' · ')}</div></div></div>`).join('')}<p class="small muted">4th-year stations only, from the previous-year files we have.</p></div></details>` : '';
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
@@ -177,7 +181,7 @@ function vProfiles() {
 const storageLine = () => Store.ok ? 'Progress is saved in this browser on this device only (local storage for this page) — it does not sync between iPads, so use Backup to move a profile.' : 'This view cannot save to device storage, so progress will be lost when you close it. Use Backup → Copy before leaving.';
 
 function vHome() {
-  const p = P(), r = recommend(p), miss = openMissed(p);
+  const p = P(), r = recommend(p), miss = openMissed(p).concat(ppMiss(p));
   const last = p.last && p.last.st && ST(p.last.st);
   return bar('OSCE V2', '4th year · ' + p.name) + `<main class="fade">${whatsNew()}
   ${Store.msg ? `<div class="callout amb">${esc(Store.msg)}</div>` : ''}
@@ -185,7 +189,7 @@ function vHome() {
   <div class="grid3">
     <button class="big g" data-act="continue"><b>Continue studying</b><span>${last ? `Continue where I stopped: ${esc(last.title)} · ${esc({ learn: 'Learn', rehearse: 'Rehearse', mock: 'Mock' }[p.last.mode] || 'Learn')}` : esc(r.t)}</span></button>
     <button class="big" data-act="partner"><b>Practice with a partner</b><span>Blind mock station on one iPad: pass, play the patient, score, debrief.</span></button>
-    <button class="big" data-act="review"><b>Review missed items</b><span>${miss.length ? `${miss.length} item${miss.length > 1 ? 's' : ''} waiting from your mocks` : 'Nothing missed yet — do a mock first'}</span></button>
+    <button class="big" data-act="review"><b>Review missed items</b><span>${miss.length ? `${miss.length} item${miss.length > 1 ? 's' : ''} waiting from your mocks and past papers` : 'Nothing missed yet — do a mock first'}</span></button>
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
@@ -216,7 +220,7 @@ function vList() {
   const rt = ROT(S.rot), p = P(), list = stationsOf(rt.id, S.kind);
   return bar(kindName(S.kind), rt.name) + `<main class="fade"><h2>${esc(kindName(S.kind))}</h2>
   ${rt.focus && S.kind === 'hx' ? `<div class="callout blu">${fmt(rt.focus)}</div>` : ''}
-  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${NEWC(s)}${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
+  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${cameChip(s.id)}${NEWC(s)}${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
 }
 
 /* ----- station ----- */
@@ -237,7 +241,7 @@ function srcLine(s) {
   return `<p class="small muted">Source: ${s.src.map(esc).join(' · ')}${s.tag === 'supplement' ? ' · <b>Supplementary teaching</b> (not in your supplied sources)' : ''}</p>`;
 }
 function head(s) {
-  return `<h2>${esc(s.title)} ${NEWC(s)}</h2>${srcLine(s)}
+  return `<h2>${esc(s.title)} ${NEWC(s)}</h2>${cameHtml(s.id)}${srcLine(s)}
   <div class="card tint"><div class="small" style="font-weight:800">Typical door instruction</div><div class="door" style="font-size:18px">${fmt(s.door)}</div><div class="small muted" style="margin-top:6px">${s.time || 8} minutes · ${esc(s.kind === 'hx' ? 'history station' : 'examination station')}</div></div>
   <p>${fmt(s.intro)}</p>
   ${s.focus ? `<div class="callout blu"><b>How this station's focus differs</b>${fmt(s.focus)}</div>` : ''}
@@ -342,10 +346,10 @@ function learnEx(s, p) {
   ${tail(s)}`;
 }
 function rapid(s) {
-  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
+  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2>${cameHtml(s.id)}<ol class="rapid">${steps(s).map(st => `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
    ${s.ddx ? `<h3>Differentials</h3><ul>${s.ddx.map(r => `<li><b>${esc(r.dx)}</b>: ${fmt(r.for)}</li>`).join('')}</ul>` : ''}${s.short ? `<h3>If short on time</h3><ol>${s.short.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}`;
   let ph = '';
-  return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
+  return `<h2>${esc(s.title)} — rapid checklist</h2>${cameHtml(s.id)}<ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
   ${s.present && s.present.normal ? `<h3>Normal presentation</h3><p>${fmt(s.present.normal)}</p>` : ''}`;
 }
 
@@ -599,13 +603,15 @@ function vReview() {
   const p = P(), miss = openMissed(p);
   const by = {}; miss.forEach(x => (by[x.st] = by[x.st] || []).push(x));
   return bar('Review missed items', p.name) + `<main class="fade"><h2>Review missed items</h2><p class="muted">Items you missed or only partly did in mocks. An item clears itself when you score Done on it in a later mock, or you can clear it yourself.</p>
+  ${ppMissHtml(p)}
   ${Object.keys(by).length ? Object.entries(by).map(([st, xs]) => `<div class="card"><div class="row" style="justify-content:space-between"><h4 style="margin:0">${esc(ST(st).title)} <span class="small muted">· ${esc(ROT(ST(st).rot).name)}</span></h4><button class="btn pri" data-act="rehst" data-st="${st}">Rehearse these</button></div>
-   ${xs.map(x => { const c = D.mocks[x.mock].check.find(c => c.id === x.item) || {}; return `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${fmt(x.t)}</b> ${x.safety ? '<span class="safe">Safety</span>' : ''} <span class="chip">${x.partial ? 'partial' : 'missed'} ×${x.n}</span><div class="small muted">${esc(caseTitle(D.mocks[x.mock]))} · ${fdate(x.last)}</div><div class="small">${fmt(c.why || '')}</div><div class="row" style="margin-top:6px">${x.step && stepOf(ST(st), x.step) ? `<button class="btn" data-act="gostepst" data-st="${st}" data-id="${x.step}">Open lesson step</button>` : ''}<button class="btn ghost" data-act="clearmiss" data-k="${x.mock}::${x.item}">I've got this now</button></div></div>`; }).join('')}</div>`).join('') : '<div class="card"><p>No open missed items.</p><button class="btn pri" data-act="partner">Do a mock</button></div>'}</main>`;
+   ${xs.map(x => { const c = D.mocks[x.mock].check.find(c => c.id === x.item) || {}; return `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${fmt(x.t)}</b> ${x.safety ? '<span class="safe">Safety</span>' : ''} <span class="chip">${x.partial ? 'partial' : 'missed'} ×${x.n}</span><div class="small muted">${esc(caseTitle(D.mocks[x.mock]))} · ${fdate(x.last)}</div><div class="small">${fmt(c.why || '')}</div><div class="row" style="margin-top:6px">${x.step && stepOf(ST(st), x.step) ? `<button class="btn" data-act="gostepst" data-st="${st}" data-id="${x.step}">Open lesson step</button>` : ''}<button class="btn ghost" data-act="clearmiss" data-k="${x.mock}::${x.item}">I've got this now</button></div></div>`; }).join('')}</div>`).join('') : ppMiss(p).length ? '' : '<div class="card"><p>No open missed items.</p><button class="btn pri" data-act="partner">Do a mock</button></div>'}</main>`;
 }
 function vProgress() {
   const p = P();
   return bar('My progress', p.name) + `<main class="fade"><h2>${esc(p.name)} — progress</h2><p class="muted">“Lesson completed” and “performed in a mock” are tracked separately: opening a lesson never counts as a demonstrated skill.</p>
   <div class="scroll"><table><thead><tr><th>Rotation</th><th>Lessons completed</th><th>Rehearsed</th><th>Performed in mock</th><th>Mock attempts</th></tr></thead><tbody>${D.rots.map(r => { const all = stationsOf(r.id); return `<tr><td><b>${esc(r.name)}</b></td><td>${all.filter(s => lessonDone(p, s.id)).length}/${all.length}</td><td>${all.filter(s => p.reh[s.id]).length}</td><td>${all.filter(s => attemptsFor(p, s.id).length).length}/${all.length}</td><td>${p.attempts.filter(a => ST(a.st) && ST(a.st).rot === r.id).length}</td></tr>`; }).join('')}</tbody></table></div>
+  <h3>Past papers: data interpretation and skill lab</h3><div class="scroll"><table><thead><tr><th>Rotation</th><th>Practised</th><th>Last score</th><th>Still missed</th></tr></thead><tbody>${D.rots.filter(r => ppOf(r.id).length).map(r => { const xs = ppOf(r.id), d = xs.map(x => (p.pp || {})[x.id]).filter(Boolean), n = d.reduce((a, b) => a + b.n, 0); return `<tr><td><b>${esc(r.name)}</b></td><td>${d.length}/${xs.length}</td><td>${n ? `${d.reduce((a, b) => a + b.ok, 0)}/${n}` : '—'}</td><td>${ppMiss(p).filter(m => m.x.rot === r.id).length || '—'}</td></tr>`; }).join('')}</tbody></table></div>
   <h3>Recent mock attempts</h3><div class="list">${p.attempts.slice(-20).reverse().map(attemptItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
 function vCurr() {
@@ -688,6 +694,7 @@ function mergeProfile(a, b) {
   for (const [k, v] of Object.entries(b.lessons)) { const c = a.lessons[k]; if (!c) a.lessons[k] = v; else { c.seen = Object.assign({}, v.seen, c.seen); if (v.done && (!c.done || v.done < c.done)) c.done = v.done; } }
   for (const [k, v] of Object.entries(b.reh)) if (!a.reh[k] || a.reh[k].ts < v.ts) a.reh[k] = v;
   for (const [k, v] of Object.entries(b.missed)) if (!a.missed[k] || (a.missed[k].last || 0) < (v.last || 0)) a.missed[k] = v;
+  a.pp = a.pp || {}; for (const [k, v] of Object.entries(b.pp || {})) if (!a.pp[k] || (a.pp[k].ts || 0) < (v.ts || 0)) a.pp[k] = v;
   if (b.last && (!a.last || a.last.ts < b.last.ts)) a.last = b.last;
 }
 
@@ -709,56 +716,98 @@ function vPPList() {
   const rt = ROT(S.rot), list = ppOf(rt.id, S.kind);
   return bar(PPKIND(S.kind), rt.name) + `<main class="fade"><h2>${esc(PPKIND(S.kind))} ${VIOC}</h2>
   <p class="muted">${S.kind === 'dx' ? 'Pictures, X-rays and results shown in past OSCEs, with the questions asked.' : 'Procedures and instruments from past OSCEs and the skill labs.'} Every item says which batches it came from.</p>
+  <p><button class="btn viob wide" data-act="pprand"><b>Practice one at random</b><span class="small">You will not see its name or diagnosis first</span></button></p>
   <div class="list">${list.map(ppItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
+/* Labels: whose mistake a correction fixes, and what we added ourselves. HANDOFF §11 */
+const NK = { fix: ['Fixed: our mistake', 'Our mistake, not the batch file’s.'], src: ['Fixed: error in the batch file', 'The mistake is in the previous-year file'], gap: ['Answer added by us', 'The previous-year file gives no answer. This one is ours.'] };
+const ADDC = '<span class="chip addc">Added by us</span>';
+const noteHtml = n => `<details class="hint h-${n.k}"><summary>${NK[n.k][0]}</summary><div><div><b>Before:</b> ${esc(n.was)}</div><div><b>Now:</b> ${esc(n.now)}</div>${n.why ? `<div>${esc(n.why)}</div>` : ''}<div class="small muted">${esc(NK[n.k][1])}${n.from ? `: ${esc(n.from)}.` : ''}${n.ref ? ` Ref: ${esc(n.ref)}` : ''}</div></div></details>`;
+const notesAt = (x, at) => (x.notes || []).filter(n => n.at === at).map(noteHtml).join('');
+const ppFigs = (x, idx) => idx.map(i => figHtml([x.img[i]]) + (/Similar picture/.test(x.img[i].alt || '') ? `<div>${ADDC}</div>` : '') + notesAt(x, 'i' + i)).join('');
+/* Neutral views for practice and the spot test (src/data/m2-pp-practice.js): no titles, captions or printed answers */
+const blind = im => ({ src: im.p || im.src, alt2: im.p ? '' : im.alt2, alt: im.palt || (im.alt || '').replace(/ \((labelled|arrows?)[^)]*\)/, ''), credit: 'credit in the study view' });
+const prQ = (x, i) => (x.pr && x.pr.q && x.pr.q[i]) || x.qs[i].q;
+const prA = (x, i) => (x.pr && x.pr.a && x.pr.a[i] ? x.pr.a[i] + '\n' : '') + x.qs[i].a;
+const prT = x => (x.pr && x.pr.t) || x.title;
+const ppAns = (x, i, prac) => `${fmt(prac ? prA(x, i) : x.qs[i].a)}${x.qs[i].ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(x.qs[i].ref)}</div>` : ''}${notesAt(x, 'q' + i)}`;
+const MOREC = '<span class="chip addc">Added by us · could also be asked</span> ';
 /* Past-paper questions: each in its own violet box. Sections (x.groups) put each picture with its own questions. */
-function ppQBox(x, i, prac) {
-  const q = x.qs[i], ref = q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : '';
-  return prac
-    ? `<div class="ppq ppqb"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${ref}</div></div>
-      <div class="row" style="margin-top:6px"><button class="btn sm${S.ppPrac.marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${S.ppPrac.marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div></div>`
-    : `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${ref}</div></div></div>`;
-}
-function ppQList(x, idx, prac) {
-  const qs = x.qs || [], ok = i => prac ? qs[i].past : true;
-  return idx.filter(i => qs[i] && qs[i].past && ok(i)).concat(idx.filter(i => qs[i] && !qs[i].past && ok(i))).map(i => ppQBox(x, i, prac)).join('');
+const ppQBox = (x, i) => `<div class="ppqb${x.qs[i].past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${x.qs[i].past ? '' : MOREC}${fmt(x.qs[i].q)}</span><span class="muted small">tap</span></button><div class="ans hide">${ppAns(x, i)}</div></div></div>`;
+const ppOrd = (x, idx) => idx.filter(i => x.qs[i] && x.qs[i].past).concat(idx.filter(i => x.qs[i] && !x.qs[i].past));
+const ppQList = (x, idx) => ppOrd(x, idx).map(i => ppQBox(x, i)).join('');
+/* One question at a time: the next one opens after this one is answered (its wording can give this answer away). */
+function ppChain(x, idx, st, marks) {
+  let locked = false;
+  return idx.map((i, k) => {
+    if (locked) return `<button class="pplock" data-act="ppunlock" data-i="${i}">Question ${k + 1} <span class="small">opens after question ${k}, or tap to open it now</span></button>`;
+    const open = !!st.open[i], q = x.qs[i]; if (!open && !(marks && marks[i])) locked = !(k + 1 < idx.length && st.un[idx[k + 1]]);
+    return `<div class="ppq ppqb${q.past ? '' : ' more'}"><div class="t">${q.past ? '' : MOREC}${idx.length > 1 ? k + 1 + '. ' : ''}${fmt(prQ(x, i))}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="ppans" data-i="${i}" aria-expanded="${open}">${open ? 'Hide answer' : 'Show answer'}</button></div>${open ? `<div class="ans">${ppAns(x, i, true)}</div>` : ''}
+      ${marks ? `<div class="row" style="margin-top:6px"><button class="btn sm${marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div>` : ''}</div>`;
+  }).join('');
 }
 function ppGroups(x) {
   if (!(x.img || []).length) return [];
   return x.groups || [{ n: x.img.length > 1 ? 'Pictures' : 'Picture', t: x.title, img: x.img.map((_, i) => i), q: (x.qs || []).map((_, i) => i) }];
 }
-function ppQs(x, prac) {
+const ppReveal = (x, g) => `<div class="card tint ppwhat"><div class="small muted" style="font-weight:800">What it shows</div><div style="font-weight:800;font-size:18px">${esc(g.t)}</div>${g.img.map(i => `${x.img[i].p ? figHtml([x.img[i]]) : ''}${x.img[i].spot ? `<div style="margin-top:4px">${fmt(x.img[i].spot)}</div>` : ''}${notesAt(x, 'i' + i)}`).join('')}</div>`;
+function ppQs(x) {
   const qs = x.qs || [], gs = ppGroups(x), used = new Set(gs.flatMap(g => g.q));
-  let h = gs.map(g => `<div class="ppgrp"><div class="pplab">${esc(g.n)}${prac ? '' : ` <span class="ppans">· ${esc(g.t)}</span>`}</div>${figHtml(g.img.map(i => x.img[i]))}${g.q.length ? `<div class="small muted" style="font-weight:800;margin-top:6px">Questions on ${esc(g.n.toLowerCase())}</div>${ppQList(x, g.q, prac)}` : ''}</div>`).join('');
+  let h = gs.map(g => `<div class="ppgrp"><div class="pplab">${esc(g.n)} <span class="ppans">· ${esc(g.t)}</span></div>${ppFigs(x, g.img)}${g.q.length ? `<div class="small muted" style="font-weight:800;margin-top:6px">Questions on ${esc(g.n.toLowerCase())}</div>${ppQList(x, g.q)}` : ''}</div>`).join('');
   const rest = qs.map((_, i) => i).filter(i => !used.has(i)), past = rest.filter(i => qs[i].past), more = rest.filter(i => !qs[i].past);
-  if (past.length) h += `<h3>${gs.length ? 'Other questions asked in past papers' : 'Questions asked in past papers'}</h3>${ppQList(x, past, prac)}`;
-  if (more.length && !prac) h += `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${ppQList(x, more, prac)}`;
+  if (past.length) h += `<h3>${gs.length ? 'Other questions asked in past papers' : 'Questions asked in past papers'}</h3>${ppQList(x, past)}`;
+  if (more.length) h += `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions, written by us.</p>${ppQList(x, more)}`;
   return h;
+}
+function ppPracQs(x) {
+  const st = S.ppPrac, gs = ppGroups(x), used = new Set(gs.flatMap(g => g.q)), done = i => st.open[i] || st.marks[i];
+  const parts = gs.map((g, k) => { const idx = g.q.filter(i => x.qs[i] && x.qs[i].past), fin = idx.length ? idx.every(done) : st.rev[k];
+    return `<div class="ppgrp"><div class="pplab">${esc(g.n)}</div>${figHtml(g.img.map(i => blind(x.img[i])))}${idx.length ? ppChain(x, idx, st, st.marks) : (fin ? '' : `<p>Say what it is.</p><button class="btn sm" data-act="pprev" data-g="${k}">Reveal what it is</button>`)}${fin ? ppReveal(x, g) : ''}</div>`; });
+  const rest = x.qs.map((_, i) => i).filter(i => !used.has(i) && x.qs[i].past), gdone = gs.every(g => g.q.filter(i => x.qs[i] && x.qs[i].past).every(done));
+  return parts.join('') + (rest.length ? `<h3>${gs.length ? 'Other questions' : 'Questions'}</h3>${gdone || st.un.rest ? ppChain(x, rest, st, st.marks) : `<button class="pplock" data-act="ppunlock" data-i="rest">${rest.length} more <span class="small">open after the picture questions, or tap to open now</span></button>`}` : '');
+}
+/* Missed past-paper questions feed Review and Progress */
+const ppMiss = p => Object.entries(p.pp || {}).flatMap(([id, r]) => { const x = D.ppd[id]; return x ? (r.miss || []).filter(i => x.qs[i]).map(i => ({ x, i, ts: r.ts })) : []; });
+function ppMissHtml(p) {
+  const by = {}; ppMiss(p).forEach(m => (by[m.x.id] = by[m.x.id] || []).push(m));
+  return Object.keys(by).length ? `<h3>From past papers</h3>${Object.values(by).map(ms => `<div class="card"><div class="row" style="justify-content:space-between"><h4 style="margin:0">${esc(ms[0].x.title)} <span class="small muted">· ${esc(ROT(ms[0].x.rot).name)}</span></h4><button class="btn pri" data-act="ppagain" data-id="${ms[0].x.id}">Practice again</button></div>${ms.map(m => `${ppQBox(m.x, m.i)}<button class="btn ghost" data-act="ppgot" data-id="${m.x.id}" data-i="${m.i}">I've got this now</button>`).join('')}</div>`).join('')}<h3>From mocks</h3>` : '';
+}
+const ppVids = x => (x.vids || []).length ? `<h3>Watch it done</h3>${x.vids.map(v => `<div class="addbox vbox"><div class="row" style="align-items:center">${v.by === 'add' ? ADDC : '<span class="chip vio">Linked in the batch file</span>'}<b>${esc(v.l)}</b></div><div class="small muted">${esc(v.ch)} · YouTube${v.from ? ` · from ${esc(v.from)}` : ''} · checked 22 Dec 2026</div>
+  <div class="vplayer"><button class="btn" data-act="vplay" data-y="${esc(v.y)}" data-t="0">${I.play} Play here</button></div><a class="vid" href="https://www.youtube.com/watch?v=${esc(v.y)}" target="_blank" rel="noopener">Open video ↗</a></div>`).join('')}` : '';
+const ppWhose = `<details class="x"><summary>What is from past papers and what is ours?</summary><div><ul><li><span class="chip vio">Solid violet box</span> a question asked in a past paper or practised in a batch skill lab. The model answers are written by us from the reference under each one, unless it says “the past answer”.</li><li>${ADDC} our work, not from any previous year.</li><li><span class="chip hk-fix">Fixed: our mistake</span> we had it wrong. Tap to see what changed.</li><li><span class="chip hk-src">Fixed: error in the batch file</span> the previous-year file had it wrong.</li></ul><button class="btn sm" data-act="fixes">See every correction</button></div></details>`;
+function vFixes() {
+  const row = (x, n) => `<div class="cl"><div><a href="#" data-act="openpp" data-id="${x.id}"><b>${esc(x.title)}</b></a>${noteHtml(n).replace('<details', '<details open')}</div></div>`;
+  const all = D.ppOrder.map(PPI).flatMap(x => (x.notes || []).map(n => [x, n]));
+  return bar('Corrections', 'What changed, and whose mistake it was') + `<main class="fade"><h2>Corrections</h2>${[['fix', 'Our mistakes'], ['gap', 'Answers missing from the batch files'], ['src', 'Errors in the previous-year files']].map(([k, t]) => { const xs = all.filter(([, n]) => n.k === k); return xs.length ? `<h3>${t} (${xs.length})</h3><div class="card">${xs.map(a => row(...a)).join('')}</div>` : ''; }).join('')}</main>`;
 }
 function whatsNew() {
   const st = D.order.map(ST).filter(s => s.n223).length, mk = D.mockOrder.filter(id => D.mocks[id].n223).length, pp = D.ppOrder.length;
   return `<div class="card whatsnew"><div style="font-weight:800;font-size:18px">What’s new in OSCE V2 (Dec 2026)</div><ul>
   <li><span class="chip cyan">NEW · Reema 223</span> ${st} new lessons and ${mk} new mock cases from Reema’s 223 checklists, 4 new rotations (Dermatology, Anaesthesia, Plastic Surgery, Breast Surgery), in English and Arabic.</li>
-  ${pp ? `<li><span class="chip vio">NEW · Past papers</span> <b>Data interpretation</b> and <b>Skill lab</b> pages in each rotation: ${pp} items from batches 214–223 with the batch pictures and the questions asked, plus a <b>picture spot test</b> in each rotation.</li>` : ''}</ul></div>`;
+  ${pp ? `<li><span class="chip vio">NEW · Past papers</span> <b>Data interpretation</b> and <b>Skill lab</b> pages in each rotation: ${pp} items from batches 214–223 with the batch pictures and the questions asked, plus a <b>picture spot test</b> in each rotation.</li>` : ''}
+  <li><span class="chip yr">Came up in…</span> ${Object.keys(D.came).length} history and examination stations now show the batches they came up in. Tap to see what was asked.</li></ul><button class="btn sm" data-act="fixes">Corrections: what we fixed</button></div>`;
 }
 function vPP() {
   const x = PPI(S.pp); if (!x) return bar('Not found') + '<main><p>This item is not in the app.</p></main>';
   const prac = S.ppPrac, r = (P().pp || {})[x.id], lst = a => `<ul>${a.map(l => `<li>${fmt(l)}</li>`).join('')}</ul>`;
   if (prac) setTimeout(() => { clearInterval(ppTimer); const upd = () => { const el = $('#pptimer'); if (!el || !S.ppPrac) return clearInterval(ppTimer); const left = 360 - (now() - S.ppPrac.t0) / 1000; el.textContent = left >= 0 ? ftime(left) : '+' + ftime(-left); el.className = 'timer' + (left < 0 ? ' over' : left < 60 ? ' low' : ''); }; upd(); ppTimer = setInterval(upd, 500); }, 0);
-  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map(it => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}</div></div></div>`).join('')}</div>` : '';
+  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map((it, k) => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}${notesAt(x, 'it' + k)}</div></div></div>`).join('')}</div>` : '';
   const body = prac
-    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Look at the picture, answer each question aloud, then show the answer and mark yourself.</p></div>
-      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${ppQs(x, true)}${instr}
+    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Answer each question aloud, then show the answer and mark yourself. The next question opens after each answer.</p></div>
+      ${x.scenario ? `<div class="card door">${fmt((x.pr && x.pr.sc) || x.scenario)}</div>` : ''}${ppPracQs(x)}${instr}
       <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppdone">Finish and save</button><button class="btn" data-act="ppstudy">Back to study view</button></div>`
     : `${x.scenario ? `<div class="card door"><div class="small muted" style="font-weight:800">Scenario as given</div>${fmt(x.scenario)}</div>` : ''}
       ${(x.describe || []).length ? `<h3>How to ${x.kind === 'dx' ? 'describe and interpret it' : 'do it'}</h3>${lst(x.describe)}` : ''}
-      ${ppGroups(x).length ? '<h3>Pictures and their questions</h3>' : ''}${ppQs(x, false)}
+      ${ppGroups(x).length ? '<h3>Pictures and their questions</h3>' : ''}${ppQs(x)}
       ${(x.steps || []).length ? `<h3>Steps</h3><ol class="rapid">${x.steps.map(st => `<li><b>${fmt(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`).join('')}</ol>` : ''}
+      ${ppVids(x)}
       ${instr}
-      ${(x.added || []).map(a => `<div class="addvio"><div class="addlab">Added information${a.t ? ' · ' + esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}</div>`).join('')}
-      ${(x.traps || []).length ? `<h3>Traps</h3>${lst(x.traps)}` : ''}
+      ${(x.added || []).map((a, k) => `<div class="addvio"><div class="addlab">${ADDC} ${a.t ? esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}${notesAt(x, 'add' + k)}</div>`).join('')}
+      ${(x.traps || []).length ? `<h3>Traps</h3><ul>${x.traps.map((l, k) => `<li>${fmt(l)}${notesAt(x, 'trap' + k)}</li>`).join('')}</ul>` : ''}
       ${x.link && ST(x.link) ? `<p><button class="btn" data-act="openst" data-id="${x.link}">Open the related station: ${esc(ST(x.link).title)}</button></p>` : ''}
-      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button><button class="btn" data-act="pprand">Another one at random</button></div>
+      ${ppWhose}`;
+  if (prac) return bar(prT(x), `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(prT(x))}</h2>${body}</main>`;
   return bar(x.title, `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(x.title)} ${VIOC}</h2>
   ${x.sub ? `<p class="muted">${fmt(x.sub)}</p>` : ''}
   <div class="small" style="margin:-4px 0 6px">${x.asked && x.asked.length ? `<b>Asked in:</b> ${askedChips(x)}` : ''}</div>
@@ -770,25 +819,26 @@ function spotDeck(rot) {
   const deck = [];
   for (const x of D.ppOrder.map(PPI)) {
     if (rot && x.rot !== rot) continue;
-    ppGroups(x).forEach(g => deck.push({ imgs: g.img.map(i => x.img[i]), n: g.n, t: g.t, spot: g.img.map(i => x.img[i].spot).filter(Boolean), qs: g.q.map(i => x.qs[i]).filter(Boolean).sort((a, b) => (b.past ? 1 : 0) - (a.past ? 1 : 0)), title: x.title, id: x.id }));
-    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ imgs: [{ src: i.img, credit: i.credit || '' }], n: 'Instrument', t: i.name, spot: [], qs: [{ past: 1, q: 'Name it. What is it used for?' + (i.ci ? ' Contraindications?' : '') + (i.comp ? ' Complications?' : ''), a: '**' + i.name + '**' + (i.uses ? '\n**Uses:** ' + i.uses : '') + (i.ci ? '\n**Contraindications:** ' + i.ci : '') + (i.comp ? '\n**Complications:** ' + i.comp : '') + (i.note ? '\n' + i.note : '') }], title: x.title, id: x.id }));
+    ppGroups(x).forEach(g => deck.push({ g, imgs: g.img.map(i => x.img[i]), n: g.n, t: g.t, q: ppOrd(x, g.q), qs: [], title: x.title, id: x.id }));
+    (x.instr || []).forEach((i, k) => i.img && deck.push({ it: k, imgs: [{ src: i.img, credit: i.credit || '' }], n: 'Instrument', t: i.name, spot: [], qs: [{ past: 1, q: 'Name it. What is it used for?' + (i.ci ? ' Contraindications?' : '') + (i.comp ? ' Complications?' : ''), a: '**' + i.name + '**' + (i.uses ? '\n**Uses:** ' + i.uses : '') + (i.ci ? '\n**Contraindications:** ' + i.ci : '') + (i.comp ? '\n**Complications:** ' + i.comp : '') + (i.note ? '\n' + i.note : '') }], title: x.title, id: x.id }));
   }
   for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   return deck;
 }
 function vSpot() {
   const k = S.spot, c = k.deck[k.i];
-  const qbox = q => `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div></div>`;
-  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · answer each question aloud, then tap to check</div>
-  <div class="ppgrp"><div class="pplab">${esc(c.n)}</div>${figHtml(c.imgs.map(im => ({ src: im.src, alt2: im.alt2, alt: '', credit: im.credit || '', license: im.license, link: im.link })))}</div>
-  ${c.qs.length ? `<h3>Questions</h3>${c.qs.map(qbox).join('')}` : `<p class="muted">Say what it is, then reveal.</p>`}
-  ${k.show ? `<div class="card tint"><div class="small muted" style="font-weight:800">${esc(c.title)}</div><div style="font-weight:800;font-size:19px">${esc(c.t)}</div>${c.spot.map(t => `<div style="margin-top:4px">${fmt(t)}</div>`).join('')}<button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow" style="margin-top:10px">Reveal what it is</button>`}
+  const x = PPI(c.id), its = c.g ? null : x.instr[c.it];
+  const what = c.g ? ppReveal(x, c.g) : `<div class="card tint ppwhat"><div style="font-weight:800;font-size:19px">${esc(c.t)}</div>${c.qs.map(q => fmt(q.a.replace(/^\*\*[^\n]*\*\*\n/, ''))).join('')}${notesAt(x, 'it' + c.it)}</div>`;
+  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · answer aloud, then check</div>
+  <div class="ppgrp"><div class="pplab">${esc(c.n)}</div>${figHtml(c.imgs.map(blind))}</div>
+  ${c.g && c.q.length ? `<h3>Questions</h3>${ppChain(x, c.q, k)}` : `<p>${its ? c.qs.map(q => fmt(q.q)).join('') : 'Say what it is, then reveal.'}</p>`}
+  ${k.show ? `${what}<button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item: ${esc(c.title)}</button>` : `<button class="btn pri wide" data-act="spotshow" style="margin-top:10px">Reveal what it is</button>`}
   <div class="row" style="margin-top:10px"><button class="btn wide" data-act="spotnext">Next picture</button></div></main>`;
 }
 
 function render() {
   if (!P() && S.view !== 'backup') S.view = 'profiles';
-  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot }[S.view] || vHome;
+  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot, fixes: vFixes }[S.view] || vHome;
   if (S.view !== 'mock') document.body.classList.remove('focus');
   app.innerHTML = (Store.ok ? '' : '<div class="banner">Progress cannot be saved in this view. Use Backup before closing.</div>') + v();
   if (S.view === 'mock' && S.mk && S.mk.t0) startTick();
@@ -800,6 +850,8 @@ addEventListener('resize', () => { if (S.view === 'mock' && S.mk && S.mk.phase =
 
 /* ---------------- actions ---------------- */
 function markSeen(stId, stepId) { const p = P(); const l = p.lessons[stId] || (p.lessons[stId] = { seen: {}, done: null }); l.seen = l.seen || {}; if (!l.seen[stepId]) { l.seen[stepId] = now(); save(); } }
+/* Re-render without moving the page, keeping any instrument card that is open */
+function ppRe() { const y = scrollY, op = $$('.icard .ans').map(e => !e.classList.contains('hide')); render(); $$('.icard .ans').forEach((e, i) => { if (op[i]) { e.classList.remove('hide'); const b = e.previousElementSibling; b.setAttribute('aria-expanded', 'true'); const l = b.querySelector('.muted'); if (l) l.textContent = ''; } }); scrollTo(0, y); }
 function openStation(id, mode, step) { S.rh = null; S.rhOnly = null; go('station', { st: id, mode: mode || 'learn', step: step || null, rot: ST(id).rot, kind: ST(id).kind, open: step ? { [step]: true } : {} }); if (step) setTimeout(() => { const el = $('#st-' + step); if (el) el.scrollIntoView({ block: 'start' }); }, 30); }
 const A = {
   back: () => back(), home: () => { stack.length = 0; go('home', {}, false); },
@@ -809,13 +861,20 @@ const A = {
   openlist: d => go('list', { rot: S.rot, kind: d.k }),
   pplist: d => go('pplist', { rot: S.rot, kind: d.k }),
   openpp: d => { S.ppPrac = null; go('pp', { pp: d.id, rot: PPI(d.id).rot, kind: PPI(d.id).kind }); },
-  ppprac: () => { S.ppPrac = { t0: now(), marks: {} }; render(); window.scrollTo(0, 0); },
-  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); },
-  ppmark: d => { S.ppPrac.marks[d.i] = d.v; render(); },
-  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length || (x.qs || []).length, ok = Object.values(m).filter(v => v === 'y').length; const p = P(); p.pp[x.id] = { ts: now(), ok, n }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); },
-  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, rot: d.rot || null } }); },
-  spotshow: () => { S.spot.show = true; render(); },
-  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; render(); window.scrollTo(0, 0); },
+  ppprac: () => { S.ppPrac = { t0: now(), marks: {}, open: {}, un: {}, rev: {} }; render(); window.scrollTo(0, 0); },
+  pprand: () => { const p = P(), cur = S.pp, all = ppOf(S.rot, S.kind); let xs = all.filter(x => x.id !== cur && !p.pp[x.id]); if (!xs.length) xs = all.filter(x => x.id !== cur); if (!xs.length) xs = all; if (!xs.length) return; const x = xs[Math.floor(Math.random() * xs.length)], push = S.view !== 'pp'; go('pp', { pp: x.id, rot: x.rot, kind: x.kind, ppPrac: { t0: now(), marks: {}, open: {}, un: {}, rev: {} } }, push); },
+  ppagain: d => { const x = PPI(d.id); go('pp', { pp: x.id, rot: x.rot, kind: x.kind, ppPrac: { t0: now(), marks: {}, open: {}, un: {}, rev: {} } }); },
+  ppgot: d => { const p = P(), r = p.pp[d.id]; if (r) r.miss = (r.miss || []).filter(i => i !== +d.i); save(); const y = scrollY; render(); scrollTo(0, y); },
+  fixes: () => go('fixes'),
+  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); window.scrollTo(0, 0); },
+  ppans: d => { const st = S.view === 'spot' ? S.spot : S.ppPrac; st.open[d.i] = !st.open[d.i]; if (st.open[d.i]) st.un[d.i] = 1; ppRe(); },
+  ppunlock: d => { const st = S.view === 'spot' ? S.spot : S.ppPrac; st.un[d.i] = 1; ppRe(); },
+  pprev: d => { S.ppPrac.rev[d.g] = 1; ppRe(); },
+  ppmark: d => { S.ppPrac.marks[d.i] = d.v; ppRe(); },
+  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length, ks = Object.keys(m); if (!ks.length) { toast('Mark at least one question first: Got it or Missed'); return; } const ok = ks.filter(i => m[i] === 'y').length, p = P(); p.pp[x.id] = { ts: now(), ok, n, miss: ks.filter(i => m[i] === 'n').map(Number) }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); window.scrollTo(0, 0); },
+  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, open: {}, un: {}, rot: d.rot || null } }); },
+  spotshow: () => { S.spot.show = true; ppRe(); },
+  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; S.spot.open = {}; S.spot.un = {}; render(); window.scrollTo(0, 0); },
   openst: d => openStation(d.id, d.mode),
   continue: () => { const p = P(), l = p.last; if (l && l.st && ST(l.st)) openStation(l.st, l.mode === 'mock' ? 'mock' : l.mode, l.step); else A.rec(); },
   rec: () => { const r = recommend(P()); if (r.act === 'openst') openStation(r.st, r.mode); else if (r.act === 'startmock') startMock(r.mock); else if (r.act === 'rehmissed') A.rehatt({ id: r.att }); else go('review'); },

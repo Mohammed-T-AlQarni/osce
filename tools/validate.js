@@ -29,3 +29,14 @@ if(process.argv[2]==='pending') console.log(pend.map(x=>x.st).join(' '));
     if(x.link && !D.st[x.link]) iss.push(id+' bad link '+x.link);
   }
   console.log('past-paper items', n, 'issues', iss.length, iss.slice(0,15).join(' | ')); }
+
+// Labels and past years — HANDOFF §11
+{ const iss=[]; let c=0, n=0, v=0;
+  for(const [id,xs] of Object.entries(D.came||{})){ if(!D.st[id]) iss.push('came: no station '+id); xs.forEach(e=>{ c++; if(!/^2[12]\d$/.test(e.y)) iss.push(id+' bad year '+e.y); e.s.forEach(k=>{ if(!D.cameSrc[k]) iss.push(id+' bad source '+k); }); }); const ys=xs.map(e=>+e.y); if(ys.some((y,i)=>i&&y>=ys[i-1])) iss.push(id+' years not in order'); }
+  for(const id of D.ppOrder){ const x=D.ppd[id], fsx=require('fs'), pth=require('path').join(__dirname,'..');
+    (x.notes||[]).forEach(o=>{ n++; const m=/^(q|i|it|add|trap)(\d+)$/.exec(o.at)||[]; const arr={q:x.qs,i:x.img,it:x.instr,add:x.added,trap:x.traps}[m[1]]; if(!arr||!arr[+m[2]]) iss.push(id+' note at '+o.at); if(!['fix','src','gap'].includes(o.k)||!o.was||!o.now||!o.ref||(o.k==='src'&&!o.from)) iss.push(id+' note fields '+o.at); });
+    (x.vids||[]).forEach(o=>{ v++; if(!/^[\w-]{11}$/.test(o.y)||!o.l||!o.ch||!['add','src'].includes(o.by)) iss.push(id+' video'); });
+    (x.img||[]).forEach(o=>{ if(o.p&&!fsx.existsSync(require('path').join(pth,o.p))) iss.push(id+' missing '+o.p); });
+    Object.keys((x.pr||{}).q||{}).concat(Object.keys((x.pr||{}).a||{})).forEach(k=>{ if(!x.qs[+k]) iss.push(id+' practice q'+k); });
+    if(x.groups){ const g=x.groups.flatMap(g=>g.q); if(new Set(g).size!==g.length||g.some(k=>!x.qs[k])) iss.push(id+' groups q'); } }
+  console.log('past-year labels', Object.keys(D.came).length, 'stations', c, 'entries | notes', n, '| videos', v, '| issues', iss.length, iss.slice(0,15).join(' | ')); }

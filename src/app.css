@@ -226,3 +226,17 @@ main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--c
 .whatsnew{border:2px solid var(--vio)}
 .whatsnew ul{margin:8px 0 0;padding-left:20px}.whatsnew li{margin:6px 0}
 
+
+/* Labels: past years, corrections, our additions (HANDOFF §11) */
+.chip.came1{white-space:normal;font-size:13px;padding:3px 10px}
+.came{margin:0 0 10px}.came>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.came>div{border:1px solid var(--line);border-radius:14px;padding:6px 14px 2px;background:var(--paper)}
+.cl{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.cl:first-child{border-top:0}.cl>b{flex:none;width:2.3em}.cl>div{flex:1}
+.chip.addc{background:var(--okbg);color:var(--ok);border-color:transparent;font-weight:800;font-size:13px;padding:3px 10px;white-space:normal}
+.hint{margin:8px 0 2px}.hint>summary,.chip.hk-fix,.chip.hk-src{font-size:13px;font-weight:750}
+.hint>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border-radius:999px;list-style:none}
+.hint>summary::-webkit-details-marker{display:none}.hint>summary::after{content:"+";margin-left:8px;font-weight:800}.hint[open]>summary::after{content:"−"}
+.h-fix>summary,.chip.hk-fix{background:var(--warnbg);color:var(--warn);border-color:transparent}.h-src>summary,.chip.hk-src{background:var(--blue);color:var(--navy);border-color:transparent}.h-gap>summary{background:var(--okbg);color:var(--ok)}
+.hint>div{margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px;font-weight:400}
+.pplock{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin:8px 0;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.pplock .small{font-weight:500}.ppwhat{margin-top:12px}.addvio .chip.addc{margin-right:4px}

@@ -101,3 +101,9 @@ Not used yet: some anaesthesia, ortho and suture pictures are spares.
 | assets/pp/suture-06.jpg | B1 Suturing skills lab, MED221 · i-006.png | non-toothed forceps — sk-suture | |
 | assets/pp/suture-07.jpg | B1 Suturing skills lab, MED221 · i-007.png | healing by primary/secondary/tertiary intention — sk-suture | |
 | assets/pp/suture-08.jpg | B1 Suturing skills lab, MED221 · i-008.png | needle types (taper, cutting, reverse cutting, blunt) — sk-suture | |
+
+## Changes on 22 Dec 2026 (HANDOFF §11)
+- `fb-ap.jpg` was upside down: turned the right way up (R marker on the left of the picture).
+- `cxr-effusion.jpg` shows a **right** effusion. `renal-nails.jpg` shows **Muehrcke’s lines**. `cystogram-b.jpg` fits an **intraperitoneal** rupture (our reading; the file does not say).
+- `ortho-15.jpg` = external fixator, `ortho-11.jpg` = dynamic compression plate, `ortho-14k.jpg` = K-wire (cropped from `ortho-14.jpg`).
+- `assets/pp/p/` holds copies **without printed answers** for practice mode and the spot test (set as `img[i].p` in `m2-pp-practice.js`). The originals show after the answer.

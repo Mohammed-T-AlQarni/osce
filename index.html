@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="osce-build" content="2026-12-21T17:11:39">
-<script>window.OSCE_BUILD="2026-12-21T17:11:39";</script>
+<meta name="osce-build" content="2026-12-22T11:02:14">
+<script>window.OSCE_BUILD="2026-12-22T11:02:14";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -240,6 +240,20 @@ main.ar .step.n223,main.ar .ck.n223{border-left:0;border-right:5px solid var(--c
 .whatsnew ul{margin:8px 0 0;padding-left:20px}.whatsnew li{margin:6px 0}
 
 
+/* Labels: past years, corrections, our additions (HANDOFF §11) */
+.chip.came1{white-space:normal;font-size:13px;padding:3px 10px}
+.came{margin:0 0 10px}.came>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.came>div{border:1px solid var(--line);border-radius:14px;padding:6px 14px 2px;background:var(--paper)}
+.cl{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line)}.cl:first-child{border-top:0}.cl>b{flex:none;width:2.3em}.cl>div{flex:1}
+.chip.addc{background:var(--okbg);color:var(--ok);border-color:transparent;font-weight:800;font-size:13px;padding:3px 10px;white-space:normal}
+.hint{margin:8px 0 2px}.hint>summary,.chip.hk-fix,.chip.hk-src{font-size:13px;font-weight:750}
+.hint>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border-radius:999px;list-style:none}
+.hint>summary::-webkit-details-marker{display:none}.hint>summary::after{content:"+";margin-left:8px;font-weight:800}.hint[open]>summary::after{content:"−"}
+.h-fix>summary,.chip.hk-fix{background:var(--warnbg);color:var(--warn);border-color:transparent}.h-src>summary,.chip.hk-src{background:var(--blue);color:var(--navy);border-color:transparent}.h-gap>summary{background:var(--okbg);color:var(--ok)}
+.hint>div{margin-top:6px;padding:8px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15px;font-weight:400}
+.pplock{display:block;width:100%;text-align:left;min-height:48px;padding:10px 14px;margin:8px 0;border:1px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.pplock .small{font-weight:500}.ppwhat{margin-top:12px}.addvio .chip.addc{margin-right:4px}
+
 </style>
 </head>
 <body>
@@ -258,7 +272,7 @@ window.OSCE = {
   mock(o) { if (this.mocks[o.id]) console.warn('dup mock', o.id); this.mocks[o.id] = o; this.mockOrder.push(o.id); },
   source(arr) { this.inv.push(...arr); },
   /* Past-papers update (Dec 2026): data interpretation (kind 'dx') and skill lab (kind 'sk') items. See HANDOFF §10.3. */
-  ppd: {}, ppOrder: [],
+  ppd: {}, ppOrder: [], came: {}, cameSrc: {},
   pp(o) { if (this.ppd[o.id]) console.warn('dup pp', o.id); o.pp = 1; this.ppd[o.id] = o; this.ppOrder.push(o.id); },
   /* Mandatory examiner questions: one on investigations (ix) and one on management (mx) per mock.
      {from: n} promotes the mock's existing viva question n instead of adding a new one. */
@@ -13030,6 +13044,211 @@ OSCE.pp({
 
 }
 </script>
+<script>/* m1-past-years.js */
+{
+/* Past years for the History and Examination stations (4th year only). HANDOFF §11.
+   OSCE.came['<station id>'] = [[batch, what was asked, [source keys]], …]. Only what a batch file says; 5th/6th-year ("601") stations are left out. */
+{
+  OSCE.cameSrc = {
+    sh: 'Block 1+2 OSCE file by Shaikah Alomran, MED222 (4th-year text only)',
+    a: '214 2nd semester OSCE stations (MED221 Drive)', b: '215 OSCE stations (MED221 Drive)', c: '215–217 OSCE stations (MED221 Drive)',
+    d: '215–219 Medicine OSCE stations, 401 list (MED221 Drive)', e: '218 1st semester OSCE stations (MED221 Drive)',
+    f: '219 2nd semester OSCE stations (MED221 Drive)', g: '220 End of Year OSCE stations (MED221 Drive)', h: '220 1st trimester OSCE stations (MED221 Drive)',
+    n: 'Neurosurgery OSCE checklist, past stations note (MED222)'
+  };
+  const C = {
+    'cv-hx-chestpain': [['218', 'Two groups: 2 hours of chest pain radiating to the left shoulder (STEMI), with investigations and risk factors; and chest pain (MI)', 'sh e'], ['217', 'Chest pain history', 'sh c']],
+    'cv-hx-palp': [['223', 'Palpitations, a case of hyperthyroidism; questions on pulse types and 4 causes of a collapsing pulse', 'sh'], ['221', 'Palpitations history with a pulse examination', 'sh'], ['220', 'Palpitations from thyrotoxicosis, then a pulse examination with questions', 'sh'], ['219', 'Atrial fibrillation from hyperthyroidism; 3 characters of the pulse, 3 causes of a collapsing pulse', 'sh'], ['218', 'Atrial fibrillation secondary to hyperthyroidism', 'sh e'], ['217', 'Atrial fibrillation secondary to hyperthyroidism', 'sh c'], ['216', 'Palpitations secondary to hyperthyroidism', 'sh c'], ['214', 'Young woman with palpitations: thyrotoxicosis', 'sh a']],
+    'cv-ex-cvs': [['218', 'Precordium with added sounds (MR or AR?): findings, investigations, differential, diagnosis', 'sh e'], ['217', 'Precordium examination', 'sh c'], ['215', 'Oral questions on murmurs: ejection systolic murmur and its 4 causes', 'b'], ['214', 'Precordium: describe the apex beat, auscultate for murmurs (MR or AS)', 'sh a']],
+    'cv-ex-pulse': [['223', 'Pulse types, best place to feel the character, 4 causes of a collapsing pulse', 'sh'], ['221', 'Pulse examination, after a palpitations history', 'sh'], ['220', 'Examine the pulse, what to comment on, where to feel the character, name 4 pulse types', 'sh'], ['219', '3 characters of the pulse and 3 causes of a collapsing pulse', 'sh'], ['217', 'Pulse examination', 'sh c'], ['216', 'Radial pulse: 3 causes of a collapsing pulse, and the slow-rising pulse', 'sh c'], ['214', 'All peripheral pulses, radio-radial and radio-femoral delay, collapsing pulse', 'sh a']],
+    'vs-hx-legpain': [['219', 'Intermittent claudication in a hypertensive, diabetic smoker (no questions)', 'f'], ['218', 'Lower-limb ischaemia; another group: claudication with weight loss', 'sh e']],
+    'vs-hx-ulcer': [['218', 'A wound that does not heal in a diabetic smoker', 'e']],
+    'vs-ex-arterial': [['218', 'Lower-limb examination, arterial and venous, with Buerger’s test, dependency and ABI', 'e']],
+    'vs-ex-venous': [['218', 'DVT examination: differential, investigations, treatment', 'e'], ['215', 'DVT: measure both calves, risk factors, investigations', 'sh b c']],
+    'vs-ex-dfoot': [['218', 'Diabetic foot: gangrene, amputation, deformities, ulcers, investigations', 'e'], ['217', 'Diabetic foot examination', 'c']],
+    'rs-hx-dyspnea': [['222', '60-year-old smoker, 3 months of breathlessness, weight loss and cough; father died of lung cancer; differential and 3 investigations', 'sh'], ['220', '70-year-old smoker, 6 months of breathlessness: interstitial lung disease; 5 investigations', 'sh g'], ['219', 'Asthma complicated by pneumonia; management', 'sh'], ['218', 'Breathlessness with cough and haemoptysis; another group: tall thin man with sudden sharp chest pain (pneumothorax)', 'sh e'], ['217', 'Breathlessness (asthma); chest pain (pneumothorax)', 'sh c'], ['216', 'Acute asthma after flu, diagnosis and treatment; a surgery station on pneumothorax', 'sh c'], ['215', '2 days of breathlessness: asthma', 'sh b c']],
+    'rs-hx-cough': [['222', 'Cough with whitish sputum, weight loss and breathlessness in a 60-year-old smoker', 'sh']],
+    'rs-hx-hemoptysis': [['218', 'Haemoptysis history', 'sh e'], ['214', 'Woman with haemoptysis: respiratory symptoms and risk factors (TB)', 'sh a']],
+    'rs-ex-resp': [['221', 'Chest examination: spontaneous pneumothorax', 'sh'], ['220', 'Local chest examination; causes of wheeze and crackles; another group: mannequin with a chest drain', 'sh g h'], ['219', 'Local chest examination with a chest tube and a chest X-ray', 'sh'], ['218', 'Chest examination with added sounds; another group: patient with a chest tube', 'sh e'], ['217', 'Respiratory examination', 'sh c']],
+    'rs-ex-sounds': [['220', '2 causes of wheeze, causes of crackles, 4 causes of inspiratory crackles', 'sh h'], ['218', 'Added sounds (crackles): differential and investigations', 'sh e']],
+    'rs-ex-chesttube': [['221', 'Underwater seal and chest tube', 'sh'], ['220', '25-year-old smoker with a drain in the right 5th space: name each chamber', 'sh g'], ['219', 'Chest examination with a chest tube and X-ray', 'sh'], ['218', 'Stab wound: name the device, each chamber, the insertion site and the follow-up', 'sh e'], ['217', 'Chest tube with underwater seal', 'sh c']],
+    'rn-hx-edema': [['219', 'SLE with nephrotic syndrome: expected signs and investigations (renal biopsy)', 'sh'], ['218', 'Lower-limb oedema: CKD, with the differential', 'sh']],
+    'rn-ex-avf': [['214', 'What is it, its causes and its complications', 'sh a']],
+    'rn-ex-renal': [['214', 'Renal failure examination: ascites, identify the peritoneal dialysis tube, causes of CKD, indications for dialysis', 'sh a']],
+    'rn-ex-genital': [['223', '34-year-old man with a painless scrotal swelling: history, approach to examination, Doppler, tumour markers', 'sh']],
+    'rn-hx-incont': [['222', 'Elderly man with benign prostatic hyperplasia: history, investigations, management (this is the nearest station here)', 'sh']],
+    'rn-hx-volume': [['220', '73-year-old man with acute urinary retention (also in Data interpretation)', 'sh g']],
+    'mk-hx-joint': [['221', 'Knee pain: pseudogout', 'sh'], ['220', 'SLE with arthritis, malar rash, oral ulcers and frothy urine; 5 investigations', 'sh g'], ['219', 'Antiphospholipid syndrome (ask the pregnancy history)', 'sh'], ['218', 'Woman with wrist and PIP joint pain and fatigue: SLE', 'sh']],
+    'mk-ex-shoulder': [['222', 'Upper-limb special tests, and the muscle each one tests', 'sh'], ['220', 'All special tests of the shoulder, elbow and wrist', 'sh'], ['219', 'Shoulder examination', 'sh'], ['216', 'Shoulder examination', 'sh'], ['215', 'Shoulder examination with special tests', 'sh b c']],
+    'mk-ex-elbow': [['222', 'Upper-limb special tests', 'sh'], ['220', 'Upper-limb special tests, elbow included', 'sh']],
+    'mk-ex-hand': [['222', 'Upper-limb special tests', 'sh'], ['220', 'Upper-limb special tests, wrist and tenosynovitis included', 'sh']],
+    'mk-ex-hip': [['223', 'Hip examination: what the Trendelenburg and FABER tests assess', 'sh']],
+    'mk-ex-knee': [['219', 'Knee examination', 'sh f'], ['216', 'Knee examination', 'sh c'], ['215', 'Knee examination, with some special tests and the tests needed for diagnosis', 'sh b c']],
+    'gi-hx-abdpain': [['221', 'Abdominal pain: cholecystitis', 'sh'], ['220', 'Epigastric pain relieved by food: 3 differentials, 4 investigations, 3 treatments', 'g'], ['219', 'Peptic ulcer disease: 4 investigations, 3 treatments, risk factors', 'f'], ['216', 'Lower abdominal pain; epigastric pain (cholecystitis)', 'sh c'], ['215', 'Right upper quadrant pain (cholecystitis); peptic ulcer', 'b c'], ['214', '25-year-old woman with pain moving to the right lower quadrant: ectopic pregnancy or appendicitis; ask the menstrual history', 'sh a']],
+    'gi-hx-bleed': [['220', '65-year-old with painless rectal bleeding: differential', 'h'], ['215', 'Haematemesis: ask about drugs and liver disease; differential, endoscopy', 'b']],
+    'gi-ex-abdo': [['223', 'Pain moving from the umbilicus to the right side: examination, signs, differential', 'sh'], ['222', '23-year-old man with right lower quadrant pain and fever: 4 signs of appendicitis, Alvarado score, operation', 'sh'], ['221', 'Abdominal distension: shifting dullness and fluid thrill', 'sh'], ['218', 'Hepatomegaly with 4 causes; acute cholecystitis with Murphy’s sign', 'sh'], ['216', 'Abdominal examination: acute pancreatitis', 'sh c'], ['215', 'Full abdominal examination', 'sh b c'], ['214', 'Focused abdominal examination on a model', 'sh a']],
+    'en-hx-thyroid': [['218', 'Neck mass history (hypothyroidism in one group)', 'e'], ['217', 'Thyroid history', 'c'], ['214', 'Neck swelling with fever of unknown origin', 'a']],
+    'en-hx-dmfu': [['218', 'Diabetes follow-up history', 'e'], ['216', 'Diabetes follow-up history', 'c']],
+    'en-ex-thyroid': [['219', 'Thyroid examination: signs, pulse abnormality, investigations', 'f'], ['218', 'Neck and thyroid examination: tongue protrusion, differential of hyperthyroidism, 4 investigations', 'e'], ['217', 'Thyroid examination; examination of a goitre', 'c'], ['216', 'Thyroid examination and the investigations for Graves’ disease', 'c'], ['215', 'Full neck and thyroid examination, bruit included', 'b c'], ['214', 'Full neck, then thyroid examination', 'a']],
+    'ho-hx-scd': [['218', 'One-sided leg pain in sickle cell disease: complications, crises, investigations', 'e'], ['216', 'Sickle cell disease with recent leg pain: osteomyelitis in the differential', 'c']],
+    'ho-hx-bruise': [['219', 'Woman with a large bruise on her arm: differential, investigations', 'f'], ['218', 'Easy bruising history', 'e'], ['217', 'Haemophilia history', 'c']],
+    'ho-hx-neck': [['219', 'Neck swelling, lymph nodes and itching: lymphoma, its types, biopsy, prognosis', 'f'], ['214', 'Neck swelling with fever: TB, lymphoma, infection', 'a']],
+    'ho-ex-hem': [['218', 'Spleen examination: the manoeuvre when it is not palpable; differential', 'e'], ['216', 'Splenomegaly examination', 'sh c']],
+    'ho-ex-lump': [['220', 'Cervical lymph nodes: which organs to examine next, differential, biopsy', 'g'], ['218', 'Lymph node examination, with Pemberton’s sign', 'e'], ['217', 'Lymph node examination', 'sh c'], ['216', 'Lymph node examination', 'sh c'], ['215', 'Neck examination, lymph nodes included', 'b c'], ['214', 'Neck examination, lymph nodes included', 'a']],
+    'nr-hx-weak': [['219', 'Stroke: slurred speech and right arm weakness; site of the lesion, investigations, management', 'f'], ['215', 'Left-sided weakness: stroke risk factors, side of the lesion', 'b c']],
+    'nr-hx-seizure': [['216', 'Seizure after trauma', 'c'], ['215', 'Recurrent loss of consciousness: epilepsy after head trauma', 'b']],
+    'nr-hx-back': [['219', 'Low back pain: red flags, differential, investigations, straight leg raise', 'f']],
+    'nr-ex-speech': [['219', 'Speech and language examination after a stroke history (left MCA)', 'f'], ['215', 'Language examination: Broca’s aphasia, left hemisphere, MCA', 'b c']],
+    'nr-ex-ul': [['216', 'Upper-limb neurological examination', 'c']],
+    'nr-ex-ll': [['217', '“Lower limb examination” (the file does not say if it was neurological or vascular)', 'sh c'], ['215', 'Lower-limb motor examination with coordination, without gait', 'b']],
+    'nr-ex-gait': [['221', 'Cerebellar examination', 'n'], ['220', 'Cerebellar examination after a stroke: gait, balance, coordination, speech, nystagmus', 'g n']],
+    'nr-ex-cn': [['220', 'Some students were asked to examine cranial nerves 1–12', 'g']],
+    'id-hx-fever': [['220', 'Fever of unknown origin, raw milk: brucellosis; 2 diagnostic tests', 'g'], ['219', 'Intermittent fever, unpasteurised milk: brucellosis; investigations, treatment', 'f'], ['218', 'Brucellosis; another group: malaria (thick and thin films)', 'e'], ['214', 'Shepherd with 1–2 months of fever: brucellosis', 'a']],
+    'br-hx-lump': [['218', 'Breast history (breast cancer): ask about previous tumours', 'e'], ['217', 'Breast history', 'c'], ['215', '52-year-old with a left breast lump for 5 months', 'b'], ['214', 'Breast lump: instructions before a biopsy', 'a']],
+    'br-ex-breast': [['220', '56-year-old with a hard 2 × 2 cm upper-quadrant lump: 5 differentials, next steps', 'g'], ['219', 'Breast examination, differential, triple assessment', 'f'], ['218', 'Breast examination with two pictures of ulcers', 'e'], ['217', 'Breast examination', 'c'], ['216', 'Breast examination', 'c']],
+    'dm-hx-skin': [['222', 'Vitiligo: history, describe the lesions, one line of treatment', 'sh'], ['219', 'Psoriasis history, then describe the lesion', 'sh']],
+    'dm-ex-skin': [['222', 'Describe the lesion: vitiligo', 'sh'], ['221', 'Psoriasis', 'sh'], ['220', 'Describe two pictures: psoriasis and atopic dermatitis', 'sh'], ['219', 'Describe the lesion: psoriasis; 3 subtypes', 'sh']],
+    'an-sk-airway': [['220', 'Endotracheal tube: name it, indications, how to confirm the position, the cuff', 'sh h'], ['219', 'Oropharyngeal airway and the C-E grip; suspected neck injury', 'sh']],
+    'pl-sk-burns': [['220', 'Hot-water burn of the hand: degree, % area, admission, fluids, dressing', 'g']],
+    'et-ex-ear': [['220', 'Picture station: acute otitis media', 'g'], ['219', 'Picture station: otitis media with effusion', 'f']],
+    'et-ex-nose': [['220', 'Picture stations: nasal speculum and nasal endoscopy', 'g'], ['219', 'Picture station: septal haematoma', 'f']],
+    'op-ex-eye': [['220', 'Explain the eye examination aloud, in the fundus picture station', 'g']]
+  };
+  OSCE.came = {};
+  for (const [id, xs] of Object.entries(C)) OSCE.came[id] = xs.map(([y, w, s]) => ({ y, w, s: s.split(' ') }));
+}
+
+}
+</script>
+<script>/* m2-pp-practice.js */
+{
+/* Neutral wording for practice mode and the spot test, so nothing gives the answer away. HANDOFF §11.
+   x.pr = { t: neutral title, sc: neutral scenario, q: {index: neutral question}, a: {index: line put before the answer} }; img[i].p = the same picture without printed answers. */
+{
+  const ex = ' *(Example values added by us: the file gives none.)*';
+  const R = {
+    'dx-cxr': { t: 'Three chest X-rays', sc: '**X-ray 1:** a patient with haemoptysis and fever. **X-ray 2:** a patient with fever and a productive cough. **X-ray 3:** a written station. Read each film, then answer.', q: { 0: 'What does this film show, and what is your differential?', 1: 'Which specific test do you ask for, and which test is the gold standard?', 2: 'What is the treatment, and for how long?', 3: 'Diagnosis, commonest organism, tests and treatment?', 4: 'What does this film show? Give 3 differentials, the next step, and other tests.', 5: 'How do you score severity?' }, a: { 4: 'The film shows a **right pleural effusion**.' } },
+    'dx-cxr-thoracic': { t: 'Two chest X-rays' },
+    'dx-pft': { t: 'Lung function results', sc: 'You are given spirometry values and a flow-volume loop. Read the data, then give the diagnosis and the management.' },
+    'sk-uws': { t: 'Name the device', sc: '**218:** a patient with a stab wound to the chest. **220:** a 25-year-old smoker with 2 days of breathlessness. Each is connected to this device.', q: { 2: 'Name each chamber (A, B and D).', 3: 'Where is the tube inserted? Name the borders 1 to 4.' } },
+    'dx-arcus': { t: 'Eye picture' },
+    'dx-ie': { t: 'Three pictures of skin and nails' },
+    'dx-signs-hands': { t: 'Three pictures of hands', sc: '“Name the sign in the picture and list four causes.”' },
+    'dx-mr-valve': { t: 'Cardiac surgery case' },
+    'dx-pancreas': { t: 'Lab sheet', sc: 'You are given a lab sheet with **raised amylase and lipase**. Answer the questions.', q: { 0: 'Give 5 causes of these results.' } },
+    'dx-jaundice-labs': { t: 'Oral lab station', sc: 'An oral lab station. **Total and direct bilirubin are raised.** Say what is abnormal, then give the differential and the management.' },
+    'dx-axr': { t: 'Abdominal X-ray of a child', sc: 'A **3-year-old child** with abdominal pain. Describe the X-ray and give the diagnosis.' },
+    'dx-rlq': { t: 'Abdominal pain case', sc: 'A case of **right lower abdominal pain**. Name 6 differentials, 3 laboratory findings, and 3 other tests to narrow the differential.' },
+    'sk-suture': { t: 'Suturing: name what you see' },
+    'sk-airway': { t: 'Airway station', sc: '**219:** airway management. **220:** an instrument: identify it, its indications, how to confirm it is in the right place, and the benefit of the cuff.' },
+    'sk-lines': { t: 'Two procedures in the arm', q: { 0: 'Name the procedure. Indications and contraindications?', 1: 'Complications?', 3: 'Name the procedure. Indications, contraindications and complications?', 4: 'Which test do you do before it, and how?' } },
+    'sk-oxygen': { t: 'Oxygen and monitoring', sc: 'Name the oxygen delivery devices with their flow and FiO₂, then answer questions on the device in the picture.', q: { 1: 'Name this device. What does it measure, and where do you put it?' }, a: { 1: 'A **pulse oximeter**.' } },
+    'dx-stone': { t: 'Urology written station', sc: 'A written station with a **KUB X-ray**, a picture and a **CT**.', q: { 0: 'What is the condition in the diagram, and where is the pain?' }, a: { 0: 'A **stone in the ureter**.' } },
+    'dx-haematuria': { t: 'Urology data station' },
+    'dx-bladder-rupture': { t: 'Trauma pictures', sc: 'Label the pictures, then answer the questions.', q: { 0: 'What does this X-ray show, and what is the most likely cause?', 1: 'What is the condition in the drawing, and which cystogram goes with it?' }, a: { 0: 'A **fracture of the pelvic ring**.' } },
+    'dx-torsion': { t: 'Four urology pictures', sc: 'Look at the four pictures, then answer the questions.' },
+    'dx-retention': { t: 'Urology case with pictures', sc: 'A **73-year-old man** cannot pass urine. Answer the questions on each picture.', q: { 0: 'What does the picture show, and what will you ask in the history?', 4: 'Describe this endoscopic picture.' }, a: { 0: 'A **distended bladder**: acute urinary retention.' } },
+    'dx-pd-tube': { t: 'Examine, then identify the tube', sc: 'Examine for **ascites only** (it was positive). Then identify the tube connected to the patient and answer the questions.' },
+    'dx-renal-signs': { t: 'Four sign pictures', sc: 'Pictures from the nephrology examination: name each sign and what it suggests.', q: { 0: 'Name this nail sign. Which other nail signs do you look for, and what causes them?', 1: 'What is being tested? How do you do it, and what are the causes?', 3: 'Name the sign. How do you grade it?' }, a: { 1: '**Asterixis (flapping tremor).**' } },
+    'sk-dipstick': { t: 'Test the urine sample' },
+    'dx-hip-dislocation': { t: 'Pelvic X-ray after a car crash', sc: 'A driver after a **head-on car crash** (knee hit the dashboard). A pelvic X-ray is shown.' },
+    'dx-rickets': { t: 'X-ray of a child’s wrist' },
+    'sk-ortho': { t: 'Orthopaedic skill lab', q: { 0: 'Name what is being applied. Indications, contraindications, complications?', 1: 'Name the device. Indications and complications?', 2: 'Name what is being applied. Indications and complications?' } },
+    'sk-ortho-instr': { t: 'Name the instrument or implant' },
+    'dx-derm': { t: 'Two skin pictures', sc: '**Describe the two pictures.** Give the diagnosis, what you would ask in the history, where else you would look, the subtypes and the management.', q: { 0: 'Describe the lesions and give the diagnosis.', 2: 'Where else would you look?', 5: 'Describe the lesions, give the diagnosis. How do you manage it?' } },
+    'dx-ent-ear': { t: 'Two ear pictures', sc: '**Picture 1 (220):** a child with ear symptoms. **Picture 2 (219):** a child with delayed development.', q: { 0: 'Mention 5 other symptoms you would ask about.', 1: 'Describe 3 findings and give the diagnosis.', 2: 'Give 3 lines of management.', 3: 'Give 2 complications.', 4: 'What is the condition, and what are the risk factors?', 5: 'Give 2 lines of management.' } },
+    'dx-ent-nose': { t: 'Two nose pictures', sc: 'Answer the questions on each picture.' },
+    'dx-ent-fb': { t: 'Chest X-rays of a child', sc: 'A child’s chest X-ray, **AP and lateral**. What is the diagnosis? Where? How do you manage it?' },
+    'sk-ent-instr': { t: 'ENT instrument' },
+    'dx-fundus': { t: 'Two fundus photos', sc: 'Two scenarios with fundus photographs. Describe each, give the diagnosis, then answer the questions.' },
+    'dx-leukocoria': { t: 'Picture of a child’s eyes', sc: 'Look at the picture of a child’s eyes. Name the sign, then answer the questions.' },
+    'dx-csf': { t: 'Lumbar puncture results', sc: 'You are given CSF results. Interpret them and name the likely organism.' },
+    'dx-tft': { t: 'Endocrine blood results', sc: 'TSH **< 0.01 mIU/L** (0.4–4.0), free T4 **45 pmol/L** (10–22), free T3 **14 pmol/L** (3–7).' + ex, q: { 3: 'How is the commonest cause treated?' } },
+    'dx-pth': { t: 'Endocrine blood results', sc: 'Calcium **2.95 mmol/L** (2.2–2.6), phosphate **0.7 mmol/L** (0.8–1.5), PTH **14 pmol/L** (1.6–6.9).' + ex, q: { 0: 'What is the diagnosis, and what causes it?' }, a: { 0: '**Primary hyperparathyroidism.**' } },
+    'dx-abi': { t: 'Vascular test', sc: 'You are shown how a test is done, then given data to interpret.', q: { 2: 'What gives a falsely normal or high result?' } },
+    'dx-breast-pics': { t: 'Breast pictures', sc: 'After the breast examination you are shown **two pictures**. Describe them, then give your differential and next steps. *The original pictures were not in the batch files.*' },
+    'dx-burns': { t: 'Burn picture' }
+  };
+  const PIC = { 'sk-uws': [0, 1], 'dx-ent-nose': [1], 'dx-abi': [0, 1], 'dx-pft': [0], 'sk-suture': [2, 3, 5], 'sk-airway': [1], 'dx-breast-pics': [0] };
+  for (const [id, r] of Object.entries(R)) { if (!OSCE.ppd[id]) console.warn('practice text: unknown item', id); else OSCE.ppd[id].pr = r; }
+  for (const [id, xs] of Object.entries(PIC)) xs.forEach(i => { const m = OSCE.ppd[id].img[i]; m.p = m.src.replace('assets/pp/', 'assets/pp/p/'); });
+  OSCE.ppd['sk-lines'].img.forEach(m => { m.palt = 'Drawing of a procedure'; }); OSCE.ppd['sk-ortho'].img[2].palt = 'Diagram of a procedure';
+  OSCE.ppd['dx-stone'].img[1].palt = 'Diagram'; OSCE.ppd['sk-uws'].img[0].palt = 'Photo of a device'; OSCE.ppd['dx-breast-pics'].img[0].palt = 'Photo of a training model';
+  OSCE.ppd['dx-breast-pics'].groups && (OSCE.ppd['dx-breast-pics'].groups[0].n = 'Picture');
+}
+
+}
+</script>
+<script>/* m3-notes.js */
+{
+/* Correction labels and our own additions on the past-paper items. HANDOFF §11.
+   note = { at: 'q<i>' | 'i<i>' | 'it<i>' | 'add<i>' | 'trap<i>', k: 'fix' (our mistake) | 'src' (mistake in the previous-year file) | 'gap' (the file gave no answer; ours), was, now, ref }.
+   vids = { y, l, ch, by: 'add' (we added it) | 'src' (linked in the batch file), from }. Titles checked on 22 Dec 2026. */
+{
+  const X = id => OSCE.ppd[id], N = (id, ...ns) => { X(id).notes = (X(id).notes || []).concat(ns); }, V = (id, ...vs) => { X(id).vids = vs; };
+
+  /* ---- 1. Our mistakes ---- */
+  X('dx-cxr').img[2].spot = '**Large right pleural effusion**: dense opacity of the right lower zone with a meniscus, loss of the right costophrenic angle and hemidiaphragm.';
+  N('dx-cxr', { at: 'i2', k: 'fix', was: 'Left pleural effusion.', now: 'Right pleural effusion.', why: 'The 215 file only says “pleural effusion”. We wrote the wrong side.', ref: 'The film itself; 215 OSCE stations (MED221); BTS Guideline for pleural disease (2023)' });
+
+  N('dx-ent-fb', { at: 'i0', k: 'fix', was: 'The AP film was shown upside down.', now: 'Turned the right way up: the R marker is on the left of the picture and the heart points to the right of the picture.', why: 'It was turned wrongly when we took it out of the 220 file.', ref: '220 End of Year OSCE stations (MED221)' });
+
+  X('dx-renal-signs').img[0].spot = '**Muehrcke’s lines**: pairs of white bands across the nail that do not move as the nail grows and fade when you press: **low albumin** (nephrotic syndrome, liver disease, malnutrition).';
+  X('dx-renal-signs').groups[0].t = 'Muehrcke’s lines (low albumin)';
+  X('dx-renal-signs').qs[0].a = '• **This picture: Muehrcke’s lines**: paired white bands across the nail, from **low albumin** (nephrotic syndrome).\n' + X('dx-renal-signs').qs[0].a;
+  X('dx-renal-signs').qs[0].ref += '; Muehrcke RC, BMJ 1956;1:1327';
+  N('dx-renal-signs', { at: 'q0', k: 'fix', was: 'Half-and-half (Lindsay) nails or leukonychia.', now: 'Muehrcke’s lines (two white bands across each nail).', why: 'The picture is from the 222 checklist, but the wrong name was ours.', ref: 'Muehrcke RC. The finger-nails in chronic hypoalbuminaemia. BMJ 1956;1:1327' });
+
+  X('dx-bladder-rupture').img[2].spot = '**Cystogram B: intraperitoneal rupture.** Contrast has spread above the bladder, between the loops of bowel.';
+  X('dx-bladder-rupture').groups[1].t = 'A and drawing: extraperitoneal rupture. B: intraperitoneal rupture';
+  X('dx-bladder-rupture').qs[1].a += ' **Cystogram B** is the other choice: contrast around the bowel loops above the bladder fits an **intraperitoneal** rupture.';
+  N('dx-bladder-rupture', { at: 'q1', k: 'gap', was: 'The page said “decide” for Cystogram B and never gave the answer.', now: 'Cystogram B fits an intraperitoneal rupture.', why: 'The 214 file shows both films and only names the station’s diagnosis (extraperitoneal). This is our reading of B.', ref: 'EAU Guidelines on Urological Trauma' });
+
+  { const it = X('sk-ortho-instr').instr, fix = it.find(i => /^External fixator/.test(i.name)), dcp = it.find(i => /^Dynamic compression/.test(i.name)), kw = it.find(i => /^Kirschner/.test(i.name));
+    fix.img = 'assets/pp/ortho-15.jpg'; dcp.img = 'assets/pp/ortho-11.jpg'; kw.img = 'assets/pp/ortho-14k.jpg'; dcp.credit = kw.credit = fix.credit;
+    N('sk-ortho-instr', { at: 'it' + it.indexOf(fix), k: 'fix', was: 'The photo showed a plate on the bone.', now: 'The photo shows the external fixator: pins joined by a bar outside the bone.', why: 'We put the wrong photo here. The 221 file has it right.', ref: 'Orthopaedic skills lab (MED221)' },
+      { at: 'it' + it.indexOf(dcp), k: 'fix', was: 'No photo.', now: 'The plate photo from the 221 file, which we had put on the external fixator.', ref: 'Orthopaedic skills lab (MED221)' },
+      { at: 'it' + it.indexOf(kw), k: 'fix', was: 'No photo.', now: 'The photo from the K-wire row of the 221 file.', ref: 'Orthopaedic skills lab (MED221)' }); }
+
+  { const x = X('dx-ent-ear'); x.qs.push({ past: 1, q: 'Is it the right or the left ear?', a: 'The 220 file asks this but **gives no answer**, and in this picture the landmarks are lost, so we cannot say for sure. In the exam, use the landmarks: the **handle of the malleus points down and back**, and the **light reflex** is antero-inferior, at about **5 o’clock in a right ear** and **7 o’clock in a left ear**.', ref: '220 End of Year OSCE stations (MED221); Scott-Brown’s Otorhinolaryngology, 8th ed.' });
+    x.groups[0].q.push(x.qs.length - 1); 
+    N('dx-ent-ear', { at: 'q' + (x.qs.length - 1), k: 'gap', was: 'This question was missing from the page.', now: 'Added, with how to tell the side. The side of this picture stays unknown.', why: 'The 220 file asks it without an answer.', ref: '220 End of Year OSCE stations (MED221)' }); }
+
+  /* ---- 2. Mistakes in the previous-year files ---- */
+  N('dx-rlq', { at: 'q1', k: 'src', was: 'High white cells, “monocytes”, ESR.', now: 'High white cells with neutrophilia, and CRP.', from: '215 OSCE stations (MED221)', ref: 'WSES Jerusalem guidelines: acute appendicitis (2020)' });
+  N('sk-ng', { at: 'q0', k: 'src', was: 'Push air in and listen over the stomach (“whoosh” test) to confirm the position.', now: 'pH of the aspirate 1–5.5, or a chest X-ray. The whoosh test is not safe.', from: 'Nasogastric tube skills lab (MED221)', ref: 'NHS Improvement Patient Safety Alert (2016)' });
+  N('sk-la', { at: 'add0', k: 'src', was: 'Lidocaine “only blocks pain, not sensation”.', now: 'It blocks all sensory fibres, pain first. Pressure may still be felt.', from: 'Local anaesthesia skills lab (MED221)', ref: 'BNF' });
+  N('sk-preop', { at: 'q1', k: 'src', was: 'Milk at 11 am, so surgery at 4 pm.', now: '3 pm after breast milk (4 hours), 5 pm after formula (6 hours).', from: 'Preoperative assessment summary (MED223)', ref: 'ASA Practice guidelines for preoperative fasting (2023)' },
+    { at: 'q4', k: 'src', was: 'Dantrolene 1.5 g/kg/h.', now: 'Dantrolene 2.5 mg/kg IV, then 1 mg/kg repeats.', from: 'Preoperative assessment summary (MED223)', ref: 'Association of Anaesthetists: Malignant hyperthermia (2020)' },
+    { at: 'add0', k: 'src', was: 'Stop the contraceptive pill 3 months before surgery.', now: 'Stop an oestrogen-containing pill 4 weeks before.', from: 'Preoperative assessment summary (MED223)', ref: 'NICE NG89' });
+  N('sk-breast-biopsy', { at: 'add0', k: 'src', was: 'Microcalcification on the mammogram: next step MRI.', now: 'Next step: stereotactic (mammogram-guided) biopsy.', from: '220 End of Year OSCE stations (MED221)', why: 'If your examiner follows the old station, MRI was the expected answer.', ref: 'ACR BI-RADS Atlas, 5th ed.; NICE NG101' });
+  N('sk-ortho-instr', { at: 'q1', k: 'src', was: 'Milwaukee brace above T4, Boston brace below T4.', now: 'The dividing level in textbooks is about T7.', from: 'Orthopaedic skills lab (MED221)', ref: 'Apley & Solomon’s System of Orthopaedics and Trauma, 10th ed.' });
+  N('dx-stone', { at: 'q4', k: 'src', was: 'Antispasmodics, painkillers and “good hydration”.', now: 'NSAID first. Antispasmodics do not help, and extra fluid does not push the stone out.', from: '215 OSCE stations (MED221)', ref: 'NICE NG118' });
+  N('dx-mr-valve', { at: 'q0', k: 'src', was: 'Treat by valve replacement.', now: 'Repair if a durable repair is possible, replacement if not.', from: '218 1st semester OSCE stations (MED221)', why: 'More an older answer than a wrong one: for a rheumatic valve, replacement is still common.', ref: 'ESC/EACTS Guidelines for valvular heart disease (2021)' });
+  { const t = X('dx-cxr').traps, i = t.findIndex(l => /IgA/.test(l));
+    if (i >= 0) { t[i] = 'For **asthma**, ask for FeNO or blood eosinophils, spirometry with reversibility, and a peak flow diary.';
+      N('dx-cxr', { at: 'trap' + i, k: 'src', was: 'Asthma tests: PFT, X-ray, CBC, serum IgA.', now: 'IgA is not an asthma test (IgE was probably meant). CBC is useful only for the eosinophil count.', from: '215 OSCE stations (MED221)', ref: 'BTS/NICE/SIGN Asthma guideline NG245 (2024)' }); } }
+
+  /* ---- 3. Skill-lab videos ---- */
+  const GM = 'Geeky Medics';
+  V('sk-uws', { y: 'ZDOzdodWLeY', l: 'Chest drains and suction: how a three-chamber drain works', ch: 'Alfred ICU', by: 'add' });
+  V('sk-la', { y: 'lUVqKAMasDg', l: 'Infiltration of local anaesthetic', ch: 'TeachMeSurgery', by: 'src', from: 'Local anaesthesia skills lab (MED221)' });
+  V('sk-suture', { y: '67sPSqOw-7g', l: 'How to suture: the interrupted suture', ch: 'Dr Gill', by: 'add' });
+  V('sk-ng', { y: 'WZvIw0SnYrE', l: 'Nasogastric tube insertion', ch: GM, by: 'src', from: 'Nasogastric tube skills lab (MED221)' });
+  V('sk-airway', { y: '7NNe_Qje3yg', l: 'Head tilt and jaw thrust', ch: GM, by: 'src', from: 'Anaesthesia skills lab (MED221)' }, { y: 'cF2PZ5NpcLA', l: 'Oropharyngeal airway', ch: GM, by: 'src', from: 'Anaesthesia skills lab (MED221)' }, { y: '_hri0MCSFYM', l: 'Nasopharyngeal airway', ch: GM, by: 'src', from: 'Anaesthesia skills lab (MED221)' });
+  V('sk-lines', { y: 'vE99rZ7JT3Q', l: 'Intravenous cannulation', ch: GM, by: 'src', from: 'Anaesthesia skills lab (MED221)' }, { y: 'RAD5zsPNk7g', l: 'Allen’s test', ch: 'Houston Methodist DeBakey', by: 'add' });
+  V('sk-oxygen', { y: '1BZXEL7a0TA', l: 'Oxygen delivery devices and their flow rates', ch: 'Level Up RN', by: 'add' });
+  V('sk-dipstick', { y: 'Kg-8D7_3R3w', l: 'Urinalysis: urine dipstick test', ch: GM, by: 'src', from: 'Urology skill lab (MED222)' });
+  V('sk-catheter', { y: 'hKiakPX6AdQ', l: 'Male catheterisation', ch: GM, by: 'add' }, { y: 'fGCwMWod3BM', l: 'Female catheterisation', ch: GM, by: 'add' });
+  V('sk-testis-model', { y: 'KzOEc7X6RQw', l: 'Testicular examination', ch: GM, by: 'add' });
+  V('sk-ortho', { y: 'StWrwmulMh4', l: 'Applying a Thomas splint', ch: 'EMbeds', by: 'src', from: 'Orthopaedic skills lab (MED221)' }, { y: '7BEZTVqUBe0', l: 'Thomas splint and skin traction', ch: 'Kinetec', by: 'add' });
+  V('sk-ent-instr', { y: 'UvOcBxhdIVc', l: 'Otoscopy and tuning-fork tests', ch: GM, by: 'add' });
+  V('sk-glucometer', { y: 'AyDHP9puCag', l: 'Blood glucose measurement', ch: GM, by: 'add' });
+  V('sk-breast-biopsy', { y: '-PYKLe4R3tU', l: 'Ultrasound-guided core-needle breast biopsy', ch: 'Oncolex', by: 'add' });
+}
+
+}
+</script>
 <script>/* zz-finalize.js */
 {
 /* Runs last: attaches mandatory investigation/management questions to mocks. */
@@ -13116,6 +13335,10 @@ const ROT = id => D.rots.find(r => r.id === id);
 const NEWC = (o) => o && o.n223 ? `<span class="chip cyan">${typeof LANG !== 'undefined' && LANG === 'ar' ? 'جديد · ملخص ريما 223' : 'NEW · Reema 223'}</span>` : '';
 const NC = (o) => o && o.n223 ? ' n223' : '';
 const figHtml = (imgs) => (imgs || []).map(f => `<figure class="fig"><img src="${esc(f.src)}" alt="${esc(f.alt || '')}" loading="lazy" referrerpolicy="no-referrer"${f.alt2 ? ` data-alt2="${esc(f.alt2)}"` : ''} onerror="if(this.dataset.alt2&&!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.alt2}else{this.closest('figure').style.display='none'}"><figcaption class="small muted">${f.alt ? esc(f.alt) + ' · ' : ''}${/wikimedia/.test(f.src) ? 'Image: ' : ''}${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.credit || 'Wikimedia Commons')}</a>` : esc(f.credit || '')}${f.license ? ' · ' + esc(f.license) : ''}${/wikimedia/.test(f.src) ? ' · Wikimedia Commons' : ''}</figcaption></figure>`).join('');
+/* Year labels: in which batches this History / Examination station came up (src/data/m1-past-years.js) */
+const cameYears = id => (D.came[id] || []).map(e => e.y);
+const cameChip = id => cameYears(id).length ? `<span class="chip yr came1">Came up in ${cameYears(id).join(', ')}</span>` : '';
+const cameHtml = id => cameYears(id).length ? `<details class="came"><summary><span class="chip yr came1">Came up in ${cameYears(id).join(', ')}</span><span class="small muted">what was asked</span></summary><div>${D.came[id].map(e => `<div class="cl"><b>${esc(e.y)}</b><div>${esc(e.w)}<div class="small muted">${e.s.map(k => esc(D.cameSrc[k])).join(' · ')}</div></div></div>`).join('')}<p class="small muted">4th-year stations only, from the previous-year files we have.</p></div></details>` : '';
 const stationsOf = (rot, kind) => D.order.map(ST).filter(s => s.rot === rot && (!kind || s.kind === kind));
 const mocksOf = st => D.mockOrder.map(id => D.mocks[id]).filter(m => m.st === st);
 const mocksOfRot = rot => D.mockOrder.map(id => D.mocks[id]).filter(m => ST(m.st) && ST(m.st).rot === rot);
@@ -13218,7 +13441,7 @@ function vProfiles() {
 const storageLine = () => Store.ok ? 'Progress is saved in this browser on this device only (local storage for this page) — it does not sync between iPads, so use Backup to move a profile.' : 'This view cannot save to device storage, so progress will be lost when you close it. Use Backup → Copy before leaving.';
 
 function vHome() {
-  const p = P(), r = recommend(p), miss = openMissed(p);
+  const p = P(), r = recommend(p), miss = openMissed(p).concat(ppMiss(p));
   const last = p.last && p.last.st && ST(p.last.st);
   return bar('OSCE V2', '4th year · ' + p.name) + `<main class="fade">${whatsNew()}
   ${Store.msg ? `<div class="callout amb">${esc(Store.msg)}</div>` : ''}
@@ -13226,7 +13449,7 @@ function vHome() {
   <div class="grid3">
     <button class="big g" data-act="continue"><b>Continue studying</b><span>${last ? `Continue where I stopped: ${esc(last.title)} · ${esc({ learn: 'Learn', rehearse: 'Rehearse', mock: 'Mock' }[p.last.mode] || 'Learn')}` : esc(r.t)}</span></button>
     <button class="big" data-act="partner"><b>Practice with a partner</b><span>Blind mock station on one iPad: pass, play the patient, score, debrief.</span></button>
-    <button class="big" data-act="review"><b>Review missed items</b><span>${miss.length ? `${miss.length} item${miss.length > 1 ? 's' : ''} waiting from your mocks` : 'Nothing missed yet — do a mock first'}</span></button>
+    <button class="big" data-act="review"><b>Review missed items</b><span>${miss.length ? `${miss.length} item${miss.length > 1 ? 's' : ''} waiting from your mocks and past papers` : 'Nothing missed yet — do a mock first'}</span></button>
   </div>
   <div class="card tint"><div class="small muted" style="font-weight:800">Recommended next</div><div style="font-size:20px;font-weight:800;margin:2px 0">${esc(r.t)}</div><div class="muted">${esc(r.d)}</div>
   <button class="btn pri" style="margin-top:10px" data-act="rec">Go</button></div>
@@ -13257,7 +13480,7 @@ function vList() {
   const rt = ROT(S.rot), p = P(), list = stationsOf(rt.id, S.kind);
   return bar(kindName(S.kind), rt.name) + `<main class="fade"><h2>${esc(kindName(S.kind))}</h2>
   ${rt.focus && S.kind === 'hx' ? `<div class="callout blu">${fmt(rt.focus)}</div>` : ''}
-  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${NEWC(s)}${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
+  <div class="list">${list.map(s => `<button class="item" data-act="openst" data-id="${s.id}"><span class="grow"><span class="t">${esc(s.title)}</span><span class="d" style="display:block">${esc(s.sub || '')}</span><span class="badges">${cameChip(s.id)}${NEWC(s)}${chipFor(p, s)}</span></span>${I.chev}</button>`).join('')}</div></main>`;
 }
 
 /* ----- station ----- */
@@ -13278,7 +13501,7 @@ function srcLine(s) {
   return `<p class="small muted">Source: ${s.src.map(esc).join(' · ')}${s.tag === 'supplement' ? ' · <b>Supplementary teaching</b> (not in your supplied sources)' : ''}</p>`;
 }
 function head(s) {
-  return `<h2>${esc(s.title)} ${NEWC(s)}</h2>${srcLine(s)}
+  return `<h2>${esc(s.title)} ${NEWC(s)}</h2>${cameHtml(s.id)}${srcLine(s)}
   <div class="card tint"><div class="small" style="font-weight:800">Typical door instruction</div><div class="door" style="font-size:18px">${fmt(s.door)}</div><div class="small muted" style="margin-top:6px">${s.time || 8} minutes · ${esc(s.kind === 'hx' ? 'history station' : 'examination station')}</div></div>
   <p>${fmt(s.intro)}</p>
   ${s.focus ? `<div class="callout blu"><b>How this station's focus differs</b>${fmt(s.focus)}</div>` : ''}
@@ -13383,10 +13606,10 @@ function learnEx(s, p) {
   ${tail(s)}`;
 }
 function rapid(s) {
-  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
+  if (s.kind === 'hx') return `<h2>${esc(s.title)} — rapid checklist</h2>${cameHtml(s.id)}<ol class="rapid">${steps(s).map(st => `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : `<ul>${(st.q || []).filter(q => q.p === 1 || (st.q || []).length <= 3).map(q => `<li>${fmt(q.en)}</li>`).join('')}</ul>`}</li>`).join('')}</ol>
    ${s.ddx ? `<h3>Differentials</h3><ul>${s.ddx.map(r => `<li><b>${esc(r.dx)}</b>: ${fmt(r.for)}</li>`).join('')}</ul>` : ''}${s.short ? `<h3>If short on time</h3><ol>${s.short.map(x => `<li>${fmt(x)}</li>`).join('')}</ol>` : ''}`;
   let ph = '';
-  return `<h2>${esc(s.title)} — rapid checklist</h2><ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
+  return `<h2>${esc(s.title)} — rapid checklist</h2>${cameHtml(s.id)}<ol class="rapid">${steps(s).map(st => { const h = st.ph && st.ph !== ph ? `<li class="ph">${esc(st.ph)}</li>` : ''; ph = st.ph || ph; return h + `<li class="${NC(st).trim()}"><b>${esc(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`; }).join('')}</ol>
   ${s.present && s.present.normal ? `<h3>Normal presentation</h3><p>${fmt(s.present.normal)}</p>` : ''}`;
 }
 
@@ -13640,13 +13863,15 @@ function vReview() {
   const p = P(), miss = openMissed(p);
   const by = {}; miss.forEach(x => (by[x.st] = by[x.st] || []).push(x));
   return bar('Review missed items', p.name) + `<main class="fade"><h2>Review missed items</h2><p class="muted">Items you missed or only partly did in mocks. An item clears itself when you score Done on it in a later mock, or you can clear it yourself.</p>
+  ${ppMissHtml(p)}
   ${Object.keys(by).length ? Object.entries(by).map(([st, xs]) => `<div class="card"><div class="row" style="justify-content:space-between"><h4 style="margin:0">${esc(ST(st).title)} <span class="small muted">· ${esc(ROT(ST(st).rot).name)}</span></h4><button class="btn pri" data-act="rehst" data-st="${st}">Rehearse these</button></div>
-   ${xs.map(x => { const c = D.mocks[x.mock].check.find(c => c.id === x.item) || {}; return `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${fmt(x.t)}</b> ${x.safety ? '<span class="safe">Safety</span>' : ''} <span class="chip">${x.partial ? 'partial' : 'missed'} ×${x.n}</span><div class="small muted">${esc(caseTitle(D.mocks[x.mock]))} · ${fdate(x.last)}</div><div class="small">${fmt(c.why || '')}</div><div class="row" style="margin-top:6px">${x.step && stepOf(ST(st), x.step) ? `<button class="btn" data-act="gostepst" data-st="${st}" data-id="${x.step}">Open lesson step</button>` : ''}<button class="btn ghost" data-act="clearmiss" data-k="${x.mock}::${x.item}">I've got this now</button></div></div>`; }).join('')}</div>`).join('') : '<div class="card"><p>No open missed items.</p><button class="btn pri" data-act="partner">Do a mock</button></div>'}</main>`;
+   ${xs.map(x => { const c = D.mocks[x.mock].check.find(c => c.id === x.item) || {}; return `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${fmt(x.t)}</b> ${x.safety ? '<span class="safe">Safety</span>' : ''} <span class="chip">${x.partial ? 'partial' : 'missed'} ×${x.n}</span><div class="small muted">${esc(caseTitle(D.mocks[x.mock]))} · ${fdate(x.last)}</div><div class="small">${fmt(c.why || '')}</div><div class="row" style="margin-top:6px">${x.step && stepOf(ST(st), x.step) ? `<button class="btn" data-act="gostepst" data-st="${st}" data-id="${x.step}">Open lesson step</button>` : ''}<button class="btn ghost" data-act="clearmiss" data-k="${x.mock}::${x.item}">I've got this now</button></div></div>`; }).join('')}</div>`).join('') : ppMiss(p).length ? '' : '<div class="card"><p>No open missed items.</p><button class="btn pri" data-act="partner">Do a mock</button></div>'}</main>`;
 }
 function vProgress() {
   const p = P();
   return bar('My progress', p.name) + `<main class="fade"><h2>${esc(p.name)} — progress</h2><p class="muted">“Lesson completed” and “performed in a mock” are tracked separately: opening a lesson never counts as a demonstrated skill.</p>
   <div class="scroll"><table><thead><tr><th>Rotation</th><th>Lessons completed</th><th>Rehearsed</th><th>Performed in mock</th><th>Mock attempts</th></tr></thead><tbody>${D.rots.map(r => { const all = stationsOf(r.id); return `<tr><td><b>${esc(r.name)}</b></td><td>${all.filter(s => lessonDone(p, s.id)).length}/${all.length}</td><td>${all.filter(s => p.reh[s.id]).length}</td><td>${all.filter(s => attemptsFor(p, s.id).length).length}/${all.length}</td><td>${p.attempts.filter(a => ST(a.st) && ST(a.st).rot === r.id).length}</td></tr>`; }).join('')}</tbody></table></div>
+  <h3>Past papers: data interpretation and skill lab</h3><div class="scroll"><table><thead><tr><th>Rotation</th><th>Practised</th><th>Last score</th><th>Still missed</th></tr></thead><tbody>${D.rots.filter(r => ppOf(r.id).length).map(r => { const xs = ppOf(r.id), d = xs.map(x => (p.pp || {})[x.id]).filter(Boolean), n = d.reduce((a, b) => a + b.n, 0); return `<tr><td><b>${esc(r.name)}</b></td><td>${d.length}/${xs.length}</td><td>${n ? `${d.reduce((a, b) => a + b.ok, 0)}/${n}` : '—'}</td><td>${ppMiss(p).filter(m => m.x.rot === r.id).length || '—'}</td></tr>`; }).join('')}</tbody></table></div>
   <h3>Recent mock attempts</h3><div class="list">${p.attempts.slice(-20).reverse().map(attemptItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
 function vCurr() {
@@ -13729,6 +13954,7 @@ function mergeProfile(a, b) {
   for (const [k, v] of Object.entries(b.lessons)) { const c = a.lessons[k]; if (!c) a.lessons[k] = v; else { c.seen = Object.assign({}, v.seen, c.seen); if (v.done && (!c.done || v.done < c.done)) c.done = v.done; } }
   for (const [k, v] of Object.entries(b.reh)) if (!a.reh[k] || a.reh[k].ts < v.ts) a.reh[k] = v;
   for (const [k, v] of Object.entries(b.missed)) if (!a.missed[k] || (a.missed[k].last || 0) < (v.last || 0)) a.missed[k] = v;
+  a.pp = a.pp || {}; for (const [k, v] of Object.entries(b.pp || {})) if (!a.pp[k] || (a.pp[k].ts || 0) < (v.ts || 0)) a.pp[k] = v;
   if (b.last && (!a.last || a.last.ts < b.last.ts)) a.last = b.last;
 }
 
@@ -13750,56 +13976,98 @@ function vPPList() {
   const rt = ROT(S.rot), list = ppOf(rt.id, S.kind);
   return bar(PPKIND(S.kind), rt.name) + `<main class="fade"><h2>${esc(PPKIND(S.kind))} ${VIOC}</h2>
   <p class="muted">${S.kind === 'dx' ? 'Pictures, X-rays and results shown in past OSCEs, with the questions asked.' : 'Procedures and instruments from past OSCEs and the skill labs.'} Every item says which batches it came from.</p>
+  <p><button class="btn viob wide" data-act="pprand"><b>Practice one at random</b><span class="small">You will not see its name or diagnosis first</span></button></p>
   <div class="list">${list.map(ppItem).join('') || '<p class="muted">None yet.</p>'}</div></main>`;
 }
+/* Labels: whose mistake a correction fixes, and what we added ourselves. HANDOFF §11 */
+const NK = { fix: ['Fixed: our mistake', 'Our mistake, not the batch file’s.'], src: ['Fixed: error in the batch file', 'The mistake is in the previous-year file'], gap: ['Answer added by us', 'The previous-year file gives no answer. This one is ours.'] };
+const ADDC = '<span class="chip addc">Added by us</span>';
+const noteHtml = n => `<details class="hint h-${n.k}"><summary>${NK[n.k][0]}</summary><div><div><b>Before:</b> ${esc(n.was)}</div><div><b>Now:</b> ${esc(n.now)}</div>${n.why ? `<div>${esc(n.why)}</div>` : ''}<div class="small muted">${esc(NK[n.k][1])}${n.from ? `: ${esc(n.from)}.` : ''}${n.ref ? ` Ref: ${esc(n.ref)}` : ''}</div></div></details>`;
+const notesAt = (x, at) => (x.notes || []).filter(n => n.at === at).map(noteHtml).join('');
+const ppFigs = (x, idx) => idx.map(i => figHtml([x.img[i]]) + (/Similar picture/.test(x.img[i].alt || '') ? `<div>${ADDC}</div>` : '') + notesAt(x, 'i' + i)).join('');
+/* Neutral views for practice and the spot test (src/data/m2-pp-practice.js): no titles, captions or printed answers */
+const blind = im => ({ src: im.p || im.src, alt2: im.p ? '' : im.alt2, alt: im.palt || (im.alt || '').replace(/ \((labelled|arrows?)[^)]*\)/, ''), credit: 'credit in the study view' });
+const prQ = (x, i) => (x.pr && x.pr.q && x.pr.q[i]) || x.qs[i].q;
+const prA = (x, i) => (x.pr && x.pr.a && x.pr.a[i] ? x.pr.a[i] + '\n' : '') + x.qs[i].a;
+const prT = x => (x.pr && x.pr.t) || x.title;
+const ppAns = (x, i, prac) => `${fmt(prac ? prA(x, i) : x.qs[i].a)}${x.qs[i].ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(x.qs[i].ref)}</div>` : ''}${notesAt(x, 'q' + i)}`;
+const MOREC = '<span class="chip addc">Added by us · could also be asked</span> ';
 /* Past-paper questions: each in its own violet box. Sections (x.groups) put each picture with its own questions. */
-function ppQBox(x, i, prac) {
-  const q = x.qs[i], ref = q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : '';
-  return prac
-    ? `<div class="ppq ppqb"><div class="t">${fmt(q.q)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="tp">Show answer</button><div class="ans hide">${fmt(q.a)}${ref}</div></div>
-      <div class="row" style="margin-top:6px"><button class="btn sm${S.ppPrac.marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${S.ppPrac.marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div></div>`
-    : `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${ref}</div></div></div>`;
-}
-function ppQList(x, idx, prac) {
-  const qs = x.qs || [], ok = i => prac ? qs[i].past : true;
-  return idx.filter(i => qs[i] && qs[i].past && ok(i)).concat(idx.filter(i => qs[i] && !qs[i].past && ok(i))).map(i => ppQBox(x, i, prac)).join('');
+const ppQBox = (x, i) => `<div class="ppqb${x.qs[i].past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${x.qs[i].past ? '' : MOREC}${fmt(x.qs[i].q)}</span><span class="muted small">tap</span></button><div class="ans hide">${ppAns(x, i)}</div></div></div>`;
+const ppOrd = (x, idx) => idx.filter(i => x.qs[i] && x.qs[i].past).concat(idx.filter(i => x.qs[i] && !x.qs[i].past));
+const ppQList = (x, idx) => ppOrd(x, idx).map(i => ppQBox(x, i)).join('');
+/* One question at a time: the next one opens after this one is answered (its wording can give this answer away). */
+function ppChain(x, idx, st, marks) {
+  let locked = false;
+  return idx.map((i, k) => {
+    if (locked) return `<button class="pplock" data-act="ppunlock" data-i="${i}">Question ${k + 1} <span class="small">opens after question ${k}, or tap to open it now</span></button>`;
+    const open = !!st.open[i], q = x.qs[i]; if (!open && !(marks && marks[i])) locked = !(k + 1 < idx.length && st.un[idx[k + 1]]);
+    return `<div class="ppq ppqb${q.past ? '' : ' more'}"><div class="t">${q.past ? '' : MOREC}${idx.length > 1 ? k + 1 + '. ' : ''}${fmt(prQ(x, i))}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="ppans" data-i="${i}" aria-expanded="${open}">${open ? 'Hide answer' : 'Show answer'}</button></div>${open ? `<div class="ans">${ppAns(x, i, true)}</div>` : ''}
+      ${marks ? `<div class="row" style="margin-top:6px"><button class="btn sm${marks[i] === 'y' ? ' pri' : ''}" data-act="ppmark" data-i="${i}" data-v="y">✓ Got it</button><button class="btn sm${marks[i] === 'n' ? ' warnb' : ''}" data-act="ppmark" data-i="${i}" data-v="n">✗ Missed</button></div>` : ''}</div>`;
+  }).join('');
 }
 function ppGroups(x) {
   if (!(x.img || []).length) return [];
   return x.groups || [{ n: x.img.length > 1 ? 'Pictures' : 'Picture', t: x.title, img: x.img.map((_, i) => i), q: (x.qs || []).map((_, i) => i) }];
 }
-function ppQs(x, prac) {
+const ppReveal = (x, g) => `<div class="card tint ppwhat"><div class="small muted" style="font-weight:800">What it shows</div><div style="font-weight:800;font-size:18px">${esc(g.t)}</div>${g.img.map(i => `${x.img[i].p ? figHtml([x.img[i]]) : ''}${x.img[i].spot ? `<div style="margin-top:4px">${fmt(x.img[i].spot)}</div>` : ''}${notesAt(x, 'i' + i)}`).join('')}</div>`;
+function ppQs(x) {
   const qs = x.qs || [], gs = ppGroups(x), used = new Set(gs.flatMap(g => g.q));
-  let h = gs.map(g => `<div class="ppgrp"><div class="pplab">${esc(g.n)}${prac ? '' : ` <span class="ppans">· ${esc(g.t)}</span>`}</div>${figHtml(g.img.map(i => x.img[i]))}${g.q.length ? `<div class="small muted" style="font-weight:800;margin-top:6px">Questions on ${esc(g.n.toLowerCase())}</div>${ppQList(x, g.q, prac)}` : ''}</div>`).join('');
+  let h = gs.map(g => `<div class="ppgrp"><div class="pplab">${esc(g.n)} <span class="ppans">· ${esc(g.t)}</span></div>${ppFigs(x, g.img)}${g.q.length ? `<div class="small muted" style="font-weight:800;margin-top:6px">Questions on ${esc(g.n.toLowerCase())}</div>${ppQList(x, g.q)}` : ''}</div>`).join('');
   const rest = qs.map((_, i) => i).filter(i => !used.has(i)), past = rest.filter(i => qs[i].past), more = rest.filter(i => !qs[i].past);
-  if (past.length) h += `<h3>${gs.length ? 'Other questions asked in past papers' : 'Questions asked in past papers'}</h3>${ppQList(x, past, prac)}`;
-  if (more.length && !prac) h += `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions.</p>${ppQList(x, more, prac)}`;
+  if (past.length) h += `<h3>${gs.length ? 'Other questions asked in past papers' : 'Questions asked in past papers'}</h3>${ppQList(x, past)}`;
+  if (more.length) h += `<h3>Could also be asked</h3><p class="small muted">Not from the past papers: likely follow-up questions, written by us.</p>${ppQList(x, more)}`;
   return h;
+}
+function ppPracQs(x) {
+  const st = S.ppPrac, gs = ppGroups(x), used = new Set(gs.flatMap(g => g.q)), done = i => st.open[i] || st.marks[i];
+  const parts = gs.map((g, k) => { const idx = g.q.filter(i => x.qs[i] && x.qs[i].past), fin = idx.length ? idx.every(done) : st.rev[k];
+    return `<div class="ppgrp"><div class="pplab">${esc(g.n)}</div>${figHtml(g.img.map(i => blind(x.img[i])))}${idx.length ? ppChain(x, idx, st, st.marks) : (fin ? '' : `<p>Say what it is.</p><button class="btn sm" data-act="pprev" data-g="${k}">Reveal what it is</button>`)}${fin ? ppReveal(x, g) : ''}</div>`; });
+  const rest = x.qs.map((_, i) => i).filter(i => !used.has(i) && x.qs[i].past), gdone = gs.every(g => g.q.filter(i => x.qs[i] && x.qs[i].past).every(done));
+  return parts.join('') + (rest.length ? `<h3>${gs.length ? 'Other questions' : 'Questions'}</h3>${gdone || st.un.rest ? ppChain(x, rest, st, st.marks) : `<button class="pplock" data-act="ppunlock" data-i="rest">${rest.length} more <span class="small">open after the picture questions, or tap to open now</span></button>`}` : '');
+}
+/* Missed past-paper questions feed Review and Progress */
+const ppMiss = p => Object.entries(p.pp || {}).flatMap(([id, r]) => { const x = D.ppd[id]; return x ? (r.miss || []).filter(i => x.qs[i]).map(i => ({ x, i, ts: r.ts })) : []; });
+function ppMissHtml(p) {
+  const by = {}; ppMiss(p).forEach(m => (by[m.x.id] = by[m.x.id] || []).push(m));
+  return Object.keys(by).length ? `<h3>From past papers</h3>${Object.values(by).map(ms => `<div class="card"><div class="row" style="justify-content:space-between"><h4 style="margin:0">${esc(ms[0].x.title)} <span class="small muted">· ${esc(ROT(ms[0].x.rot).name)}</span></h4><button class="btn pri" data-act="ppagain" data-id="${ms[0].x.id}">Practice again</button></div>${ms.map(m => `${ppQBox(m.x, m.i)}<button class="btn ghost" data-act="ppgot" data-id="${m.x.id}" data-i="${m.i}">I've got this now</button>`).join('')}</div>`).join('')}<h3>From mocks</h3>` : '';
+}
+const ppVids = x => (x.vids || []).length ? `<h3>Watch it done</h3>${x.vids.map(v => `<div class="addbox vbox"><div class="row" style="align-items:center">${v.by === 'add' ? ADDC : '<span class="chip vio">Linked in the batch file</span>'}<b>${esc(v.l)}</b></div><div class="small muted">${esc(v.ch)} · YouTube${v.from ? ` · from ${esc(v.from)}` : ''} · checked 22 Dec 2026</div>
+  <div class="vplayer"><button class="btn" data-act="vplay" data-y="${esc(v.y)}" data-t="0">${I.play} Play here</button></div><a class="vid" href="https://www.youtube.com/watch?v=${esc(v.y)}" target="_blank" rel="noopener">Open video ↗</a></div>`).join('')}` : '';
+const ppWhose = `<details class="x"><summary>What is from past papers and what is ours?</summary><div><ul><li><span class="chip vio">Solid violet box</span> a question asked in a past paper or practised in a batch skill lab. The model answers are written by us from the reference under each one, unless it says “the past answer”.</li><li>${ADDC} our work, not from any previous year.</li><li><span class="chip hk-fix">Fixed: our mistake</span> we had it wrong. Tap to see what changed.</li><li><span class="chip hk-src">Fixed: error in the batch file</span> the previous-year file had it wrong.</li></ul><button class="btn sm" data-act="fixes">See every correction</button></div></details>`;
+function vFixes() {
+  const row = (x, n) => `<div class="cl"><div><a href="#" data-act="openpp" data-id="${x.id}"><b>${esc(x.title)}</b></a>${noteHtml(n).replace('<details', '<details open')}</div></div>`;
+  const all = D.ppOrder.map(PPI).flatMap(x => (x.notes || []).map(n => [x, n]));
+  return bar('Corrections', 'What changed, and whose mistake it was') + `<main class="fade"><h2>Corrections</h2>${[['fix', 'Our mistakes'], ['gap', 'Answers missing from the batch files'], ['src', 'Errors in the previous-year files']].map(([k, t]) => { const xs = all.filter(([, n]) => n.k === k); return xs.length ? `<h3>${t} (${xs.length})</h3><div class="card">${xs.map(a => row(...a)).join('')}</div>` : ''; }).join('')}</main>`;
 }
 function whatsNew() {
   const st = D.order.map(ST).filter(s => s.n223).length, mk = D.mockOrder.filter(id => D.mocks[id].n223).length, pp = D.ppOrder.length;
   return `<div class="card whatsnew"><div style="font-weight:800;font-size:18px">What’s new in OSCE V2 (Dec 2026)</div><ul>
   <li><span class="chip cyan">NEW · Reema 223</span> ${st} new lessons and ${mk} new mock cases from Reema’s 223 checklists, 4 new rotations (Dermatology, Anaesthesia, Plastic Surgery, Breast Surgery), in English and Arabic.</li>
-  ${pp ? `<li><span class="chip vio">NEW · Past papers</span> <b>Data interpretation</b> and <b>Skill lab</b> pages in each rotation: ${pp} items from batches 214–223 with the batch pictures and the questions asked, plus a <b>picture spot test</b> in each rotation.</li>` : ''}</ul></div>`;
+  ${pp ? `<li><span class="chip vio">NEW · Past papers</span> <b>Data interpretation</b> and <b>Skill lab</b> pages in each rotation: ${pp} items from batches 214–223 with the batch pictures and the questions asked, plus a <b>picture spot test</b> in each rotation.</li>` : ''}
+  <li><span class="chip yr">Came up in…</span> ${Object.keys(D.came).length} history and examination stations now show the batches they came up in. Tap to see what was asked.</li></ul><button class="btn sm" data-act="fixes">Corrections: what we fixed</button></div>`;
 }
 function vPP() {
   const x = PPI(S.pp); if (!x) return bar('Not found') + '<main><p>This item is not in the app.</p></main>';
   const prac = S.ppPrac, r = (P().pp || {})[x.id], lst = a => `<ul>${a.map(l => `<li>${fmt(l)}</li>`).join('')}</ul>`;
   if (prac) setTimeout(() => { clearInterval(ppTimer); const upd = () => { const el = $('#pptimer'); if (!el || !S.ppPrac) return clearInterval(ppTimer); const left = 360 - (now() - S.ppPrac.t0) / 1000; el.textContent = left >= 0 ? ftime(left) : '+' + ftime(-left); el.className = 'timer' + (left < 0 ? ' over' : left < 60 ? ' low' : ''); }; upd(); ppTimer = setInterval(upd, 500); }, 0);
-  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map(it => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}</div></div></div>`).join('')}</div>` : '';
+  const instr = (x.instr || []).length ? `<h3>${prac ? 'Name each instrument' : 'Instruments'}</h3><div class="instr">${x.instr.map((it, k) => `<div class="card icard">${figHtml(it.img ? [{ src: it.img, alt: '', credit: it.credit || '' }] : [])}<div class="topic"><button data-act="tp" aria-expanded="false">${it.img ? 'What is this?' : esc(it.name)}<span class="muted small">tap</span></button><div class="ans hide"><b>${esc(it.name)}</b>${it.uses ? `<div><b>Uses:</b> ${fmt(it.uses)}</div>` : ''}${it.ci ? `<div><b>Contraindications:</b> ${fmt(it.ci)}</div>` : ''}${it.comp ? `<div><b>Complications:</b> ${fmt(it.comp)}</div>` : ''}${it.note ? `<div>${fmt(it.note)}</div>` : ''}${notesAt(x, 'it' + k)}</div></div></div>`).join('')}</div>` : '';
   const body = prac
-    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Look at the picture, answer each question aloud, then show the answer and mark yourself.</p></div>
-      ${x.scenario ? `<div class="card door">${fmt(x.scenario)}</div>` : ''}${ppQs(x, true)}${instr}
+    ? `<div class="card tint"><div class="row" style="justify-content:space-between;align-items:center"><b>Practice · 6 minutes</b><span id="pptimer" class="timer">6:00</span></div><p class="small muted" style="margin:6px 0 0">Answer each question aloud, then show the answer and mark yourself. The next question opens after each answer.</p></div>
+      ${x.scenario ? `<div class="card door">${fmt((x.pr && x.pr.sc) || x.scenario)}</div>` : ''}${ppPracQs(x)}${instr}
       <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppdone">Finish and save</button><button class="btn" data-act="ppstudy">Back to study view</button></div>`
     : `${x.scenario ? `<div class="card door"><div class="small muted" style="font-weight:800">Scenario as given</div>${fmt(x.scenario)}</div>` : ''}
       ${(x.describe || []).length ? `<h3>How to ${x.kind === 'dx' ? 'describe and interpret it' : 'do it'}</h3>${lst(x.describe)}` : ''}
-      ${ppGroups(x).length ? '<h3>Pictures and their questions</h3>' : ''}${ppQs(x, false)}
+      ${ppGroups(x).length ? '<h3>Pictures and their questions</h3>' : ''}${ppQs(x)}
       ${(x.steps || []).length ? `<h3>Steps</h3><ol class="rapid">${x.steps.map(st => `<li><b>${fmt(st.t)}</b>${st.k ? ` — ${fmt(st.k)}` : ''}</li>`).join('')}</ol>` : ''}
+      ${ppVids(x)}
       ${instr}
-      ${(x.added || []).map(a => `<div class="addvio"><div class="addlab">Added information${a.t ? ' · ' + esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}</div>`).join('')}
-      ${(x.traps || []).length ? `<h3>Traps</h3>${lst(x.traps)}` : ''}
+      ${(x.added || []).map((a, k) => `<div class="addvio"><div class="addlab">${ADDC} ${a.t ? esc(a.t) : ''}</div>${fmt(a.body)}${a.ref ? `<div class="small muted" style="margin-top:4px">Ref: ${fmt(a.ref)}</div>` : ''}${notesAt(x, 'add' + k)}</div>`).join('')}
+      ${(x.traps || []).length ? `<h3>Traps</h3><ul>${x.traps.map((l, k) => `<li>${fmt(l)}${notesAt(x, 'trap' + k)}</li>`).join('')}</ul>` : ''}
       ${x.link && ST(x.link) ? `<p><button class="btn" data-act="openst" data-id="${x.link}">Open the related station: ${esc(ST(x.link).title)}</button></p>` : ''}
-      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn pri" data-act="ppprac">Practice this (6-minute timer)</button><button class="btn" data-act="pprand">Another one at random</button></div>
+      ${ppWhose}`;
+  if (prac) return bar(prT(x), `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(prT(x))}</h2>${body}</main>`;
   return bar(x.title, `${ROT(x.rot).name} › ${PPKIND(x.kind)}`) + `<main class="fade"><h2>${esc(x.title)} ${VIOC}</h2>
   ${x.sub ? `<p class="muted">${fmt(x.sub)}</p>` : ''}
   <div class="small" style="margin:-4px 0 6px">${x.asked && x.asked.length ? `<b>Asked in:</b> ${askedChips(x)}` : ''}</div>
@@ -13811,25 +14079,26 @@ function spotDeck(rot) {
   const deck = [];
   for (const x of D.ppOrder.map(PPI)) {
     if (rot && x.rot !== rot) continue;
-    ppGroups(x).forEach(g => deck.push({ imgs: g.img.map(i => x.img[i]), n: g.n, t: g.t, spot: g.img.map(i => x.img[i].spot).filter(Boolean), qs: g.q.map(i => x.qs[i]).filter(Boolean).sort((a, b) => (b.past ? 1 : 0) - (a.past ? 1 : 0)), title: x.title, id: x.id }));
-    (x.instr || []).filter(i => i.img).forEach(i => deck.push({ imgs: [{ src: i.img, credit: i.credit || '' }], n: 'Instrument', t: i.name, spot: [], qs: [{ past: 1, q: 'Name it. What is it used for?' + (i.ci ? ' Contraindications?' : '') + (i.comp ? ' Complications?' : ''), a: '**' + i.name + '**' + (i.uses ? '\n**Uses:** ' + i.uses : '') + (i.ci ? '\n**Contraindications:** ' + i.ci : '') + (i.comp ? '\n**Complications:** ' + i.comp : '') + (i.note ? '\n' + i.note : '') }], title: x.title, id: x.id }));
+    ppGroups(x).forEach(g => deck.push({ g, imgs: g.img.map(i => x.img[i]), n: g.n, t: g.t, q: ppOrd(x, g.q), qs: [], title: x.title, id: x.id }));
+    (x.instr || []).forEach((i, k) => i.img && deck.push({ it: k, imgs: [{ src: i.img, credit: i.credit || '' }], n: 'Instrument', t: i.name, spot: [], qs: [{ past: 1, q: 'Name it. What is it used for?' + (i.ci ? ' Contraindications?' : '') + (i.comp ? ' Complications?' : ''), a: '**' + i.name + '**' + (i.uses ? '\n**Uses:** ' + i.uses : '') + (i.ci ? '\n**Contraindications:** ' + i.ci : '') + (i.comp ? '\n**Complications:** ' + i.comp : '') + (i.note ? '\n' + i.note : '') }], title: x.title, id: x.id }));
   }
   for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
   return deck;
 }
 function vSpot() {
   const k = S.spot, c = k.deck[k.i];
-  const qbox = q => `<div class="ppqb${q.past ? '' : ' more'}"><div class="topic"><button data-act="tp" aria-expanded="false"><span>${q.past ? '' : '<span class="chip sm">Could also be asked</span> '}${fmt(q.q)}</span><span class="muted small">tap</span></button><div class="ans hide">${fmt(q.a)}${q.ref ? `<div class="small muted" style="margin-top:6px">Ref: ${fmt(q.ref)}</div>` : ''}</div></div></div>`;
-  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · answer each question aloud, then tap to check</div>
-  <div class="ppgrp"><div class="pplab">${esc(c.n)}</div>${figHtml(c.imgs.map(im => ({ src: im.src, alt2: im.alt2, alt: '', credit: im.credit || '', license: im.license, link: im.link })))}</div>
-  ${c.qs.length ? `<h3>Questions</h3>${c.qs.map(qbox).join('')}` : `<p class="muted">Say what it is, then reveal.</p>`}
-  ${k.show ? `<div class="card tint"><div class="small muted" style="font-weight:800">${esc(c.title)}</div><div style="font-weight:800;font-size:19px">${esc(c.t)}</div>${c.spot.map(t => `<div style="margin-top:4px">${fmt(t)}</div>`).join('')}<button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item</button></div>` : `<button class="btn pri wide" data-act="spotshow" style="margin-top:10px">Reveal what it is</button>`}
+  const x = PPI(c.id), its = c.g ? null : x.instr[c.it];
+  const what = c.g ? ppReveal(x, c.g) : `<div class="card tint ppwhat"><div style="font-weight:800;font-size:19px">${esc(c.t)}</div>${c.qs.map(q => fmt(q.a.replace(/^\*\*[^\n]*\*\*\n/, ''))).join('')}${notesAt(x, 'it' + c.it)}</div>`;
+  return bar('Picture spot test', k.rot ? ROT(k.rot).name : 'All rotations') + `<main class="fade"><div class="small muted">${k.i + 1} of ${k.deck.length} · answer aloud, then check</div>
+  <div class="ppgrp"><div class="pplab">${esc(c.n)}</div>${figHtml(c.imgs.map(blind))}</div>
+  ${c.g && c.q.length ? `<h3>Questions</h3>${ppChain(x, c.q, k)}` : `<p>${its ? c.qs.map(q => fmt(q.q)).join('') : 'Say what it is, then reveal.'}</p>`}
+  ${k.show ? `${what}<button class="btn sm" style="margin-top:8px" data-act="openpp" data-id="${c.id}">Open the full item: ${esc(c.title)}</button>` : `<button class="btn pri wide" data-act="spotshow" style="margin-top:10px">Reveal what it is</button>`}
   <div class="row" style="margin-top:10px"><button class="btn wide" data-act="spotnext">Next picture</button></div></main>`;
 }
 
 function render() {
   if (!P() && S.view !== 'backup') S.view = 'profiles';
-  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot }[S.view] || vHome;
+  const v = { home: vHome, profiles: vProfiles, rot: vRot, list: vList, station: vStation, mock: vMock, review: vReview, progress: vProgress, curr: vCurr, backup: vBackup, att: vAtt, pplist: vPPList, pp: vPP, spot: vSpot, fixes: vFixes }[S.view] || vHome;
   if (S.view !== 'mock') document.body.classList.remove('focus');
   app.innerHTML = (Store.ok ? '' : '<div class="banner">Progress cannot be saved in this view. Use Backup before closing.</div>') + v();
   if (S.view === 'mock' && S.mk && S.mk.t0) startTick();
@@ -13841,6 +14110,8 @@ addEventListener('resize', () => { if (S.view === 'mock' && S.mk && S.mk.phase =
 
 /* ---------------- actions ---------------- */
 function markSeen(stId, stepId) { const p = P(); const l = p.lessons[stId] || (p.lessons[stId] = { seen: {}, done: null }); l.seen = l.seen || {}; if (!l.seen[stepId]) { l.seen[stepId] = now(); save(); } }
+/* Re-render without moving the page, keeping any instrument card that is open */
+function ppRe() { const y = scrollY, op = $$('.icard .ans').map(e => !e.classList.contains('hide')); render(); $$('.icard .ans').forEach((e, i) => { if (op[i]) { e.classList.remove('hide'); const b = e.previousElementSibling; b.setAttribute('aria-expanded', 'true'); const l = b.querySelector('.muted'); if (l) l.textContent = ''; } }); scrollTo(0, y); }
 function openStation(id, mode, step) { S.rh = null; S.rhOnly = null; go('station', { st: id, mode: mode || 'learn', step: step || null, rot: ST(id).rot, kind: ST(id).kind, open: step ? { [step]: true } : {} }); if (step) setTimeout(() => { const el = $('#st-' + step); if (el) el.scrollIntoView({ block: 'start' }); }, 30); }
 const A = {
   back: () => back(), home: () => { stack.length = 0; go('home', {}, false); },
@@ -13850,13 +14121,20 @@ const A = {
   openlist: d => go('list', { rot: S.rot, kind: d.k }),
   pplist: d => go('pplist', { rot: S.rot, kind: d.k }),
   openpp: d => { S.ppPrac = null; go('pp', { pp: d.id, rot: PPI(d.id).rot, kind: PPI(d.id).kind }); },
-  ppprac: () => { S.ppPrac = { t0: now(), marks: {} }; render(); window.scrollTo(0, 0); },
-  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); },
-  ppmark: d => { S.ppPrac.marks[d.i] = d.v; render(); },
-  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length || (x.qs || []).length, ok = Object.values(m).filter(v => v === 'y').length; const p = P(); p.pp[x.id] = { ts: now(), ok, n }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); },
-  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, rot: d.rot || null } }); },
-  spotshow: () => { S.spot.show = true; render(); },
-  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; render(); window.scrollTo(0, 0); },
+  ppprac: () => { S.ppPrac = { t0: now(), marks: {}, open: {}, un: {}, rev: {} }; render(); window.scrollTo(0, 0); },
+  pprand: () => { const p = P(), cur = S.pp, all = ppOf(S.rot, S.kind); let xs = all.filter(x => x.id !== cur && !p.pp[x.id]); if (!xs.length) xs = all.filter(x => x.id !== cur); if (!xs.length) xs = all; if (!xs.length) return; const x = xs[Math.floor(Math.random() * xs.length)], push = S.view !== 'pp'; go('pp', { pp: x.id, rot: x.rot, kind: x.kind, ppPrac: { t0: now(), marks: {}, open: {}, un: {}, rev: {} } }, push); },
+  ppagain: d => { const x = PPI(d.id); go('pp', { pp: x.id, rot: x.rot, kind: x.kind, ppPrac: { t0: now(), marks: {}, open: {}, un: {}, rev: {} } }); },
+  ppgot: d => { const p = P(), r = p.pp[d.id]; if (r) r.miss = (r.miss || []).filter(i => i !== +d.i); save(); const y = scrollY; render(); scrollTo(0, y); },
+  fixes: () => go('fixes'),
+  ppstudy: () => { clearInterval(ppTimer); S.ppPrac = null; render(); window.scrollTo(0, 0); },
+  ppans: d => { const st = S.view === 'spot' ? S.spot : S.ppPrac; st.open[d.i] = !st.open[d.i]; if (st.open[d.i]) st.un[d.i] = 1; ppRe(); },
+  ppunlock: d => { const st = S.view === 'spot' ? S.spot : S.ppPrac; st.un[d.i] = 1; ppRe(); },
+  pprev: d => { S.ppPrac.rev[d.g] = 1; ppRe(); },
+  ppmark: d => { S.ppPrac.marks[d.i] = d.v; ppRe(); },
+  ppdone: () => { const x = PPI(S.pp), m = S.ppPrac.marks, n = (x.qs || []).filter(q => q.past).length, ks = Object.keys(m); if (!ks.length) { toast('Mark at least one question first: Got it or Missed'); return; } const ok = ks.filter(i => m[i] === 'y').length, p = P(); p.pp[x.id] = { ts: now(), ok, n, miss: ks.filter(i => m[i] === 'n').map(Number) }; save(); clearInterval(ppTimer); S.ppPrac = null; toast(`Saved: ${ok}/${n}`); render(); window.scrollTo(0, 0); },
+  spot: d => { const deck = spotDeck(d.rot); if (!deck.length) { toast('No pictures yet'); return; } go('spot', { spot: { deck, i: 0, show: false, open: {}, un: {}, rot: d.rot || null } }); },
+  spotshow: () => { S.spot.show = true; ppRe(); },
+  spotnext: () => { S.spot.i = (S.spot.i + 1) % S.spot.deck.length; S.spot.show = false; S.spot.open = {}; S.spot.un = {}; render(); window.scrollTo(0, 0); },
   openst: d => openStation(d.id, d.mode),
   continue: () => { const p = P(), l = p.last; if (l && l.st && ST(l.st)) openStation(l.st, l.mode === 'mock' ? 'mock' : l.mode, l.step); else A.rec(); },
   rec: () => { const r = recommend(P()); if (r.act === 'openst') openStation(r.st, r.mode); else if (r.act === 'startmock') startMock(r.mock); else if (r.act === 'rehmissed') A.rehatt({ id: r.att }); else go('review'); },

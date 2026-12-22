@@ -551,3 +551,32 @@ Wait about a minute, then open the live site and check that the home page shows 
 - **Spot test:** only per rotation now (home link removed), violet button; each card shows the section’s pictures with **all its questions**, then “Reveal what it is”. `pptest.py` opens it from the respiratory rotation.
 - Home rotation cards show a violet **“N new · past papers”** chip.
 
+
+
+## 11. Labels, past years and a fair practice mode (22 Dec 2026, Claude #1, published)
+
+### 11.1 What the user asked for
+- Practice mode must not give answers away.
+- Every correction carries a **small tappable label** saying what was wrong, what it is now, **whose mistake it was** (ours or the previous-year file’s) and a reference. Keep it tidy.
+- Skill labs may get videos or pictures, each with its source, and **our work must look different from previous-year work**.
+- History and Examination stations say **which batches they came up in**. **4th year only.**
+
+### 11.2 Where it lives
+| File | Holds |
+|---|---|
+| `src/data/m1-past-years.js` | `OSCE.came[station] = [{y, w, s}]`: batch, what was asked, source keys (`OSCE.cameSrc`). Newest batch first. |
+| `src/data/m2-pp-practice.js` | `x.pr = {t, sc, q, a}`: neutral title, scenario and questions for practice and the spot test; `img[i].p`: picture without printed answers. |
+| `src/data/m3-notes.js` | `x.notes`: labels `fix` (our mistake), `src` (error in the batch file), `gap` (file had no answer); `x.vids`: `by: 'add'` (ours) or `'src'` (linked in the batch file). Also the corrected texts. |
+
+### 11.3 Rules
+- **Any later correction gets a note** in `m3-notes.js` with `was`, `now`, `ref` (and `from` for `src`). The Corrections page (`vFixes`, from What’s new) lists them all by itself.
+- A new item, question or picture needs neutral wording in `m2` if its title, scenario, question or printed text names the answer. Add its giveaway words to `LEAK` in `tools/pptest.py`: the test fails if one shows before the first answer.
+- In practice, a question opens after the one before it, because its wording can give that answer away. Missed questions are saved in `p.pp[id].miss` and show in Review and Progress.
+- Past years: leave out 5th/6th-year (“601”) stations. “CKD history” and “glomerulonephritis history” (219–215) are black in Shaikah’s file but listed as 601 in the 215–219 Medicine file, so they are out.
+- `SOURCES.md` no longer has Drive IDs (public repo). Do not put them back.
+
+### 11.4 Open points
+- `sk-lp`, `sk-preop` and `sk-ortho-instr` have no video (no checked one found).
+- Not decided by the user: five batch pictures with other sites’ watermarks, and `torsion-set.jpg` (clinical genital photos) on a public site.
+- The AOM picture (`ear-aom.jpg`): side unknown.
+- Offered, not asked for: offline use, a full timed mock circuit.
